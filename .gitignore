@@ -1,0 +1,21 @@
+# Local tools / cloned reference repos (keep in-folder, do not commit)
+tools/universal-modder/
+tools/coop-anything/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+
+# Build outputs (future)
+dist/
+build/
+out/
+bin/
+obj/
+node_modules/
+
+# Local secrets / machine-specific overrides
+*.local.*
+.env
+.env.*

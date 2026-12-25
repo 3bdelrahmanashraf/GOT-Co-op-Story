@@ -12,7 +12,7 @@ Play the entire *Ghost of Tsushima* story — main acts, optional tales, side mi
 
 The host is the storyteller: the campaign clock, missions, cutscenes, and world state live on the **host's save**. The guest is a full partner: they fight, level, loot, and ride their own horse, and their character progression is theirs to keep. Nobody is a spectator and nobody is a disposable AI companion.
 
-**Current state: design blueprint only.** No game files have been inspected, no code has been written, and no technical route has been locked in. Everything below is the target specification and the plan to reach it.
+**Current state: Stage 00 recon in progress.** Local game files have been identified (read-only), but no code has been written and no technical route has been locked in. Everything below is the target specification and the plan to reach it.
 
 ## Table of Contents
 
@@ -274,12 +274,22 @@ Status legend: `⬜ Not started` · `🔄 In progress` · `✅ Complete` · `⛔
 
 This is a **gate-based** roadmap: each stage ends with a verifiable exit condition before the next begins.
 
-### Stage 00 — Charter & Research ⬜
+### Stage 00 — Charter & Research 🔄
 
-- Lock down the public blueprint (this README).
-- Research the game's modding ecosystem and applicable tooling (see [Research Queue](#06--research-queue)).
-- Determine the actual technical route for injectable co-op, save access, and network transport.
+- [x] Lock down the public blueprint (this README).
+- [x] Initial local game recon (read-only) — verified on 2026-12-25:
+  - Install (user-provided cracked build): `Ghost of Tsushima DIRECTOR'S CUT` build folder, main exe `GhostOfTsushima.exe` (x64, FileVersion `1053.3.0612.1334`, 29,321,336 bytes).
+  - Launch chain observed: `EOSAuthLauncher.exe` (Online-Fix.Me v1.1.0.0) launches `GhostOfTsushima.exe` with Epic/EOS args (`-epicapp`, `-epicsandboxid`, `-AUTH_TYPE=exchangecode`, etc.).
+  - DLL surface: `winmm.dll` = Online-Fix DllLoader (loads `OnlineFix64.dll` via `dlllist.txt`); `version.dll` = DLSS Enabler 4.7.11.0; EOS/PSPC SDK DLLs present. **Proxy-DLL slot conflicts are a risk.**
+  - Engine/AC: `um scan` reports unknown native engine (proprietary Sucker Punch/Nixxes PC port), no anti-cheat detected.
+  - Saves confirmed: `%USERPROFILE%\Documents\Ghost of Tsushima DIRECTOR'S CUT\<profile-id>\` (`auto.sav`, `manual_XXXX.sav`, `backup_XX.sav`, `user.sav`, binary format). AppData also has `Sucker Punch Productions\Ghost of Tsushima DIRECTOR'S CUT\user.pso` and CRS data.
+- [x] Initial Nexus ecosystem recon: active mod scene (GoT Mod Launcher d3d12 proxy, MeshHooker/TextureHooker, GoT Extractor/Blender toolkit, Vortex PSARC/save mods, runtime mod menus like Simple Mod Menu / Master Thyself / Tsushima Advanced Configurator). Confirms runtime hooking/injection is feasible on PC build.
+- [ ] Confirm Steam/Epic legit launch differences (same exe/version family?) and safe loader strategy that coexists with existing DLL proxies.
+- [ ] Research Coop Anything / Universal Modder fit for GoT (transport/sync scaffolding vs game-specific hooks).
+- [ ] Reverse-engineer basics: player entity, NPC/enemy list, damage application, mission/story state, cutscene state, save structure boundaries.
+- [ ] Decide architecture route (hook/injection, network transport, host-authority model, guest profile format).
 - **Exit gate:** A written, evidence-backed architecture decision; no assumption left unverified.
+- **Evidence:** `research/game-recon/stage00-recon.md`, `research/game-recon/um-scan.txt`.
 
 ### Stage 01 — Game Recon & Toolchain ⬜
 
@@ -409,6 +419,7 @@ Research outputs must record exact game version, tool versions, and what was act
 - **One living document.** Everything known and planned lives in this `README.md` — no per-feature or per-phase doc files. When a stage completes, update its status and exit-gate notes here.
 - **No game files or copyrighted assets** are committed at any point.
 - **Never commit personal saves, usernames, passwords, or tokens.**
+- **Project-local tooling only.** Do not install project tools/SDKs/dependencies to `C:`. All tools, cloned references, SDKs, and build artifacts used by this project live inside this repo folder (`tools/`, `research/`, etc.).
 - Stage updates should briefly record what was verified, against which game version, and on which date.
 
 ---
