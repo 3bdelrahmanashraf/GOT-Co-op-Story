@@ -69,7 +69,7 @@ The asymmetry is deliberate. The host owns the **world**; each player owns their
 
 ```
                        ┌──────────────────────────────┐
-                       │     HOST  (Authority)         │
+                       │     HOST  (Authority)        │
                        │  ┌────────────────────────┐  │
                        │  │ Host Save              │  │
                        │  │  • Story / acts        │  │
