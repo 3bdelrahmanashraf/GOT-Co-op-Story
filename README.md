@@ -216,6 +216,25 @@ Each system states its authority, what is replicated, and what "done" looks like
 - **In-session:** Player join/leave notifications, host migration policy (TBD), reconnect behavior (TBD), clean shutdown with no save corruption.
 - **Done when:** A host can remove or mute a player, both players can leave cleanly, and the host's save remains playable solo afterward.
 
+### 4.9 Host Teleport Menu
+
+- **Authority:** Host only (menu visible and actionable by the host; server/host validates every teleport request).
+- **Menu actions:**
+  - **Teleport player to me** — moves a selected player to the host's position.
+  - **Teleport to player** — moves the host to a selected player's position.
+- **Replication:** Teleport result is applied to the authoritative player position and replicated to all clients; both views settle at the same location.
+- **Safety:** Disabled or gated during cutscenes, forced mission states, or transitions where a teleport would break scripting (TBD after research).
+- **Done when:** Host can pull a stuck guest to themselves and can jump to a guest's location; both players see the moved character at the correct position with no desync.
+
+### 4.10 Player Presence & HUD
+
+- **Authority:** Per player for health/name state; UI is rendered locally from replicated player state.
+- **Overhead (world space):** Each player has their **name** and **health bar** displayed above their character.
+  - Fades out / reduces visibility as distance increases (readability up close, no clutter at range).
+- **Screen-side HUD:** Other players' **name and health** are also shown on the side of the screen for quick awareness regardless of camera direction.
+- **Replication:** Name, current health, max health, alive/downed state, and distance-relevant visibility.
+- **Done when:** You can identify who a distant ally is, see their health above them up close, watch the overhead fade as they move away, and still track their health/name from the side HUD during combat.
+
 ---
 
 ## 05 · Campaign Stages
@@ -262,7 +281,9 @@ This is a **gate-based** roadmap: each stage ends with a verifiable exit conditi
 - Two independently controlled horses replicated between players.
 - Host-view cutscene synchronization.
 - In-game `Enter` chat overlay.
-- **Exit gate:** Both ride separate horses, watch the same cutscene camera, and chat in-game.
+- Player presence HUD: name + health bar above each player (fades with distance) and other players' name/health on the side of the screen.
+- Host teleport menu: teleport a player to host, or teleport host to a player.
+- **Exit gate:** Both ride separate horses, watch the same cutscene camera, chat in-game, read each other's health/name overhead and on the side HUD, and use host teleports without desync.
 
 ### Stage 06 — Full Content Pass ⬜
 
@@ -310,7 +331,7 @@ Research outputs must record exact game version, tool versions, and what was act
 
 | Tier | Scope | Status |
 | --- | --- | --- |
-| **Now** | 2 players, local network only, host save authority, per-player builds, shared enemies/loot/leveling, two horses, host-view cutscenes, in-game `Enter` chat, 3-tab launcher with room controls | Target v1.0 |
+| **Now** | 2 players, local network only, host save authority, per-player builds, shared enemies/loot/leveling, two horses, host-view cutscenes, in-game `Enter` chat, host teleport menu, player name/health HUD (overhead + screen-side), 3-tab launcher with room controls | Target v1.0 |
 | **Next** | 3+ players, reconnect/host-leave handling, hardened moderation, wider content QA | Post-v1.0 |
 | **Later** | Port forwarding / self-hosted remote rooms, manual address as a first-class path, optional matchmaking | Future |
 
