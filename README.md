@@ -40,7 +40,7 @@ The host is the storyteller: the campaign clock, missions, cutscenes, and world 
 - [05 · Campaign Stages](#05--campaign-stages)
 - [06 · Research Queue](#06--research-queue)
 - [07 · Scope Ladder](#07--scope-ladder)
-- [08 · Risk Register & Open Decisions](#08--risk-register--open-decisions)
+- [08 · Risk Register & Decisions](#08--risk-register--decisions)
 - [09 · Repository Conventions](#09--repository-conventions)
 - [10 · Credits & References](#10--credits--references)
 
@@ -109,7 +109,7 @@ The asymmetry is deliberate. The host owns the **world**; each player owns their
 | Horse | ✅ Own | ✅ Own | Independently spawned and controlled. |
 | Cutscene camera | ✅ Drives | 👁 Views host's | Guest input suppressed or locked to host timeline. |
 
-> **Design question to settle during research:** how guest character state is persisted between sessions (separate guest save slot, companion profile file, or launcher-managed profile) without writing to the host's save. See [Open Decisions](#08--risk-register--open-decisions).
+> **Locked (Decision 1):** Guest character state persists as a **launcher-managed local profile** (separate from the host's save), keyed by username/ID. The exact file format/location is research-gated (see [Decisions](#08--risk-register--decisions), 1b).
 
 ---
 
@@ -166,7 +166,7 @@ The launcher is the front door. It handles identity, save discovery, room creati
 | Join tab | **Ready** | Connected to a room with a valid username and save | No room selected / not connected |
 | Settings tab | *(none)* | — | — |
 
-> Note: the stated rule is that **Play is grayed unless a room exists and all players are Ready**. That is the behavior above; confirm the exact handling of empty rooms (solo Play vs. requiring at least one guest) before implementation.
+> **Locked (Decision 3):** Solo Play is allowed. The host may start a room alone (all players in room = host only, host Ready) for testing or to keep the session open. Play remains grayed when settings are invalid or any present player is not Ready.
 
 ### 3.6 Session Flow
 
@@ -243,8 +243,9 @@ Each system states its authority, what is replicated, and what "done" looks like
 ### 4.8 Session Lifecycle & Moderation
 
 - **Launcher room controls:** Kick, Mute, Ban (host only), password gate, ready state, lobby chat.
+- **Ban/mute scope:** Ban list is **persistent per host profile** (local launcher config) with unban support; Mute is session-scoped.
 - **In-session:** Player join/leave notifications, host migration policy (TBD), reconnect behavior (TBD), clean shutdown with no save corruption.
-- **Done when:** A host can remove or mute a player, both players can leave cleanly, and the host's save remains playable solo afterward.
+- **Done when:** A host can remove or mute a player, banned players stay banned across rooms until unbanned, both players can leave cleanly, and the host's save remains playable solo afterward.
 
 ### 4.9 Host Teleport Menu
 
@@ -367,7 +368,7 @@ Research outputs must record exact game version, tool versions, and what was act
 
 ---
 
-## 08 · Risk Register & Open Decisions
+## 08 · Risk Register & Decisions
 
 ### Risks
 
@@ -376,20 +377,30 @@ Research outputs must record exact game version, tool versions, and what was act
 | Game executable is patched and offsets/signatures move | High | Prefer version-tolerant hooks; record exact version per build; keep research notes dated. |
 | Anti-cheat or integrity checks block injection | High | Determine early in Stage 01; evaluate user-approved local-only approaches before committing architecture. |
 | Save tampering or concurrent writes corrupt the host save | Critical | Host-only writes, automatic backup before launch, test exclusively on copies. |
-| Guest character progression has no clean persistence slot | High | Decide profile model in Stage 00/02 before building progression sync. |
+| Guest character progression has no clean persistence slot | High | Launcher-managed profile is locked (Decision 1); storage format remains research-gated until save/character structure is known. |
 | Cutscene camera cannot be shared cleanly | Medium | Host timeline + guest view lock; define fallback (e.g., skip/vote) if forced camera desyncs. |
 | Enemy AI diverges between clients | Medium | Host-authoritative simulation with frequent state snapshots; guest renders interpolated state. |
 | Loot duplication or missed awards on packet loss | Medium | Acknowledged loot events with idempotent award IDs. |
 | LAN discovery fails on some Windows network profiles | Low/Medium | Manual address field from day one; clear firewall guidance. |
 
-### Open decisions (to resolve, not guess)
+### Locked decisions (2026-12-25)
 
-1. **Guest persistence:** separate save file, launcher-managed profile, or per-session ephemeral build? D2 requires the guest's build to be theirs.
-2. **Host identity vs. Jin:** does the guest appear as a second Jin, a distinct character model, or a configurable companion skin? (D5/D7 say "two Jin, two horses" — confirm.)
-3. **Empty room Play:** can the host press Play solo, or is at least one ready guest required?
-4. **Ban scope:** session-only ban list or persistent across rooms?
-5. **Network transport & protocol:** decided only after Stage 00 research — no library or protocol is pinned yet.
-6. **Mod distribution:** source-only, compiled launcher + hook, or Nexus Mods release?
+| # | Decision | Choice | Rationale / note |
+| --- | --- | --- | --- |
+| 1 | Guest persistence | **Launcher-managed local profile per guest** (separate from host save), keyed by username/ID. Load on join; never write guest progression into the host's story save. | Satisfies D2 (own progress) and D1 (host owns story). |
+| 2 | Guest identity / appearance | **Baseline: second Jin model (distinct/copy) + own horse.** Configurable skin/model is a later cosmetic option if recon proves it feasible. | Satisfies D7; distinct non-Jin model is a research-gated upgrade. |
+| 3 | Empty room Play | **Allowed.** Host may start solo (host-only room, host Ready) for testing or to keep session open. Play stays grayed when settings are invalid or any present player is not Ready. | No conflict with D1–D8; useful for testing. |
+| 4 | Ban scope | **Persistent local ban list per host profile** (launcher config), with unban support. Mute remains session-scoped. | Bad-actor control without touching game files. |
+| 6 | Distribution | **Dev: source + local build. Release: packaged launcher + hook; Nexus Mods as public distribution channel when stable.** | Fast iteration now, one-click install later. |
+
+### Open decisions (research-gated)
+
+| # | Decision | Why it waits | Evidence needed | Gate |
+| --- | --- | --- | --- | --- |
+| 5 | Network transport & protocol | Depends on Coop Anything/Universal Modder fit, hook point, sync rate, and serialization constraints. | Stage 00 findings: feasible sync path, LAN prototype, tool constraints. | Stage 00 exit / Stage 02 |
+| 1b | Guest profile storage format | "Launcher-managed profile" is locked, but format/location depends on game build/progression structure. | Save/character structure from recon (REA + save inspection). | Stage 01 |
+| 2b | Distinct non-Jin guest model | Engine/model support unknown. | Runtime entity/model spawn tests after hook works. | Stage 01/02 |
+| 7 | Injection/load route & integrity constraints | Core feasibility/risk; must not be assumed. | Game version, exe, anti-cheat/integrity checks, Nexus mod loader ecosystem, REA recon. | Stage 00–01 |
 
 ---
 
