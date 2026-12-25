@@ -406,4 +406,3 @@ Research outputs must record exact game version, tool versions, and what was act
 
 - **Game:** *Ghost of Tsushima* (Sucker Punch Productions / Nixxes Software).
 - **Tooling under evaluation:** [Universal Modder](https://github.com/rehan-remade/universal-modder), [Coop Anything](https://github.com/cranebeaker/coop-anything#quick-start), Reverse Engineer Anything (REA), [Nexus Mods](https://www.nexusmods.com/).
-- **Inspiration for the project's public blueprint format:** [Team-Speak-To-Discord](https://github.com/3bdelrahmanashraf/Team-Speak-To-Discord), [TLOU2-Discord-Rich-Presence](https://github.com/3bdelrahmanashraf/TLOU2-Discord-Rich-Presence).
