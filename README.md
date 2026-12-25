@@ -290,12 +290,13 @@ This is a **gate-based** roadmap: each stage ends with a verifiable exit conditi
 - [x] Initial loader strategy (build-specific): prefer **launcher-managed injection** that preserves the `EOSAuthLauncher.exe -> GhostOfTsushima.exe` arg chain; `d3d12.dll` proxy is the main alternative; avoid occupied `winmm.dll`/`version.dll` slots.
 - [x] Initial Coop Anything / Universal Modder fit check: both are reference workflows/toolkits, not GoT drop-in co-op runtimes. Use as process/reference; GoT-specific hooks + host-authoritative sync remain custom (transport decision still open).
 - [x] Prototype safe loader path for this build (2026-12-25): launcher-managed injection verified end-to-end via `EOSAuthLauncher.exe` -> `GhostOfTsushima.exe` using a harmless probe DLL; coexistence confirmed with Online-Fix `WINMM.dll`/`OnlineFix64.dll`, DLSS Enabler `VERSION.dll`, EOS SDK, and System32 `d3d12.dll`/`dxgi.dll`. Launcher-to-child delay ~55–60s measured.
+- [x] Initial RE pass with project-local `rizin` 0.9.1 + `tools/xref_scan.py` (2026-12-25): located global condition/fact registry (`LOCAL_HERO`, `LOCAL_HERO_POS`, `CURRENT_WORLD`, `IS_NETWORK_HOST/CLIENT`, horse facts), in-engine network packet registration function (`0x140863D60`, 64-byte entries; `RemoteSpawnRequest/Response` etc.), and NxSave I/O functions (`0x140478701`, `0x140479661`, `manual_%04i` xrefs). Runtime validation still pending.
 - [ ] [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences (same exe/version family?).
 - [ ] Reverse-engineer basics: player entity, NPC/enemy list, damage application, mission/story state, cutscene state, save structure boundaries.
 - [ ] Map save/profile format boundaries for guest profile (Decision 1b).
 - [ ] Decide architecture route (hook/injection, network transport, host-authority model, guest profile format).
 - **Exit gate:** A written, evidence-backed architecture decision; no assumption left unverified.
-- **Evidence:** `research/game-recon/stage00-recon.md`, `research/game-recon/um-scan.txt`, `research/game-recon/ghostoftsushima-imports.json`, `tools/pe_scan.py`, `src/hook/got_coop_hook.cpp`, `tools/dev_launcher/prototype_launcher.py`.
+- **Evidence:** `research/game-recon/stage00-recon.md`, `research/game-recon/um-scan.txt`, `research/game-recon/ghostoftsushima-imports.json`, `tools/pe_scan.py`, `tools/xref_scan.py`, `src/hook/got_coop_hook.cpp`, `tools/dev_launcher/prototype_launcher.py`.
 
 ### Stage 01 — Game Recon & Toolchain 🔄
 

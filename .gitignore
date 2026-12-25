@@ -2,7 +2,10 @@
 tools/universal-modder/
 tools/coop-anything/
 tools/w64devkit/
+tools/rizin/
 tools/_downloads/
+__pycache__/
+*.pyc
 
 # OS / editor noise
 .DS_Store

@@ -145,8 +145,35 @@ Verified steps:
 
 Conclusion: **launcher-managed injection is viable on this build** and satisfies the Stage 01 "mod attaches and is observable in logs" gate. Keep abstraction so Steam/Epic launch flow can be added later.
 
+## RE pass — concrete xrefs (verified 2026-12-25, build 1053.3.0612.1334)
+
+All VAs assume image base `0x140000000`. Tools: `tools/xref_scan.py` (local Python) and portable `rizin` 0.9.1 under `tools/rizin/` (no C-drive installs).
+
+### 1. Global condition / fact registry (~0x14031A000–0x14031C28A)
+Initialization code registers named blackboard/condition variables including:
+`LOCAL_HERO`, `LOCAL_HERO_POS`, `CURRENT_WORLD`, `TIME_OF_DAY`, `IS_DAY`, `IS_NIGHT`, `IS_NETWORK_HOST`, `IS_NETWORK_CLIENT`, `legends_mode`, `LEGENDS_AVAILABILITY_STATE`, `COMBAT_ALLOWED`, `SINGLE_PLAYER_DIFFICULTY`, `LEGENDS_MODE_DIFFICULTY`, `NEW_GAME_PLUS_ACTIVE`, `HERO_HORSE_IS_LOANER`, `HERO_HORSE_NAME`, `HERO_HORSE_TYPE`, `DEC_FACT_PATH`.
+Related string/action table around `0x1417A65xx` contains `SetFact`, `IncFact`, `DecFact`, `Affect`, `CBlackboard`, `HERO_SCRIPT_COMPONENT`, `CWarpToDestinationComponent`.
+**Implication:** story/mission scripts appear to read named facts/conditions. This is a plausible host-authoritative sync surface for world state, hero position, and horse state without relying on undocumented actor structs. Needs runtime verification.
+
+### 2. Network packet registration (`0x140863D60`)
+Small function writes a **64-byte entry** into a table at `[rcx+0x08]`, indexed by `r9w` (packet ID): `{ name_ptr (rdx), handler_table_ptr (r8), flags (dword from stack) }`.
+Called from ~`0x1406F60xx` with registry object `0x143481850` to register packet types: `SoakMigrate`, `RequestMigration`, `MigrateQuery`, `MigrateQueryResponse`, `MigrateSequester`, `MigrateSequesterResponse`, `RejectPackAuth`, `RemoteSpawnRequest`, `RemoteSpawnResponse`.
+Separate globals around `0x1434B6B48` reference `LegendsSessionInfo`, `LegendsConnectResponse`, `LegendsClientDisconnect`, `LegendsMatchmakeJwtError`.
+**Implication:** the binary has a structured RPC/packet dispatch table. This is strong evidence for a native sync path; wiring our own packet IDs or intercepting this dispatcher may avoid building a parallel transport from scratch. Still gated on runtime verification and Story-vs-Legends separation.
+
+### 3. Nixxes save subsystem ("NxSave")
+- `Failed to create root directory for savegames: %ls` (VA `0x141104EF0`) xref `0x140478701`, next to log channel `"NxSave"`.
+- `Trying to write save data but save system is not active (check NxSave initialization in log)` (VA `0x141104F30`) xref `0x140479661`.
+- `manual_%04i` (VA `0x14111B560`) xrefs `0x140513F2B`, `0x14052BED5`, `0x14052CADA`.
+**Implication:** save I/O goes through identifiable NxSave functions — good hook candidates for host-only write gating and backup/validation.
+
+### Architecture implication (draft; not yet locked)
+- Keep our own lightweight LAN protocol for the first vertical slice; do not depend on EOS/Legends session services (cracked build + separate campaign mode).
+- Investigate registering custom packets through the in-engine dispatcher (`0x140863D60` family) before committing Decision #5.
+- Prioritize blackboard/fact + NxSave hook research over raw actor offsets for version tolerance.
+
 ## Next research actions (Stage 00/01 continuation)
 1. [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences and same exe/version family.
-2. RE pass (project-local disassembler/debugger): locate player pawn/controller, NPC/enemy actors, health/damage functions, mission/cutscene managers, save/load boundaries; start with string xrefs (`IS_NETWORK_HOST`, `RemoteSpawnRequest`, `CWarpToDestinationComponent`, `Failed to create root directory for savegames`).
-3. Map save file structure (high-level) and identify profile/build fields vs story fields.
+2. Runtime verification of the three targets above (packet registry, condition/fact registry, NxSave gate) in an isolated save copy.
+3. Locate player/enemy actors, health/damage functions, and cutscene/camera state via targeted runtime RE.
 4. Draft Stage 00 exit artifact: architecture decision draft + risk-ranked route.
