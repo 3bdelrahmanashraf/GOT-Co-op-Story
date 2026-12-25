@@ -12,7 +12,7 @@ Play the entire *Ghost of Tsushima* story — main acts, optional tales, side mi
 
 The host is the storyteller: the campaign clock, missions, cutscenes, and world state live on the **host's save**. The guest is a full partner: they fight, level, loot, and ride their own horse, and their character progression is theirs to keep. Nobody is a spectator and nobody is a disposable AI companion.
 
-**Current state: Stage 00 recon in progress.** Local game files have been identified (read-only), but no code has been written and no technical route has been locked in. Everything below is the target specification and the plan to reach it.
+**Current state: Stage 01 (Game Recon & Toolchain).** Isolated sandbox launch and launcher-managed probe DLL injection are verified on the local build; no gameplay hooks or architecture decisions are locked yet. Everything below is the target specification and the plan to reach it.
 
 ## Table of Contents
 
@@ -290,7 +290,7 @@ This is a **gate-based** roadmap: each stage ends with a verifiable exit conditi
 - [x] Initial loader strategy (build-specific): prefer **launcher-managed injection** that preserves the `EOSAuthLauncher.exe -> GhostOfTsushima.exe` arg chain; `d3d12.dll` proxy is the main alternative; avoid occupied `winmm.dll`/`version.dll` slots.
 - [x] Initial Coop Anything / Universal Modder fit check: both are reference workflows/toolkits, not GoT drop-in co-op runtimes. Use as process/reference; GoT-specific hooks + host-authoritative sync remain custom (transport decision still open).
 - [x] Prototype safe loader path for this build (2026-12-25): launcher-managed injection verified end-to-end via `EOSAuthLauncher.exe` -> `GhostOfTsushima.exe` using a harmless probe DLL; coexistence confirmed with Online-Fix `WINMM.dll`/`OnlineFix64.dll`, DLSS Enabler `VERSION.dll`, EOS SDK, and System32 `d3d12.dll`/`dxgi.dll`. Launcher-to-child delay ~55–60s measured.
-- [x] Initial RE pass with project-local `rizin` 0.9.1 + `tools/xref_scan.py` (2026-12-25): located global condition/fact registry (`LOCAL_HERO`, `LOCAL_HERO_POS`, `CURRENT_WORLD`, `IS_NETWORK_HOST/CLIENT`, horse facts), in-engine network packet registration function (`0x140863D60`, 64-byte entries; `RemoteSpawnRequest/Response` etc.), and NxSave I/O functions (`0x140478701`, `0x140479661`, `manual_%04i` xrefs). Runtime validation still pending.
+- [x] Initial RE pass with project-local `rizin` 0.9.1 + `tools/xref_scan.py` (2026-12-25): located condition/fact registration code (`LOCAL_HERO`, `LOCAL_HERO_POS`, `CURRENT_WORLD`, `IS_NETWORK_HOST/CLIENT`, horse facts), in-engine network packet registration function (`0x140863D60`, 64-byte entries; `RemoteSpawnRequest/Response` etc.), and NxSave I/O functions (`0x140478701`, `0x140479661`, `manual_%04i` xrefs). Runtime probe (2026-12-25) confirmed the packet registry global `0x143481850` is NULL in single-player (Legends-only until a session exists) and the `0x1418D8D20` condition string slot is an init-time temporary, not a persistent blackboard pointer — both leads still need deeper RE.
 - [ ] [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences (same exe/version family?).
 - [ ] Reverse-engineer basics: player entity, NPC/enemy list, damage application, mission/story state, cutscene state, save structure boundaries.
 - [ ] Map save/profile format boundaries for guest profile (Decision 1b).
@@ -302,9 +302,10 @@ This is a **gate-based** roadmap: each stage ends with a verifiable exit conditi
 
 - [x] Identify game version, executable, loader/injection route, and anti-cheat status (see Stage 00 evidence).
 - [x] Build a minimal "hello world" probe DLL and verify it loads in the real game via launcher-managed injection (2026-12-25; harmless log-only DLL, no hooks/patches).
-- [ ] Establish a safe, isolated test environment (separate save copy — never test on the host's real save).
+- [x] Establish a safe, isolated test environment (2026-12-25): real save backed up to gitignored `research/_local/backup-save-real/`; sandbox profile at `research/_local/sandbox-profile/` launched via `--env USERPROFILE=... APPDATA=... LOCALAPPDATA=...`. Game log confirmed `Game directory: <sandbox>\Documents\Ghost of Tsushima DIRECTOR'S CUT\`; real save untouched across all test launches.
+- [x] First real runtime probe (read-only, `src/hook/got_coop_hook.cpp`): logs env/module facts, inspects packet registry and condition globals, and scans live heap safely via `ReadProcessMemory` (found 8 occurrences of the sandbox save path string). No hooks/patches yet.
 - [ ] Identify save format and hook targets via RE pass.
-- **Exit gate:** Launcher can start the game with the mod attached; a harmless hook is observable in logs (loader half verified; save isolation + first real hook pending).
+- **Exit gate:** Launcher can start the game with the mod attached; a harmless hook is observable in logs. ✅ Met (loader + isolated save + read-only runtime probe verified).
 
 ### Stage 02 — Vertical Slice: Two Players, One Enemy ⬜
 

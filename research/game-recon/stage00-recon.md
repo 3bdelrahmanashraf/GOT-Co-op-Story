@@ -149,17 +149,19 @@ Conclusion: **launcher-managed injection is viable on this build** and satisfies
 
 All VAs assume image base `0x140000000`. Tools: `tools/xref_scan.py` (local Python) and portable `rizin` 0.9.1 under `tools/rizin/` (no C-drive installs).
 
-### 1. Global condition / fact registry (~0x14031A000–0x14031C28A)
+### 1. Condition / fact registration (~0x14031A000–0x14031C28A)
 Initialization code registers named blackboard/condition variables including:
 `LOCAL_HERO`, `LOCAL_HERO_POS`, `CURRENT_WORLD`, `TIME_OF_DAY`, `IS_DAY`, `IS_NIGHT`, `IS_NETWORK_HOST`, `IS_NETWORK_CLIENT`, `legends_mode`, `LEGENDS_AVAILABILITY_STATE`, `COMBAT_ALLOWED`, `SINGLE_PLAYER_DIFFICULTY`, `LEGENDS_MODE_DIFFICULTY`, `NEW_GAME_PLUS_ACTIVE`, `HERO_HORSE_IS_LOANER`, `HERO_HORSE_NAME`, `HERO_HORSE_TYPE`, `DEC_FACT_PATH`.
 Related string/action table around `0x1417A65xx` contains `SetFact`, `IncFact`, `DecFact`, `Affect`, `CBlackboard`, `HERO_SCRIPT_COMPONENT`, `CWarpToDestinationComponent`.
-**Implication:** story/mission scripts appear to read named facts/conditions. This is a plausible host-authoritative sync surface for world state, hero position, and horse state without relying on undocumented actor structs. Needs runtime verification.
+**Runtime correction (2026-12-25):** `0x1418D8D20`/`0x1418D8D28` (seen in `0x14031AACA` initialization as a string pointer + 0) are **init-time stack/descriptor copies, not persistent globals** — both read 0 in a live single-player process. The live blackboard/condition table still needs to be located (likely keyed by hashed names rather than string pointers: live heap scan found no pointers to `LOCAL_HERO`/`IS_NETWORK_HOST` string VAs).
+**Implication:** story/mission scripts appear to read named facts/conditions; still a plausible sync surface, but not yet a confirmed hook point.
 
 ### 2. Network packet registration (`0x140863D60`)
 Small function writes a **64-byte entry** into a table at `[rcx+0x08]`, indexed by `r9w` (packet ID): `{ name_ptr (rdx), handler_table_ptr (r8), flags (dword from stack) }`.
 Called from ~`0x1406F60xx` with registry object `0x143481850` to register packet types: `SoakMigrate`, `RequestMigration`, `MigrateQuery`, `MigrateQueryResponse`, `MigrateSequester`, `MigrateSequesterResponse`, `RejectPackAuth`, `RemoteSpawnRequest`, `RemoteSpawnResponse`.
 Separate globals around `0x1434B6B48` reference `LegendsSessionInfo`, `LegendsConnectResponse`, `LegendsClientDisconnect`, `LegendsMatchmakeJwtError`.
-**Implication:** the binary has a structured RPC/packet dispatch table. This is strong evidence for a native sync path; wiring our own packet IDs or intercepting this dispatcher may avoid building a parallel transport from scratch. Still gated on runtime verification and Story-vs-Legends separation.
+**Runtime check (2026-12-25):** in live single-player, `[0x143481850]` is NULL (so `[reg+0x08]` is NULL) — no packet registry is allocated outside a network session. This is consistent with Legends-only networking; the table is populated only when the game's network stack starts.
+**Implication:** the binary has a structured RPC/packet dispatch table, but it is not active in Story single-player. Wiring custom packets through it would require starting/emulating that network stack, so a lightweight custom LAN transport remains the safer first slice (Decision #5 still open).
 
 ### 3. Nixxes save subsystem ("NxSave")
 - `Failed to create root directory for savegames: %ls` (VA `0x141104EF0`) xref `0x140478701`, next to log channel `"NxSave"`.
@@ -172,8 +174,16 @@ Separate globals around `0x1434B6B48` reference `LegendsSessionInfo`, `LegendsCo
 - Investigate registering custom packets through the in-engine dispatcher (`0x140863D60` family) before committing Decision #5.
 - Prioritize blackboard/fact + NxSave hook research over raw actor offsets for version tolerance.
 
+## Save isolation & first runtime probe (VERIFIED 2026-12-25, Stage 01 exit gate)
+
+- Real save root `%USERPROFILE%\Documents\Ghost of Tsushima DIRECTOR'S CUT\` was backed up to gitignored `research/_local/backup-save-real/`.
+- Sandbox profile created at gitignored `research/_local/sandbox-profile/` with a copy of the profile folder (`29d0d530759b4424bb808de31ea8a8a0\`) and `registry.reg`.
+- `tools/dev_launcher/prototype_launcher.py` now supports repeatable `--env KEY=VALUE` and builds a `CREATE_UNICODE_ENVIRONMENT` block. Launching with `USERPROFILE`, `APPDATA`, `LOCALAPPDATA` pointed at the sandbox made the game resolve its save/log root to `F:\GOT Coop\research\_local\sandbox-profile\Documents\Ghost of Tsushima DIRECTOR'S CUT\` (confirmed in the in-game `[Startup] Game directory:` log line). Real save mtimes unchanged.
+- `src/hook/got_coop_hook.cpp` evolved from log-only probe to a **read-only runtime probe**: env/module report, packet registry & condition-global inspection, and heap scan for runtime string pointers / sandbox save path. Safe memory access via `ReadProcessMemory(GetCurrentProcess(), ...)`; found 8 heap occurrences of the sandbox save path, no crashes, game stayed responsive.
+- **Gotcha discovered:** direct pointer dereference during memory scanning hit a `PAGE_GUARD` region and crashed one sandbox instance (`STATUS_GUARD_PAGE_VIOLATION`, `0x80000001`); minidump is inside gitignored sandbox dir. All runtime reads must use `ReadProcessMemory` and skip `PAGE_GUARD`.
+
 ## Next research actions (Stage 00/01 continuation)
 1. [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences and same exe/version family.
-2. Runtime verification of the three targets above (packet registry, condition/fact registry, NxSave gate) in an isolated save copy.
+2. Locate the *live* blackboard/condition table (hashed keys) and NxSave write entry via targeted RE + runtime probe; verify save-write gating on a guest-like session.
 3. Locate player/enemy actors, health/damage functions, and cutscene/camera state via targeted runtime RE.
-4. Draft Stage 00 exit artifact: architecture decision draft + risk-ranked route.
+4. Draft Stage 00 exit artifact: architecture decision draft + risk-ranked route (Decision #5 still open).

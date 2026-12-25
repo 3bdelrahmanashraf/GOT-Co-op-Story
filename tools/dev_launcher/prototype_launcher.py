@@ -21,6 +21,7 @@ k32 = ctypes.WinDLL("kernel32", use_last_error=True)
 
 # Win32 constants
 CREATE_SUSPENDED = 0x00000004
+CREATE_UNICODE_ENVIRONMENT = 0x00000400
 TH32CS_SNAPPROCESS = 0x00000002
 PROCESS_CREATE_THREAD = 0x0002
 PROCESS_QUERY_INFORMATION = 0x0400
@@ -119,15 +120,30 @@ def last_err():
     return ctypes.get_last_error()
 
 
-def start_process(exe: str, args: str, cwd: str, suspended: bool = False):
+def make_env(overrides: dict = None):
+    """Build a UTF-16LE CreateProcessW environment block with optional overrides."""
+    env = dict(os.environ)
+    if overrides:
+        env.update(overrides)
+    # Windows env var names are case-insensitive; keep one entry per lowercase name.
+    merged = {}
+    for k, v in env.items():
+        merged[k.lower()] = (k, v)
+    block = "".join(f"{k}={v}\0" for k, v in merged.values()) + "\0"
+    return ctypes.create_unicode_buffer(block)
+
+
+def start_process(exe: str, args: str, cwd: str, suspended: bool = False, env_block=None):
     si = STARTUPINFOW()
     si.cb = ctypes.sizeof(si)
     pi = PROCESS_INFORMATION()
     cmd = f'"{exe}" {args}'.rstrip()
     app = exe if (("\\" in exe) or ("/" in exe)) else None
-    ok = k32.CreateProcessW(app, cmd, None, None, False,
-                            CREATE_SUSPENDED if suspended else 0,
-                            None, cwd, ctypes.byref(si), ctypes.byref(pi))
+    flags = CREATE_SUSPENDED if suspended else 0
+    if env_block is not None:
+        flags |= CREATE_UNICODE_ENVIRONMENT
+    ok = k32.CreateProcessW(app, cmd, None, None, False, flags,
+                            env_block, cwd, ctypes.byref(si), ctypes.byref(pi))
     if not ok:
         raise OSError(f"CreateProcessW failed ({last_err()}): {cmd}")
     return pi
@@ -224,6 +240,8 @@ def main():
     ap.add_argument("--target", help="Process name to inject into (default: GhostOfTsushima.exe)")
     ap.add_argument("--test-target", help="Benign exe to launch+inject directly (e.g. notepad.exe)")
     ap.add_argument("--attach-pid", type=int, help="Inject into an already-running process instead of launching")
+    ap.add_argument("--env", action="append", default=[], metavar="KEY=VALUE",
+                    help="Override an environment variable for the launched process (repeatable)")
     ap.add_argument("--timeout", type=float, default=90.0)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--verbose", action="store_true")
@@ -267,7 +285,14 @@ def main():
     log_dir.mkdir(parents=True, exist_ok=True)
     os.environ["GOT_COOP_LOG_DIR"] = str(log_dir) + os.sep
 
-    pi = start_process(exe, args, cwd, suspended=False)
+    overrides = {}
+    for item in a.env:
+        if "=" not in item:
+            raise SystemExit(f"--env expects KEY=VALUE, got: {item}")
+        k, v = item.split("=", 1)
+        overrides[k] = v
+    env_block = make_env(overrides) if overrides else None
+    pi = start_process(exe, args, cwd, suspended=False, env_block=env_block)
     print(f"started pid={pi.dwProcessId}")
     try:
         if a.test_target:
