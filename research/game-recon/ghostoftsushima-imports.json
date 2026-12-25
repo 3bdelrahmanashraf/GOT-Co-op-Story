@@ -1,0 +1,3908 @@
+{
+  "path": "<game-install>/GhostOfTsushima.exe",
+  "size": 29321336,
+  "machine": "0x8664",
+  "is64": true,
+  "image_base": "0x140000000",
+  "sections": [
+    {
+      "name": ".text",
+      "vsize": 17720531,
+      "va": 4096,
+      "rawsz": 17720832,
+      "rawptr": 1024,
+      "chars": 1610612768
+    },
+    {
+      "name": ".rdata",
+      "vsize": 3778512,
+      "va": 17727488,
+      "rawsz": 3778560,
+      "rawptr": 17721856,
+      "chars": 1073741888
+    },
+    {
+      "name": ".data",
+      "vsize": 34278000,
+      "va": 21508096,
+      "rawsz": 5325824,
+      "rawptr": 21500416,
+      "chars": 3221225536
+    },
+    {
+      "name": ".pdata",
+      "vsize": 715980,
+      "va": 55787520,
+      "rawsz": 716288,
+      "rawptr": 26826240,
+      "chars": 1073741888
+    },
+    {
+      "name": "_RDATA",
+      "vsize": 142048,
+      "va": 56504320,
+      "rawsz": 142336,
+      "rawptr": 27542528,
+      "chars": 1073741888
+    },
+    {
+      "name": ".rsrc",
+      "vsize": 1325352,
+      "va": 56647680,
+      "rawsz": 1325568,
+      "rawptr": 27684864,
+      "chars": 1073741888
+    },
+    {
+      "name": ".reloc",
+      "vsize": 300284,
+      "va": 57974784,
+      "rawsz": 300544,
+      "rawptr": 29010432,
+      "chars": 1107296320
+    }
+  ],
+  "imports": [
+    {
+      "dll": "HID.DLL",
+      "count": 11,
+      "functions": [
+        {
+          "hint": 13,
+          "name": "HidD_GetProductString"
+        },
+        {
+          "hint": 8,
+          "name": "HidD_GetManufacturerString"
+        },
+        {
+          "hint": 14,
+          "name": "HidD_GetSerialNumberString"
+        },
+        {
+          "hint": 5,
+          "name": "HidD_GetHidGuid"
+        },
+        {
+          "hint": 1,
+          "name": "HidD_FreePreparsedData"
+        },
+        {
+          "hint": 12,
+          "name": "HidD_GetPreparsedData"
+        },
+        {
+          "hint": 2,
+          "name": "HidD_GetAttributes"
+        },
+        {
+          "hint": 32,
+          "name": "HidP_GetValueCaps"
+        },
+        {
+          "hint": 21,
+          "name": "HidP_GetCaps"
+        },
+        {
+          "hint": 4,
+          "name": "HidD_GetFeature"
+        },
+        {
+          "hint": 17,
+          "name": "HidD_SetFeature"
+        }
+      ]
+    },
+    {
+      "dll": "WINMM.dll",
+      "count": 4,
+      "functions": [
+        {
+          "hint": 134,
+          "name": "timeBeginPeriod"
+        },
+        {
+          "hint": 136,
+          "name": "timeGetDevCaps"
+        },
+        {
+          "hint": 138,
+          "name": "timeGetTime"
+        },
+        {
+          "hint": 135,
+          "name": "timeEndPeriod"
+        }
+      ]
+    },
+    {
+      "dll": "ncrypt.dll",
+      "count": 12,
+      "functions": [
+        {
+          "hint": 65,
+          "name": "NCryptDeleteKey"
+        },
+        {
+          "hint": 85,
+          "name": "NCryptOpenStorageProvider"
+        },
+        {
+          "hint": 78,
+          "name": "NCryptImportKey"
+        },
+        {
+          "hint": 75,
+          "name": "NCryptFreeObject"
+        },
+        {
+          "hint": 64,
+          "name": "NCryptDecrypt"
+        },
+        {
+          "hint": 38,
+          "name": "BCryptOpenAlgorithmProvider"
+        },
+        {
+          "hint": 32,
+          "name": "BCryptGetProperty"
+        },
+        {
+          "hint": 12,
+          "name": "BCryptDestroyHash"
+        },
+        {
+          "hint": 26,
+          "name": "BCryptFinishHash"
+        },
+        {
+          "hint": 34,
+          "name": "BCryptHashData"
+        },
+        {
+          "hint": 6,
+          "name": "BCryptCreateHash"
+        },
+        {
+          "hint": 2,
+          "name": "BCryptCloseAlgorithmProvider"
+        }
+      ]
+    },
+    {
+      "dll": "sl.interposer.dll",
+      "count": 12,
+      "functions": [
+        {
+          "hint": 22,
+          "name": "slInit"
+        },
+        {
+          "hint": 27,
+          "name": "slSetFeatureLoaded"
+        },
+        {
+          "hint": 17,
+          "name": "slGetFeatureFunction"
+        },
+        {
+          "hint": 16,
+          "name": "slFreeResources"
+        },
+        {
+          "hint": 21,
+          "name": "slGetNewFrameToken"
+        },
+        {
+          "hint": 15,
+          "name": "slEvaluateFeature"
+        },
+        {
+          "hint": 24,
+          "name": "slIsFeatureSupported"
+        },
+        {
+          "hint": 26,
+          "name": "slSetD3DDevice"
+        },
+        {
+          "hint": 28,
+          "name": "slSetTag"
+        },
+        {
+          "hint": 25,
+          "name": "slSetConstants"
+        },
+        {
+          "hint": 30,
+          "name": "slShutdown"
+        },
+        {
+          "hint": 11,
+          "name": "D3D12SerializeRootSignature"
+        }
+      ]
+    },
+    {
+      "dll": "libxess.dll",
+      "count": 6,
+      "functions": [
+        {
+          "hint": 15,
+          "name": "xessGetOptimalInputResolution"
+        },
+        {
+          "hint": 9,
+          "name": "xessDestroyContext"
+        },
+        {
+          "hint": 25,
+          "name": "xessSetVelocityScale"
+        },
+        {
+          "hint": 3,
+          "name": "xessD3D12CreateContext"
+        },
+        {
+          "hint": 4,
+          "name": "xessD3D12Execute"
+        },
+        {
+          "hint": 8,
+          "name": "xessD3D12Init"
+        }
+      ]
+    },
+    {
+      "dll": "ffx_fsr3_x64.dll",
+      "count": 7,
+      "functions": [
+        {
+          "hint": 5,
+          "name": "ffxFsr3ContextDispatchUpscale"
+        },
+        {
+          "hint": 14,
+          "name": "ffxFsr3SkipPresent"
+        },
+        {
+          "hint": 2,
+          "name": "ffxFsr3ConfigureFrameGeneration"
+        },
+        {
+          "hint": 8,
+          "name": "ffxFsr3GenerateInternalSharedResources"
+        },
+        {
+          "hint": 7,
+          "name": "ffxFsr3DispatchFrameGeneration"
+        },
+        {
+          "hint": 3,
+          "name": "ffxFsr3ContextCreate"
+        },
+        {
+          "hint": 4,
+          "name": "ffxFsr3ContextDestroy"
+        }
+      ]
+    },
+    {
+      "dll": "ffx_fsr3upscaler_x64.dll",
+      "count": 1,
+      "functions": [
+        {
+          "hint": 9,
+          "name": "ffxFsr3UpscalerGetRenderResolutionFromQualityMode"
+        }
+      ]
+    },
+    {
+      "dll": "ffx_backend_dx12_x64.dll",
+      "count": 11,
+      "functions": [
+        {
+          "hint": 20,
+          "name": "ffxWaitForInternalQueuesIdle"
+        },
+        {
+          "hint": 5,
+          "name": "ffxCreateFrameinterpolationSwapchainForHwndDX12"
+        },
+        {
+          "hint": 8,
+          "name": "ffxGetDX12SwapchainPtr"
+        },
+        {
+          "hint": 10,
+          "name": "ffxGetFrameinterpolationCommandlistDX12"
+        },
+        {
+          "hint": 13,
+          "name": "ffxGetResourceDX12"
+        },
+        {
+          "hint": 6,
+          "name": "ffxGetCommandListDX12"
+        },
+        {
+          "hint": 11,
+          "name": "ffxGetFrameinterpolationTextureDX12"
+        },
+        {
+          "hint": 12,
+          "name": "ffxGetInterfaceDX12"
+        },
+        {
+          "hint": 9,
+          "name": "ffxGetDeviceDX12"
+        },
+        {
+          "hint": 21,
+          "name": "ffxWaitForPresents"
+        },
+        {
+          "hint": 14,
+          "name": "ffxGetScratchMemorySizeDX12"
+        }
+      ]
+    },
+    {
+      "dll": "amd_ags_x64.dll",
+      "count": 10,
+      "functions": [
+        {
+          "hint": 31,
+          "name": "agsDriverExtensionsDX12_PushMarker"
+        },
+        {
+          "hint": 29,
+          "name": "agsDriverExtensionsDX12_DestroyDevice"
+        },
+        {
+          "hint": 1,
+          "name": "agsDeInitialize"
+        },
+        {
+          "hint": 30,
+          "name": "agsDriverExtensionsDX12_PopMarker"
+        },
+        {
+          "hint": 34,
+          "name": "agsInitialize"
+        },
+        {
+          "hint": 22,
+          "name": "agsDriverExtensionsDX11_SetDiskShaderCacheEnabled"
+        },
+        {
+          "hint": 32,
+          "name": "agsDriverExtensionsDX12_SetMarker"
+        },
+        {
+          "hint": 4,
+          "name": "agsDriverExtensionsDX11_CreateDevice"
+        },
+        {
+          "hint": 26,
+          "name": "agsDriverExtensionsDX12_CreateDevice"
+        },
+        {
+          "hint": 23,
+          "name": "agsDriverExtensionsDX11_SetMaxAsyncCompileThreadCount"
+        }
+      ]
+    },
+    {
+      "dll": "EOSSDK-Win64-Shipping.dll",
+      "count": 48,
+      "functions": [
+        {
+          "hint": 99,
+          "name": "EOS_Auth_CopyUserAuthToken"
+        },
+        {
+          "hint": 98,
+          "name": "EOS_Auth_CopyIdToken"
+        },
+        {
+          "hint": 97,
+          "name": "EOS_Auth_AddNotifyLoginStatusChanged"
+        },
+        {
+          "hint": 17,
+          "name": "EOS_Achievements_QueryPlayerAchievements"
+        },
+        {
+          "hint": 6,
+          "name": "EOS_Achievements_CopyPlayerAchievementByAchievementId"
+        },
+        {
+          "hint": 19,
+          "name": "EOS_Achievements_UnlockAchievements"
+        },
+        {
+          "hint": 1,
+          "name": "EOS_Achievements_AddNotifyAchievementsUnlockedV2"
+        },
+        {
+          "hint": 18,
+          "name": "EOS_Achievements_RemoveNotifyAchievementsUnlocked"
+        },
+        {
+          "hint": 218,
+          "name": "EOS_Ecom_QueryOwnership"
+        },
+        {
+          "hint": 103,
+          "name": "EOS_Auth_GetLoginStatus"
+        },
+        {
+          "hint": 109,
+          "name": "EOS_Auth_Login"
+        },
+        {
+          "hint": 396,
+          "name": "EOS_Platform_CheckForLauncherAndRestart"
+        },
+        {
+          "hint": 412,
+          "name": "EOS_Platform_GetLeaderboardsInterface"
+        },
+        {
+          "hint": 428,
+          "name": "EOS_Platform_GetStatsInterface"
+        },
+        {
+          "hint": 398,
+          "name": "EOS_Platform_GetAchievementsInterface"
+        },
+        {
+          "hint": 431,
+          "name": "EOS_Platform_GetUserInfoInterface"
+        },
+        {
+          "hint": 413,
+          "name": "EOS_Platform_GetLobbyInterface"
+        },
+        {
+          "hint": 409,
+          "name": "EOS_Platform_GetFriendsInterface"
+        },
+        {
+          "hint": 408,
+          "name": "EOS_Platform_GetEcomInterface"
+        },
+        {
+          "hint": 405,
+          "name": "EOS_Platform_GetConnectInterface"
+        },
+        {
+          "hint": 404,
+          "name": "EOS_Platform_GetAuthInterface"
+        },
+        {
+          "hint": 437,
+          "name": "EOS_Platform_Tick"
+        },
+        {
+          "hint": 621,
+          "name": "EOS_Stats_Stat_Release"
+        },
+        {
+          "hint": 279,
+          "name": "EOS_Leaderboards_QueryLeaderboardRanks"
+        },
+        {
+          "hint": 15,
+          "name": "EOS_Achievements_PlayerAchievement_Release"
+        },
+        {
+          "hint": 133,
+          "name": "EOS_Connect_AddNotifyAuthExpiration"
+        },
+        {
+          "hint": 153,
+          "name": "EOS_Connect_QueryExternalAccountMappings"
+        },
+        {
+          "hint": 141,
+          "name": "EOS_Connect_CreateUser"
+        },
+        {
+          "hint": 152,
+          "name": "EOS_Connect_Login"
+        },
+        {
+          "hint": 107,
+          "name": "EOS_Auth_IdToken_Release"
+        },
+        {
+          "hint": 113,
+          "name": "EOS_Auth_Token_Release"
+        },
+        {
+          "hint": 432,
+          "name": "EOS_Platform_Release"
+        },
+        {
+          "hint": 359,
+          "name": "EOS_Logging_SetLogLevel"
+        },
+        {
+          "hint": 358,
+          "name": "EOS_Logging_SetCallback"
+        },
+        {
+          "hint": 670,
+          "name": "EOS_UserInfo_QueryUserInfoByExternalAccount"
+        },
+        {
+          "hint": 668,
+          "name": "EOS_UserInfo_QueryUserInfo"
+        },
+        {
+          "hint": 238,
+          "name": "EOS_Friends_QueryFriends"
+        },
+        {
+          "hint": 617,
+          "name": "EOS_Stats_CopyStatByName"
+        },
+        {
+          "hint": 620,
+          "name": "EOS_Stats_QueryStats"
+        },
+        {
+          "hint": 619,
+          "name": "EOS_Stats_IngestStat"
+        },
+        {
+          "hint": 280,
+          "name": "EOS_Leaderboards_QueryLeaderboardUserScores"
+        },
+        {
+          "hint": 186,
+          "name": "EOS_EResult_ToString"
+        },
+        {
+          "hint": 227,
+          "name": "EOS_EpicAccountId_FromString"
+        },
+        {
+          "hint": 471,
+          "name": "EOS_ProductUserId_IsValid"
+        },
+        {
+          "hint": 472,
+          "name": "EOS_ProductUserId_ToString"
+        },
+        {
+          "hint": 244,
+          "name": "EOS_Initialize"
+        },
+        {
+          "hint": 615,
+          "name": "EOS_Shutdown"
+        },
+        {
+          "hint": 397,
+          "name": "EOS_Platform_Create"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "count": 181,
+      "functions": [
+        {
+          "hint": 960,
+          "name": "LoadLibraryExA"
+        },
+        {
+          "hint": 1370,
+          "name": "SetThreadDescription"
+        },
+        {
+          "hint": 807,
+          "name": "GetVolumePathNameW"
+        },
+        {
+          "hint": 1320,
+          "name": "SetFilePointer"
+        },
+        {
+          "hint": 805,
+          "name": "GetVolumeNameForVolumeMountPointW"
+        },
+        {
+          "hint": 287,
+          "name": "DeviceIoControl"
+        },
+        {
+          "hint": 772,
+          "name": "GetThreadPriority"
+        },
+        {
+          "hint": 1119,
+          "name": "RaiseException"
+        },
+        {
+          "hint": 633,
+          "name": "GetModuleHandleExW"
+        },
+        {
+          "hint": 689,
+          "name": "GetProcAddress"
+        },
+        {
+          "hint": 959,
+          "name": "LoadLibraryA"
+        },
+        {
+          "hint": 426,
+          "name": "FormatMessageA"
+        },
+        {
+          "hint": 1003,
+          "name": "MultiByteToWideChar"
+        },
+        {
+          "hint": 1541,
+          "name": "WideCharToMultiByte"
+        },
+        {
+          "hint": 134,
+          "name": "CloseHandle"
+        },
+        {
+          "hint": 866,
+          "name": "InitializeCriticalSection"
+        },
+        {
+          "hint": 307,
+          "name": "EnterCriticalSection"
+        },
+        {
+          "hint": 955,
+          "name": "LeaveCriticalSection"
+        },
+        {
+          "hint": 1453,
+          "name": "TryEnterCriticalSection"
+        },
+        {
+          "hint": 271,
+          "name": "DeleteCriticalSection"
+        },
+        {
+          "hint": 1308,
+          "name": "SetEvent"
+        },
+        {
+          "hint": 1502,
+          "name": "WaitForSingleObject"
+        },
+        {
+          "hint": 187,
+          "name": "CreateEventA"
+        },
+        {
+          "hint": 1411,
+          "name": "Sleep"
+        },
+        {
+          "hint": 1500,
+          "name": "WaitForMultipleObjects"
+        },
+        {
+          "hint": 1379,
+          "name": "SetThreadPriority"
+        },
+        {
+          "hint": 431,
+          "name": "FreeLibrary"
+        },
+        {
+          "hint": 634,
+          "name": "GetModuleHandleW"
+        },
+        {
+          "hint": 962,
+          "name": "LoadLibraryW"
+        },
+        {
+          "hint": 185,
+          "name": "CreateDirectoryW"
+        },
+        {
+          "hint": 584,
+          "name": "GetFileAttributesW"
+        },
+        {
+          "hint": 539,
+          "name": "GetCurrentProcess"
+        },
+        {
+          "hint": 544,
+          "name": "GetCurrentThreadId"
+        },
+        {
+          "hint": 746,
+          "name": "GetSystemTime"
+        },
+        {
+          "hint": 612,
+          "name": "GetLocalTime"
+        },
+        {
+          "hint": 779,
+          "name": "GetTickCount64"
+        },
+        {
+          "hint": 677,
+          "name": "GetPhysicallyInstalledSystemMemory"
+        },
+        {
+          "hint": 630,
+          "name": "GetModuleFileNameW"
+        },
+        {
+          "hint": 1355,
+          "name": "SetProcessWorkingSetSize"
+        },
+        {
+          "hint": 1422,
+          "name": "SystemTimeToFileTime"
+        },
+        {
+          "hint": 605,
+          "name": "GetGeoInfoA"
+        },
+        {
+          "hint": 614,
+          "name": "GetLocaleInfoEx"
+        },
+        {
+          "hint": 934,
+          "name": "K32GetProcessMemoryInfo"
+        },
+        {
+          "hint": 194,
+          "name": "CreateFileA"
+        },
+        {
+          "hint": 202,
+          "name": "CreateFileW"
+        },
+        {
+          "hint": 273,
+          "name": "DeleteFileA"
+        },
+        {
+          "hint": 590,
+          "name": "GetFileSize"
+        },
+        {
+          "hint": 1136,
+          "name": "ReadFile"
+        },
+        {
+          "hint": 1561,
+          "name": "WriteFile"
+        },
+        {
+          "hint": 760,
+          "name": "GetTempPathA"
+        },
+        {
+          "hint": 758,
+          "name": "GetTempFileNameA"
+        },
+        {
+          "hint": 1097,
+          "name": "QueryPerformanceCounter"
+        },
+        {
+          "hint": 1098,
+          "name": "QueryPerformanceFrequency"
+        },
+        {
+          "hint": 223,
+          "name": "CreateProcessA"
+        },
+        {
+          "hint": 483,
+          "name": "GetComputerNameW"
+        },
+        {
+          "hint": 1201,
+          "name": "ReleaseSemaphore"
+        },
+        {
+          "hint": 234,
+          "name": "CreateSemaphoreW"
+        },
+        {
+          "hint": 189,
+          "name": "CreateEventExW"
+        },
+        {
+          "hint": 1395,
+          "name": "SetUnhandledExceptionFilter"
+        },
+        {
+          "hint": 611,
+          "name": "GetLastError"
+        },
+        {
+          "hint": 19,
+          "name": "AddVectoredExceptionHandler"
+        },
+        {
+          "hint": 1212,
+          "name": "RemoveVectoredExceptionHandler"
+        },
+        {
+          "hint": 190,
+          "name": "CreateEventW"
+        },
+        {
+          "hint": 543,
+          "name": "GetCurrentThread"
+        },
+        {
+          "hint": 762,
+          "name": "GetThreadContext"
+        },
+        {
+          "hint": 893,
+          "name": "IsDebuggerPresent"
+        },
+        {
+          "hint": 867,
+          "name": "InitializeCriticalSectionAndSpinCount"
+        },
+        {
+          "hint": 1372,
+          "name": "SetThreadExecutionState"
+        },
+        {
+          "hint": 778,
+          "name": "GetTickCount"
+        },
+        {
+          "hint": 615,
+          "name": "GetLocaleInfoW"
+        },
+        {
+          "hint": 377,
+          "name": "FindClose"
+        },
+        {
+          "hint": 619,
+          "name": "GetLogicalProcessorInformation"
+        },
+        {
+          "hint": 1002,
+          "name": "MulDiv"
+        },
+        {
+          "hint": 725,
+          "name": "GetStdHandle"
+        },
+        {
+          "hint": 1359,
+          "name": "SetStdHandle"
+        },
+        {
+          "hint": 533,
+          "name": "GetCurrentDirectoryW"
+        },
+        {
+          "hint": 831,
+          "name": "GlobalMemoryStatusEx"
+        },
+        {
+          "hint": 382,
+          "name": "FindFirstFileExA"
+        },
+        {
+          "hint": 428,
+          "name": "FreeConsole"
+        },
+        {
+          "hint": 21,
+          "name": "AllocConsole"
+        },
+        {
+          "hint": 523,
+          "name": "GetConsoleWindow"
+        },
+        {
+          "hint": 540,
+          "name": "GetCurrentProcessId"
+        },
+        {
+          "hint": 965,
+          "name": "LoadResource"
+        },
+        {
+          "hint": 983,
+          "name": "LockResource"
+        },
+        {
+          "hint": 1410,
+          "name": "SizeofResource"
+        },
+        {
+          "hint": 410,
+          "name": "FindResourceW"
+        },
+        {
+          "hint": 1306,
+          "name": "SetEnvironmentVariableW"
+        },
+        {
+          "hint": 354,
+          "name": "ExitProcess"
+        },
+        {
+          "hint": 480,
+          "name": "GetComputerNameA"
+        },
+        {
+          "hint": 613,
+          "name": "GetLocaleInfoA"
+        },
+        {
+          "hint": 240,
+          "name": "CreateThread"
+        },
+        {
+          "hint": 1033,
+          "name": "OpenProcess"
+        },
+        {
+          "hint": 917,
+          "name": "K32EnumProcessModules"
+        },
+        {
+          "hint": 926,
+          "name": "K32GetModuleBaseNameA"
+        },
+        {
+          "hint": 930,
+          "name": "K32GetModuleInformation"
+        },
+        {
+          "hint": 276,
+          "name": "DeleteFileW"
+        },
+        {
+          "hint": 400,
+          "name": "FindNextFileW"
+        },
+        {
+          "hint": 591,
+          "name": "GetFileSizeEx"
+        },
+        {
+          "hint": 996,
+          "name": "MoveFileExW"
+        },
+        {
+          "hint": 620,
+          "name": "GetLogicalProcessorInformationEx"
+        },
+        {
+          "hint": 800,
+          "name": "GetVersionExW"
+        },
+        {
+          "hint": 961,
+          "name": "LoadLibraryExW"
+        },
+        {
+          "hint": 968,
+          "name": "LocalAlloc"
+        },
+        {
+          "hint": 972,
+          "name": "LocalFree"
+        },
+        {
+          "hint": 172,
+          "name": "CopyFileW"
+        },
+        {
+          "hint": 667,
+          "name": "GetOverlappedResult"
+        },
+        {
+          "hint": 113,
+          "name": "CancelIo"
+        },
+        {
+          "hint": 668,
+          "name": "GetOverlappedResultEx"
+        },
+        {
+          "hint": 1427,
+          "name": "TerminateThread"
+        },
+        {
+          "hint": 1368,
+          "name": "SetThreadAffinityMask"
+        },
+        {
+          "hint": 1412,
+          "name": "SleepConditionVariableCS"
+        },
+        {
+          "hint": 1511,
+          "name": "WakeConditionVariable"
+        },
+        {
+          "hint": 868,
+          "name": "InitializeCriticalSectionEx"
+        },
+        {
+          "hint": 864,
+          "name": "InitializeConditionVariable"
+        },
+        {
+          "hint": 1503,
+          "name": "WaitForSingleObjectEx"
+        },
+        {
+          "hint": 1510,
+          "name": "WakeAllConditionVariable"
+        },
+        {
+          "hint": 1480,
+          "name": "VerSetConditionMask"
+        },
+        {
+          "hint": 604,
+          "name": "GetFullPathNameW"
+        },
+        {
+          "hint": 1045,
+          "name": "OutputDebugStringW"
+        },
+        {
+          "hint": 1335,
+          "name": "SetLastError"
+        },
+        {
+          "hint": 739,
+          "name": "GetSystemDirectoryW"
+        },
+        {
+          "hint": 629,
+          "name": "GetModuleFileNameA"
+        },
+        {
+          "hint": 632,
+          "name": "GetModuleHandleExA"
+        },
+        {
+          "hint": 1594,
+          "name": "lstrcmpA"
+        },
+        {
+          "hint": 1484,
+          "name": "VerifyVersionInfoW"
+        },
+        {
+          "hint": 366,
+          "name": "FileTimeToSystemTime"
+        },
+        {
+          "hint": 1044,
+          "name": "OutputDebugStringA"
+        },
+        {
+          "hint": 1550,
+          "name": "WriteConsoleA"
+        },
+        {
+          "hint": 1289,
+          "name": "SetConsoleTitleA"
+        },
+        {
+          "hint": 1369,
+          "name": "SetThreadContext"
+        },
+        {
+          "hint": 388,
+          "name": "FindFirstFileW"
+        },
+        {
+          "hint": 748,
+          "name": "GetSystemTimeAsFileTime"
+        },
+        {
+          "hint": 723,
+          "name": "GetStartupInfoW"
+        },
+        {
+          "hint": 900,
+          "name": "IsProcessorFeaturePresent"
+        },
+        {
+          "hint": 1426,
+          "name": "TerminateProcess"
+        },
+        {
+          "hint": 1460,
+          "name": "UnhandledExceptionFilter"
+        },
+        {
+          "hint": 1241,
+          "name": "RtlVirtualUnwind"
+        },
+        {
+          "hint": 1234,
+          "name": "RtlLookupFunctionEntry"
+        },
+        {
+          "hint": 1227,
+          "name": "RtlCaptureContext"
+        },
+        {
+          "hint": 383,
+          "name": "FindFirstFileExW"
+        },
+        {
+          "hint": 1423,
+          "name": "SystemTimeToTzSpecificLocalTime"
+        },
+        {
+          "hint": 435,
+          "name": "FreeResource"
+        },
+        {
+          "hint": 1219,
+          "name": "ResetEvent"
+        },
+        {
+          "hint": 1488,
+          "name": "VirtualFree"
+        },
+        {
+          "hint": 1485,
+          "name": "VirtualAlloc"
+        },
+        {
+          "hint": 1,
+          "name": "AcquireSRWLockShared"
+        },
+        {
+          "hint": 0,
+          "name": "AcquireSRWLockExclusive"
+        },
+        {
+          "hint": 1200,
+          "name": "ReleaseSRWLockShared"
+        },
+        {
+          "hint": 1199,
+          "name": "ReleaseSRWLockExclusive"
+        },
+        {
+          "hint": 872,
+          "name": "InitializeSRWLock"
+        },
+        {
+          "hint": 241,
+          "name": "CreateThreadpool"
+        },
+        {
+          "hint": 1386,
+          "name": "SetThreadpoolThreadMaximum"
+        },
+        {
+          "hint": 398,
+          "name": "FindNextFileA"
+        },
+        {
+          "hint": 1287,
+          "name": "SetConsoleScreenBufferSize"
+        },
+        {
+          "hint": 871,
+          "name": "InitializeSListHead"
+        },
+        {
+          "hint": 861,
+          "name": "InitOnceComplete"
+        },
+        {
+          "hint": 860,
+          "name": "InitOnceBeginInitialize"
+        },
+        {
+          "hint": 1445,
+          "name": "TlsFree"
+        },
+        {
+          "hint": 1447,
+          "name": "TlsSetValue"
+        },
+        {
+          "hint": 1446,
+          "name": "TlsGetValue"
+        },
+        {
+          "hint": 1444,
+          "name": "TlsAlloc"
+        },
+        {
+          "hint": 255,
+          "name": "CreateWaitableTimerW"
+        },
+        {
+          "hint": 1404,
+          "name": "SetWaitableTimer"
+        },
+        {
+          "hint": 1225,
+          "name": "ResumeThread"
+        },
+        {
+          "hint": 1040,
+          "name": "OpenThread"
+        },
+        {
+          "hint": 518,
+          "name": "GetConsoleScreenBufferInfo"
+        },
+        {
+          "hint": 654,
+          "name": "GetNumaNodeProcessorMask"
+        },
+        {
+          "hint": 652,
+          "name": "GetNumaHighestNodeNumber"
+        },
+        {
+          "hint": 609,
+          "name": "GetLargePageMinimum"
+        },
+        {
+          "hint": 1493,
+          "name": "VirtualQuery"
+        },
+        {
+          "hint": 742,
+          "name": "GetSystemInfo"
+        },
+        {
+          "hint": 541,
+          "name": "GetCurrentProcessorNumber"
+        },
+        {
+          "hint": 705,
+          "name": "GetProcessTimes"
+        },
+        {
+          "hint": 415,
+          "name": "FlsFree"
+        },
+        {
+          "hint": 417,
+          "name": "FlsSetValue"
+        },
+        {
+          "hint": 414,
+          "name": "FlsAlloc"
+        },
+        {
+          "hint": 571,
+          "name": "GetEnvironmentVariableA"
+        },
+        {
+          "hint": 1390,
+          "name": "SetThreadpoolWait"
+        },
+        {
+          "hint": 245,
+          "name": "CreateThreadpoolWait"
+        },
+        {
+          "hint": 1454,
+          "name": "TrySubmitThreadpoolCallback"
+        },
+        {
+          "hint": 139,
+          "name": "CloseThreadpool"
+        }
+      ]
+    },
+    {
+      "dll": "USER32.dll",
+      "count": 100,
+      "functions": [
+        {
+          "hint": 588,
+          "name": "LoadImageW"
+        },
+        {
+          "hint": 586,
+          "name": "LoadIconW"
+        },
+        {
+          "hint": 584,
+          "name": "LoadCursorW"
+        },
+        {
+          "hint": 580,
+          "name": "LoadBitmapW"
+        },
+        {
+          "hint": 253,
+          "name": "EnumDisplayMonitors"
+        },
+        {
+          "hint": 391,
+          "name": "GetMonitorInfoW"
+        },
+        {
+          "hint": 190,
+          "name": "DisplayConfigGetDeviceInfo"
+        },
+        {
+          "hint": 252,
+          "name": "EnumDisplayDevicesW"
+        },
+        {
+          "hint": 257,
+          "name": "EnumDisplaySettingsW"
+        },
+        {
+          "hint": 458,
+          "name": "GetUpdateRect"
+        },
+        {
+          "hint": 243,
+          "name": "EndPaint"
+        },
+        {
+          "hint": 16,
+          "name": "BeginPaint"
+        },
+        {
+          "hint": 759,
+          "name": "ReleaseDC"
+        },
+        {
+          "hint": 788,
+          "name": "SetActiveWindow"
+        },
+        {
+          "hint": 954,
+          "name": "UpdateWindow"
+        },
+        {
+          "hint": 222,
+          "name": "DrawTextW"
+        },
+        {
+          "hint": 779,
+          "name": "SendInput"
+        },
+        {
+          "hint": 281,
+          "name": "GetActiveWindow"
+        },
+        {
+          "hint": 181,
+          "name": "DestroyWindow"
+        },
+        {
+          "hint": 939,
+          "name": "UnregisterClassW"
+        },
+        {
+          "hint": 977,
+          "name": "WaitMessage"
+        },
+        {
+          "hint": 680,
+          "name": "PeekMessageW"
+        },
+        {
+          "hint": 212,
+          "name": "DrawFrameControl"
+        },
+        {
+          "hint": 432,
+          "name": "GetRawInputDeviceList"
+        },
+        {
+          "hint": 746,
+          "name": "RegisterRawInputDevices"
+        },
+        {
+          "hint": 431,
+          "name": "GetRawInputDeviceInfoW"
+        },
+        {
+          "hint": 681,
+          "name": "PhysicalToLogicalPoint"
+        },
+        {
+          "hint": 604,
+          "name": "LogicalToPhysicalPoint"
+        },
+        {
+          "hint": 397,
+          "name": "GetPhysicalCursorPos"
+        },
+        {
+          "hint": 838,
+          "name": "SetPhysicalCursorPos"
+        },
+        {
+          "hint": 757,
+          "name": "RegisterWindowMessageW"
+        },
+        {
+          "hint": 306,
+          "name": "GetClientRect"
+        },
+        {
+          "hint": 355,
+          "name": "GetKeyNameTextW"
+        },
+        {
+          "hint": 357,
+          "name": "GetKeyboardLayout"
+        },
+        {
+          "hint": 360,
+          "name": "GetKeyboardLayoutNameW"
+        },
+        {
+          "hint": 340,
+          "name": "GetForegroundWindow"
+        },
+        {
+          "hint": 429,
+          "name": "GetRawInputData"
+        },
+        {
+          "hint": 654,
+          "name": "MonitorFromWindow"
+        },
+        {
+          "hint": 396,
+          "name": "GetParent"
+        },
+        {
+          "hint": 876,
+          "name": "SetWindowLongPtrW"
+        },
+        {
+          "hint": 477,
+          "name": "GetWindowLongPtrW"
+        },
+        {
+          "hint": 532,
+          "name": "InvalidateRect"
+        },
+        {
+          "hint": 527,
+          "name": "InsertMenuItemW"
+        },
+        {
+          "hint": 65,
+          "name": "CheckMenuItem"
+        },
+        {
+          "hint": 445,
+          "name": "GetSystemMenu"
+        },
+        {
+          "hint": 215,
+          "name": "DrawMenuBar"
+        },
+        {
+          "hint": 551,
+          "name": "IsIconic"
+        },
+        {
+          "hint": 878,
+          "name": "SetWindowPlacement"
+        },
+        {
+          "hint": 115,
+          "name": "CreateWindowExW"
+        },
+        {
+          "hint": 729,
+          "name": "RegisterClassExW"
+        },
+        {
+          "hint": 685,
+          "name": "PostQuitMessage"
+        },
+        {
+          "hint": 168,
+          "name": "DefWindowProcW"
+        },
+        {
+          "hint": 684,
+          "name": "PostMessageW"
+        },
+        {
+          "hint": 319,
+          "name": "GetCursorInfo"
+        },
+        {
+          "hint": 794,
+          "name": "SetClassLongPtrW"
+        },
+        {
+          "hint": 76,
+          "name": "ClipCursor"
+        },
+        {
+          "hint": 75,
+          "name": "ClientToScreen"
+        },
+        {
+          "hint": 801,
+          "name": "SetCursor"
+        },
+        {
+          "hint": 891,
+          "name": "ShowCursor"
+        },
+        {
+          "hint": 883,
+          "name": "SetWindowTextA"
+        },
+        {
+          "hint": 817,
+          "name": "SetForegroundWindow"
+        },
+        {
+          "hint": 576,
+          "name": "KillTimer"
+        },
+        {
+          "hint": 863,
+          "name": "SetTimer"
+        },
+        {
+          "hint": 356,
+          "name": "GetKeyState"
+        },
+        {
+          "hint": 816,
+          "name": "SetFocus"
+        },
+        {
+          "hint": 277,
+          "name": "FlashWindowEx"
+        },
+        {
+          "hint": 478,
+          "name": "GetWindowLongW"
+        },
+        {
+          "hint": 492,
+          "name": "GetWindowThreadProcessId"
+        },
+        {
+          "hint": 735,
+          "name": "RegisterDeviceNotificationW"
+        },
+        {
+          "hint": 687,
+          "name": "PostThreadMessageW"
+        },
+        {
+          "hint": 446,
+          "name": "GetSystemMetrics"
+        },
+        {
+          "hint": 649,
+          "name": "MessageBoxW"
+        },
+        {
+          "hint": 531,
+          "name": "IntersectRect"
+        },
+        {
+          "hint": 912,
+          "name": "SystemParametersInfoW"
+        },
+        {
+          "hint": 846,
+          "name": "SetPropA"
+        },
+        {
+          "hint": 321,
+          "name": "GetDC"
+        },
+        {
+          "hint": 785,
+          "name": "SendMessageW"
+        },
+        {
+          "hint": 896,
+          "name": "ShowWindow"
+        },
+        {
+          "hint": 940,
+          "name": "UnregisterDeviceNotification"
+        },
+        {
+          "hint": 32,
+          "name": "CallWindowProcW"
+        },
+        {
+          "hint": 642,
+          "name": "MessageBoxA"
+        },
+        {
+          "hint": 425,
+          "name": "GetPropA"
+        },
+        {
+          "hint": 0,
+          "name": "ActivateKeyboardLayout"
+        },
+        {
+          "hint": 189,
+          "name": "DispatchMessageW"
+        },
+        {
+          "hint": 928,
+          "name": "TranslateMessage"
+        },
+        {
+          "hint": 389,
+          "name": "GetMessageW"
+        },
+        {
+          "hint": 803,
+          "name": "SetCursorPos"
+        },
+        {
+          "hint": 884,
+          "name": "SetWindowTextW"
+        },
+        {
+          "hint": 770,
+          "name": "ScreenToClient"
+        },
+        {
+          "hint": 2,
+          "name": "AdjustWindowRect"
+        },
+        {
+          "hint": 636,
+          "name": "MapVirtualKeyW"
+        },
+        {
+          "hint": 879,
+          "name": "SetWindowPos"
+        },
+        {
+          "hint": 186,
+          "name": "DialogBoxParamW"
+        },
+        {
+          "hint": 241,
+          "name": "EndDialog"
+        },
+        {
+          "hint": 331,
+          "name": "GetDlgItem"
+        },
+        {
+          "hint": 64,
+          "name": "CheckDlgButton"
+        },
+        {
+          "hint": 548,
+          "name": "IsDlgButtonChecked"
+        },
+        {
+          "hint": 776,
+          "name": "SendDlgItemMessageW"
+        },
+        {
+          "hint": 238,
+          "name": "EnableWindow"
+        },
+        {
+          "hint": 484,
+          "name": "GetWindowRect"
+        }
+      ]
+    },
+    {
+      "dll": "GDI32.dll",
+      "count": 17,
+      "functions": [
+        {
+          "hint": 2,
+          "name": "AddFontMemResourceEx"
+        },
+        {
+          "hint": 662,
+          "name": "GetObjectW"
+        },
+        {
+          "hint": 890,
+          "name": "SetTextColor"
+        },
+        {
+          "hint": 365,
+          "name": "DeleteObject"
+        },
+        {
+          "hint": 612,
+          "name": "GetDeviceCaps"
+        },
+        {
+          "hint": 679,
+          "name": "GetStockObject"
+        },
+        {
+          "hint": 19,
+          "name": "BitBlt"
+        },
+        {
+          "hint": 49,
+          "name": "CreateCompatibleDC"
+        },
+        {
+          "hint": 68,
+          "name": "CreateFontW"
+        },
+        {
+          "hint": 362,
+          "name": "DeleteDC"
+        },
+        {
+          "hint": 699,
+          "name": "GetTextExtentPointW"
+        },
+        {
+          "hint": 777,
+          "name": "RemoveFontMemResourceEx"
+        },
+        {
+          "hint": 842,
+          "name": "SelectObject"
+        },
+        {
+          "hint": 850,
+          "name": "SetBkMode"
+        },
+        {
+          "hint": 903,
+          "name": "StretchBlt"
+        },
+        {
+          "hint": 886,
+          "name": "SetStretchBltMode"
+        },
+        {
+          "hint": 48,
+          "name": "CreateCompatibleBitmap"
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "count": 19,
+      "functions": [
+        {
+          "hint": 379,
+          "name": "GetUserNameW"
+        },
+        {
+          "hint": 652,
+          "name": "RegOpenKeyExW"
+        },
+        {
+          "hint": 297,
+          "name": "EventWriteTransfer"
+        },
+        {
+          "hint": 665,
+          "name": "RegQueryValueExW"
+        },
+        {
+          "hint": 603,
+          "name": "RegCloseKey"
+        },
+        {
+          "hint": 611,
+          "name": "RegCreateKeyExA"
+        },
+        {
+          "hint": 651,
+          "name": "RegOpenKeyExA"
+        },
+        {
+          "hint": 664,
+          "name": "RegQueryValueExA"
+        },
+        {
+          "hint": 680,
+          "name": "RegSetValueExA"
+        },
+        {
+          "hint": 533,
+          "name": "OpenProcessToken"
+        },
+        {
+          "hint": 31,
+          "name": "AdjustTokenPrivileges"
+        },
+        {
+          "hint": 290,
+          "name": "EventSetInformation"
+        },
+        {
+          "hint": 291,
+          "name": "EventUnregister"
+        },
+        {
+          "hint": 430,
+          "name": "LookupPrivilegeValueA"
+        },
+        {
+          "hint": 194,
+          "name": "CryptAcquireContextW"
+        },
+        {
+          "hint": 220,
+          "name": "CryptReleaseContext"
+        },
+        {
+          "hint": 210,
+          "name": "CryptGenRandom"
+        },
+        {
+          "hint": 640,
+          "name": "RegGetValueA"
+        },
+        {
+          "hint": 289,
+          "name": "EventRegister"
+        }
+      ]
+    },
+    {
+      "dll": "SHELL32.dll",
+      "count": 6,
+      "functions": [
+        {
+          "hint": 439,
+          "name": "ShellExecuteExW"
+        },
+        {
+          "hint": 440,
+          "name": "ShellExecuteW"
+        },
+        {
+          "hint": 345,
+          "name": "SHGetFolderPathW"
+        },
+        {
+          "hint": 155,
+          "name": "SHCreateDirectoryExW"
+        },
+        {
+          "hint": 355,
+          "name": "SHGetKnownFolderPath"
+        },
+        {
+          "ordinal": 165
+        }
+      ]
+    },
+    {
+      "dll": "ole32.dll",
+      "count": 11,
+      "functions": [
+        {
+          "hint": 523,
+          "name": "StringFromCLSID"
+        },
+        {
+          "hint": 140,
+          "name": "CoTaskMemFree"
+        },
+        {
+          "hint": 524,
+          "name": "StringFromGUID2"
+        },
+        {
+          "hint": 16,
+          "name": "CLSIDFromString"
+        },
+        {
+          "hint": 463,
+          "name": "PropVariantClear"
+        },
+        {
+          "hint": 139,
+          "name": "CoTaskMemAlloc"
+        },
+        {
+          "hint": 97,
+          "name": "CoInitializeEx"
+        },
+        {
+          "hint": 135,
+          "name": "CoSetProxyBlanket"
+        },
+        {
+          "hint": 43,
+          "name": "CoCreateInstance"
+        },
+        {
+          "hint": 144,
+          "name": "CoUninitialize"
+        },
+        {
+          "hint": 96,
+          "name": "CoInitialize"
+        }
+      ]
+    },
+    {
+      "dll": "OLEAUT32.dll",
+      "count": 3,
+      "functions": [
+        {
+          "ordinal": 9
+        },
+        {
+          "ordinal": 6
+        },
+        {
+          "ordinal": 2
+        }
+      ]
+    },
+    {
+      "dll": "MSVCP140.dll",
+      "count": 79,
+      "functions": [
+        {
+          "hint": 1409,
+          "name": "_Mtx_destroy_in_situ"
+        },
+        {
+          "hint": 1412,
+          "name": "_Mtx_init_in_situ"
+        },
+        {
+          "hint": 1350,
+          "name": "?xsputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEBD_J@Z"
+        },
+        {
+          "hint": 1347,
+          "name": "?xsgetn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEAD_J@Z"
+        },
+        {
+          "hint": 1307,
+          "name": "?uflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ"
+        },
+        {
+          "hint": 1277,
+          "name": "?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ"
+        },
+        {
+          "hint": 1237,
+          "name": "?showmanyc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JXZ"
+        },
+        {
+          "hint": 1205,
+          "name": "?setbuf@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAPEAV12@PEAD_J@Z"
+        },
+        {
+          "hint": 1014,
+          "name": "?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAXAEBVlocale@2@@Z"
+        },
+        {
+          "hint": 639,
+          "name": "?_Unlock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ"
+        },
+        {
+          "hint": 552,
+          "name": "?_Lock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ"
+        },
+        {
+          "hint": 128,
+          "name": "??1?$basic_iostream@DU?$char_traits@D@std@@@std@@UEAA@XZ"
+        },
+        {
+          "hint": 19,
+          "name": "??0?$basic_iostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@@Z"
+        },
+        {
+          "hint": 872,
+          "name": "?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@XZ"
+        },
+        {
+          "hint": 580,
+          "name": "?_Osfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAXXZ"
+        },
+        {
+          "hint": 12,
+          "name": "??0?$basic_ios@DU?$char_traits@D@std@@@std@@IEAA@XZ"
+        },
+        {
+          "hint": 1221,
+          "name": "?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QEAAXH_N@Z"
+        },
+        {
+          "hint": 125,
+          "name": "??1?$basic_ios@DU?$char_traits@D@std@@@std@@UEAA@XZ"
+        },
+        {
+          "hint": 586,
+          "name": "?_Pninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAPEADXZ"
+        },
+        {
+          "hint": 1249,
+          "name": "?sputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAA_JPEBD_J@Z"
+        },
+        {
+          "hint": 1246,
+          "name": "?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHD@Z"
+        },
+        {
+          "hint": 137,
+          "name": "??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAA@XZ"
+        },
+        {
+          "hint": 47,
+          "name": "??0?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAA@XZ"
+        },
+        {
+          "hint": 629,
+          "name": "?_Throw_Cpp_error@std@@YAXH@Z"
+        },
+        {
+          "hint": 1358,
+          "name": "_Cnd_do_broadcast_at_thread_exit"
+        },
+        {
+          "hint": 1460,
+          "name": "_Thrd_id"
+        },
+        {
+          "hint": 1461,
+          "name": "_Thrd_join"
+        },
+        {
+          "hint": 1425,
+          "name": "_Query_perf_frequency"
+        },
+        {
+          "hint": 1424,
+          "name": "_Query_perf_counter"
+        },
+        {
+          "hint": 977,
+          "name": "?id@?$ctype@_W@std@@2V0locale@2@A"
+        },
+        {
+          "hint": 440,
+          "name": "?_Getcat@?$ctype@_W@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z"
+        },
+        {
+          "hint": 1305,
+          "name": "?toupper@?$ctype@_W@std@@QEBAPEB_WPEA_WPEB_W@Z"
+        },
+        {
+          "hint": 469,
+          "name": "?_Getgloballocale@locale@std@@CAPEAV_Locimp@12@XZ"
+        },
+        {
+          "hint": 527,
+          "name": "?_Init@locale@std@@CAPEAV_Locimp@12@_N@Z"
+        },
+        {
+          "hint": 570,
+          "name": "?_Makeloc@_Locimp@locale@std@@CAPEAV123@AEBV_Locinfo@3@HPEAV123@PEBV23@@Z"
+        },
+        {
+          "hint": 579,
+          "name": "?_New_Locimp@_Locimp@locale@std@@CAPEAV123@_N@Z"
+        },
+        {
+          "hint": 305,
+          "name": "??Bid@locale@std@@QEAA_KXZ"
+        },
+        {
+          "hint": 177,
+          "name": "??4?$_Yarn@D@std@@QEAAAEAV01@PEBD@Z"
+        },
+        {
+          "hint": 478,
+          "name": "?_Getname@_Locinfo@std@@QEBAPEBDXZ"
+        },
+        {
+          "hint": 164,
+          "name": "??1_Locinfo@std@@QEAA@XZ"
+        },
+        {
+          "hint": 107,
+          "name": "??0_Locinfo@std@@QEAA@HPEBD@Z"
+        },
+        {
+          "hint": 658,
+          "name": "?_Xruntime_error@std@@YAXPEBD@Z"
+        },
+        {
+          "hint": 655,
+          "name": "?_Xout_of_range@std@@YAXPEBD@Z"
+        },
+        {
+          "hint": 165,
+          "name": "??1_Lockit@std@@QEAA@XZ"
+        },
+        {
+          "hint": 109,
+          "name": "??0_Lockit@std@@QEAA@H@Z"
+        },
+        {
+          "hint": 1417,
+          "name": "_Mtx_unlock"
+        },
+        {
+          "hint": 628,
+          "name": "?_Throw_C_error@std@@YAXH@Z"
+        },
+        {
+          "hint": 1340,
+          "name": "?widen@?$ctype@_W@std@@QEBA_WD@Z"
+        },
+        {
+          "hint": 963,
+          "name": "?getloc@ios_base@std@@QEBA?AVlocale@2@XZ"
+        },
+        {
+          "hint": 53,
+          "name": "??0?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@IEAA@XZ"
+        },
+        {
+          "hint": 139,
+          "name": "??1?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@UEAA@XZ"
+        },
+        {
+          "hint": 1248,
+          "name": "?sputc@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@QEAAG_W@Z"
+        },
+        {
+          "hint": 588,
+          "name": "?_Pninc@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@IEAAPEA_WXZ"
+        },
+        {
+          "hint": 127,
+          "name": "??1?$basic_ios@_WU?$char_traits@_W@std@@@std@@UEAA@XZ"
+        },
+        {
+          "hint": 1225,
+          "name": "?setstate@?$basic_ios@_WU?$char_traits@_W@std@@@std@@QEAAXH_N@Z"
+        },
+        {
+          "hint": 16,
+          "name": "??0?$basic_ios@_WU?$char_traits@_W@std@@@std@@IEAA@XZ"
+        },
+        {
+          "hint": 582,
+          "name": "?_Osfx@?$basic_ostream@_WU?$char_traits@_W@std@@@std@@QEAAXXZ"
+        },
+        {
+          "hint": 298,
+          "name": "??6?$basic_ostream@_WU?$char_traits@_W@std@@@std@@QEAAAEAV01@P6AAEAVios_base@1@AEAV21@@Z@Z"
+        },
+        {
+          "hint": 290,
+          "name": "??6?$basic_ostream@_WU?$char_traits@_W@std@@@std@@QEAAAEAV01@I@Z"
+        },
+        {
+          "hint": 874,
+          "name": "?flush@?$basic_ostream@_WU?$char_traits@_W@std@@@std@@QEAAAEAV12@XZ"
+        },
+        {
+          "hint": 23,
+          "name": "??0?$basic_iostream@_WU?$char_traits@_W@std@@@std@@QEAA@PEAV?$basic_streambuf@_WU?$char_traits@_W@std@@@1@@Z"
+        },
+        {
+          "hint": 130,
+          "name": "??1?$basic_iostream@_WU?$char_traits@_W@std@@@std@@UEAA@XZ"
+        },
+        {
+          "hint": 1230,
+          "name": "?setw@std@@YA?AU?$_Smanip@_J@1@_J@Z"
+        },
+        {
+          "hint": 554,
+          "name": "?_Lock@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@UEAAXXZ"
+        },
+        {
+          "hint": 641,
+          "name": "?_Unlock@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@UEAAXXZ"
+        },
+        {
+          "hint": 1016,
+          "name": "?imbue@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAAXAEBVlocale@2@@Z"
+        },
+        {
+          "hint": 1207,
+          "name": "?setbuf@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAAPEAV12@PEA_W_J@Z"
+        },
+        {
+          "hint": 1239,
+          "name": "?showmanyc@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAA_JXZ"
+        },
+        {
+          "hint": 1279,
+          "name": "?sync@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAAHXZ"
+        },
+        {
+          "hint": 1309,
+          "name": "?uflow@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAAGXZ"
+        },
+        {
+          "hint": 1349,
+          "name": "?xsgetn@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAA_JPEA_W_J@Z"
+        },
+        {
+          "hint": 1464,
+          "name": "_Thrd_yield"
+        },
+        {
+          "hint": 1352,
+          "name": "?xsputn@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAA_JPEB_W_J@Z"
+        },
+        {
+          "hint": 1484,
+          "name": "_Xtime_get_ticks"
+        },
+        {
+          "hint": 1459,
+          "name": "_Thrd_hardware_concurrency"
+        },
+        {
+          "hint": 1413,
+          "name": "_Mtx_lock"
+        },
+        {
+          "hint": 604,
+          "name": "?_Raise_handler@std@@3P6AXAEBVexception@stdext@@@ZEA"
+        },
+        {
+          "hint": 652,
+          "name": "?_Xbad_function_call@std@@YAXXZ"
+        },
+        {
+          "hint": 654,
+          "name": "?_Xlength_error@std@@YAXPEBD@Z"
+        }
+      ]
+    },
+    {
+      "dll": "dbghelp.dll",
+      "count": 1,
+      "functions": [
+        {
+          "hint": 29,
+          "name": "MiniDumpWriteDump"
+        }
+      ]
+    },
+    {
+      "dll": "UxTheme.dll",
+      "count": 1,
+      "functions": [
+        {
+          "hint": 21,
+          "name": "EnableThemeDialogTexture"
+        }
+      ]
+    },
+    {
+      "dll": "faultrep.dll",
+      "count": 1,
+      "functions": [
+        {
+          "hint": 8,
+          "name": "ReportFault"
+        }
+      ]
+    },
+    {
+      "dll": "SETUPAPI.dll",
+      "count": 9,
+      "functions": [
+        {
+          "hint": 317,
+          "name": "SetupDiDestroyDeviceInfoList"
+        },
+        {
+          "hint": 366,
+          "name": "SetupDiGetDeviceInterfacePropertyW"
+        },
+        {
+          "hint": 321,
+          "name": "SetupDiEnumDeviceInterfaces"
+        },
+        {
+          "hint": 364,
+          "name": "SetupDiGetDeviceInterfaceDetailW"
+        },
+        {
+          "hint": 340,
+          "name": "SetupDiGetClassDevsW"
+        },
+        {
+          "hint": 370,
+          "name": "SetupDiGetDeviceRegistryPropertyW"
+        },
+        {
+          "hint": 406,
+          "name": "SetupDiOpenDeviceInterfaceW"
+        },
+        {
+          "hint": 320,
+          "name": "SetupDiEnumDeviceInfo"
+        },
+        {
+          "hint": 361,
+          "name": "SetupDiGetDeviceInstanceIdW"
+        }
+      ]
+    },
+    {
+      "dll": "IPHLPAPI.DLL",
+      "count": 1,
+      "functions": [
+        {
+          "hint": 63,
+          "name": "GetAdaptersAddresses"
+        }
+      ]
+    },
+    {
+      "dll": "WS2_32.dll",
+      "count": 20,
+      "functions": [
+        {
+          "hint": 181,
+          "name": "inet_ntop"
+        },
+        {
+          "hint": 182,
+          "name": "inet_pton"
+        },
+        {
+          "hint": 1,
+          "name": "FreeAddrInfoExW"
+        },
+        {
+          "hint": 6,
+          "name": "GetAddrInfoExW"
+        },
+        {
+          "hint": 69,
+          "name": "WSAPoll"
+        },
+        {
+          "ordinal": 112
+        },
+        {
+          "ordinal": 57
+        },
+        {
+          "ordinal": 23
+        },
+        {
+          "ordinal": 19
+        },
+        {
+          "ordinal": 18
+        },
+        {
+          "ordinal": 15
+        },
+        {
+          "ordinal": 9
+        },
+        {
+          "ordinal": 16
+        },
+        {
+          "ordinal": 115
+        },
+        {
+          "ordinal": 111
+        },
+        {
+          "ordinal": 151
+        },
+        {
+          "ordinal": 3
+        },
+        {
+          "ordinal": 4
+        },
+        {
+          "ordinal": 7
+        },
+        {
+          "ordinal": 10
+        }
+      ]
+    },
+    {
+      "dll": "VCRUNTIME140.dll",
+      "count": 20,
+      "functions": [
+        {
+          "hint": 29,
+          "name": "__intrinsic_setjmp"
+        },
+        {
+          "hint": 28,
+          "name": "__current_exception_context"
+        },
+        {
+          "hint": 27,
+          "name": "__current_exception"
+        },
+        {
+          "hint": 64,
+          "name": "strchr"
+        },
+        {
+          "hint": 57,
+          "name": "longjmp"
+        },
+        {
+          "hint": 14,
+          "name": "__CxxFrameHandler3"
+        },
+        {
+          "hint": 1,
+          "name": "_CxxThrowException"
+        },
+        {
+          "hint": 55,
+          "name": "_set_purecall_handler"
+        },
+        {
+          "hint": 69,
+          "name": "wcsrchr"
+        },
+        {
+          "hint": 70,
+          "name": "wcsstr"
+        },
+        {
+          "hint": 65,
+          "name": "strrchr"
+        },
+        {
+          "hint": 35,
+          "name": "__std_terminate"
+        },
+        {
+          "hint": 58,
+          "name": "memchr"
+        },
+        {
+          "hint": 8,
+          "name": "__C_specific_handler"
+        },
+        {
+          "hint": 62,
+          "name": "memset"
+        },
+        {
+          "hint": 61,
+          "name": "memmove"
+        },
+        {
+          "hint": 60,
+          "name": "memcpy"
+        },
+        {
+          "hint": 59,
+          "name": "memcmp"
+        },
+        {
+          "hint": 54,
+          "name": "_purecall"
+        },
+        {
+          "hint": 66,
+          "name": "strstr"
+        }
+      ]
+    },
+    {
+      "dll": "VCRUNTIME140_1.dll",
+      "count": 1,
+      "functions": [
+        {
+          "hint": 0,
+          "name": "__CxxFrameHandler4"
+        }
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "count": 31,
+      "functions": [
+        {
+          "hint": 56,
+          "name": "_invalid_parameter_noinfo"
+        },
+        {
+          "hint": 33,
+          "name": "_errno"
+        },
+        {
+          "hint": 19,
+          "name": "_beginthread"
+        },
+        {
+          "hint": 31,
+          "name": "_endthread"
+        },
+        {
+          "hint": 71,
+          "name": "_set_invalid_parameter_handler"
+        },
+        {
+          "hint": 35,
+          "name": "_exit"
+        },
+        {
+          "hint": 20,
+          "name": "_beginthreadex"
+        },
+        {
+          "hint": 57,
+          "name": "_invalid_parameter_noinfo_noreturn"
+        },
+        {
+          "hint": 84,
+          "name": "abort"
+        },
+        {
+          "hint": 24,
+          "name": "_configure_narrow_argv"
+        },
+        {
+          "hint": 51,
+          "name": "_initialize_narrow_environment"
+        },
+        {
+          "hint": 52,
+          "name": "_initialize_onexit_table"
+        },
+        {
+          "hint": 60,
+          "name": "_register_onexit_function"
+        },
+        {
+          "hint": 30,
+          "name": "_crt_atexit"
+        },
+        {
+          "hint": 22,
+          "name": "_cexit"
+        },
+        {
+          "hint": 65,
+          "name": "_set_abort_behavior"
+        },
+        {
+          "hint": 64,
+          "name": "_seh_filter_exe"
+        },
+        {
+          "hint": 66,
+          "name": "_set_app_type"
+        },
+        {
+          "hint": 101,
+          "name": "strerror_s"
+        },
+        {
+          "hint": 43,
+          "name": "_get_narrow_winmain_command_line"
+        },
+        {
+          "hint": 54,
+          "name": "_initterm"
+        },
+        {
+          "hint": 55,
+          "name": "_initterm_e"
+        },
+        {
+          "hint": 79,
+          "name": "_wassert"
+        },
+        {
+          "hint": 21,
+          "name": "_c_exit"
+        },
+        {
+          "hint": 61,
+          "name": "_register_thread_local_exe_atexit_callback"
+        },
+        {
+          "hint": 39,
+          "name": "_get_errno"
+        },
+        {
+          "hint": 4,
+          "name": "__p___argc"
+        },
+        {
+          "hint": 5,
+          "name": "__p___argv"
+        },
+        {
+          "hint": 103,
+          "name": "terminate"
+        },
+        {
+          "hint": 58,
+          "name": "_invoke_watson"
+        },
+        {
+          "hint": 85,
+          "name": "exit"
+        }
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "count": 31,
+      "functions": [
+        {
+          "hint": 168,
+          "name": "wcsncpy_s"
+        },
+        {
+          "hint": 142,
+          "name": "strncmp"
+        },
+        {
+          "hint": 146,
+          "name": "strpbrk"
+        },
+        {
+          "hint": 154,
+          "name": "towlower"
+        },
+        {
+          "hint": 134,
+          "name": "strcmp"
+        },
+        {
+          "hint": 165,
+          "name": "wcsncat_s"
+        },
+        {
+          "hint": 167,
+          "name": "wcsncpy"
+        },
+        {
+          "hint": 141,
+          "name": "strncat_s"
+        },
+        {
+          "hint": 101,
+          "name": "isalpha"
+        },
+        {
+          "hint": 144,
+          "name": "strncpy_s"
+        },
+        {
+          "hint": 104,
+          "name": "isdigit"
+        },
+        {
+          "hint": 166,
+          "name": "wcsncmp"
+        },
+        {
+          "hint": 73,
+          "name": "_wcsdup"
+        },
+        {
+          "hint": 133,
+          "name": "strcat_s"
+        },
+        {
+          "hint": 161,
+          "name": "wcscpy_s"
+        },
+        {
+          "hint": 157,
+          "name": "wcscat_s"
+        },
+        {
+          "hint": 74,
+          "name": "_wcsicmp"
+        },
+        {
+          "hint": 84,
+          "name": "_wcsnicmp"
+        },
+        {
+          "hint": 143,
+          "name": "strncpy"
+        },
+        {
+          "hint": 137,
+          "name": "strcpy_s"
+        },
+        {
+          "hint": 147,
+          "name": "strspn"
+        },
+        {
+          "hint": 110,
+          "name": "isspace"
+        },
+        {
+          "hint": 100,
+          "name": "isalnum"
+        },
+        {
+          "hint": 152,
+          "name": "toupper"
+        },
+        {
+          "hint": 172,
+          "name": "wcstok"
+        },
+        {
+          "hint": 42,
+          "name": "_stricmp"
+        },
+        {
+          "hint": 52,
+          "name": "_strnicmp"
+        },
+        {
+          "hint": 41,
+          "name": "_strdup"
+        },
+        {
+          "hint": 93,
+          "name": "_wcsupr"
+        },
+        {
+          "hint": 151,
+          "name": "tolower"
+        },
+        {
+          "hint": 108,
+          "name": "isprint"
+        }
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "count": 6,
+      "functions": [
+        {
+          "hint": 24,
+          "name": "free"
+        },
+        {
+          "hint": 22,
+          "name": "_set_new_mode"
+        },
+        {
+          "hint": 1,
+          "name": "_aligned_malloc"
+        },
+        {
+          "hint": 25,
+          "name": "malloc"
+        },
+        {
+          "hint": 23,
+          "name": "calloc"
+        },
+        {
+          "hint": 0,
+          "name": "_aligned_free"
+        }
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "count": 11,
+      "functions": [
+        {
+          "hint": 101,
+          "name": "strtoull"
+        },
+        {
+          "hint": 95,
+          "name": "strtof"
+        },
+        {
+          "hint": 81,
+          "name": "atol"
+        },
+        {
+          "hint": 75,
+          "name": "_wtol"
+        },
+        {
+          "hint": 99,
+          "name": "strtoll"
+        },
+        {
+          "hint": 82,
+          "name": "atoll"
+        },
+        {
+          "hint": 115,
+          "name": "wcstoul"
+        },
+        {
+          "hint": 113,
+          "name": "wcstombs"
+        },
+        {
+          "hint": 97,
+          "name": "strtol"
+        },
+        {
+          "hint": 80,
+          "name": "atoi"
+        },
+        {
+          "hint": 100,
+          "name": "strtoul"
+        }
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "count": 35,
+      "functions": [
+        {
+          "hint": 117,
+          "name": "feof"
+        },
+        {
+          "hint": 84,
+          "name": "_set_fmode"
+        },
+        {
+          "hint": 74,
+          "name": "_open_osfhandle"
+        },
+        {
+          "hint": 38,
+          "name": "_fileno"
+        },
+        {
+          "hint": 13,
+          "name": "__stdio_common_vsprintf"
+        },
+        {
+          "hint": 15,
+          "name": "__stdio_common_vsprintf_s"
+        },
+        {
+          "hint": 5,
+          "name": "__stdio_common_vfprintf_s"
+        },
+        {
+          "hint": 128,
+          "name": "fputs"
+        },
+        {
+          "hint": 102,
+          "name": "_wfsopen"
+        },
+        {
+          "hint": 70,
+          "name": "_lseeki64"
+        },
+        {
+          "hint": 19,
+          "name": "__stdio_common_vswprintf_s"
+        },
+        {
+          "hint": 16,
+          "name": "__stdio_common_vsscanf"
+        },
+        {
+          "hint": 109,
+          "name": "_wsopen_dispatch"
+        },
+        {
+          "hint": 0,
+          "name": "__acrt_iob_func"
+        },
+        {
+          "hint": 1,
+          "name": "__p__commode"
+        },
+        {
+          "hint": 3,
+          "name": "__stdio_common_vfprintf"
+        },
+        {
+          "hint": 20,
+          "name": "__stdio_common_vswscanf"
+        },
+        {
+          "hint": 51,
+          "name": "_ftelli64"
+        },
+        {
+          "hint": 47,
+          "name": "_fseeki64"
+        },
+        {
+          "hint": 126,
+          "name": "fopen_s"
+        },
+        {
+          "hint": 23,
+          "name": "_close"
+        },
+        {
+          "hint": 82,
+          "name": "_read"
+        },
+        {
+          "hint": 107,
+          "name": "_write"
+        },
+        {
+          "hint": 98,
+          "name": "_wfopen"
+        },
+        {
+          "hint": 116,
+          "name": "fclose"
+        },
+        {
+          "hint": 119,
+          "name": "fflush"
+        },
+        {
+          "hint": 18,
+          "name": "__stdio_common_vswprintf_p"
+        },
+        {
+          "hint": 11,
+          "name": "__stdio_common_vsnprintf_s"
+        },
+        {
+          "hint": 131,
+          "name": "fread"
+        },
+        {
+          "hint": 125,
+          "name": "fopen"
+        },
+        {
+          "hint": 135,
+          "name": "fseek"
+        },
+        {
+          "hint": 17,
+          "name": "__stdio_common_vswprintf"
+        },
+        {
+          "hint": 137,
+          "name": "ftell"
+        },
+        {
+          "hint": 138,
+          "name": "fwrite"
+        },
+        {
+          "hint": 27,
+          "name": "_dup2"
+        }
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "count": 38,
+      "functions": [
+        {
+          "hint": 279,
+          "name": "sqrtf"
+        },
+        {
+          "hint": 178,
+          "name": "exp"
+        },
+        {
+          "hint": 283,
+          "name": "tanhf"
+        },
+        {
+          "hint": 246,
+          "name": "nextafterf"
+        },
+        {
+          "hint": 202,
+          "name": "fmodf"
+        },
+        {
+          "hint": 230,
+          "name": "logf"
+        },
+        {
+          "hint": 225,
+          "name": "log2f"
+        },
+        {
+          "hint": 280,
+          "name": "tan"
+        },
+        {
+          "hint": 275,
+          "name": "sinf"
+        },
+        {
+          "hint": 190,
+          "name": "floor"
+        },
+        {
+          "hint": 278,
+          "name": "sqrt"
+        },
+        {
+          "hint": 255,
+          "name": "powf"
+        },
+        {
+          "hint": 145,
+          "name": "cosf"
+        },
+        {
+          "hint": 180,
+          "name": "exp2f"
+        },
+        {
+          "hint": 41,
+          "name": "_finite"
+        },
+        {
+          "hint": 80,
+          "name": "asinf"
+        },
+        {
+          "hint": 86,
+          "name": "atan2f"
+        },
+        {
+          "hint": 75,
+          "name": "acosf"
+        },
+        {
+          "hint": 281,
+          "name": "tanf"
+        },
+        {
+          "hint": 87,
+          "name": "atanf"
+        },
+        {
+          "hint": 176,
+          "name": "erff"
+        },
+        {
+          "hint": 238,
+          "name": "modff"
+        },
+        {
+          "hint": 144,
+          "name": "cos"
+        },
+        {
+          "hint": 16,
+          "name": "_dclass"
+        },
+        {
+          "hint": 33,
+          "name": "_fdopen"
+        },
+        {
+          "hint": 9,
+          "name": "__setusermatherr"
+        },
+        {
+          "hint": 182,
+          "name": "expf"
+        },
+        {
+          "hint": 219,
+          "name": "log10"
+        },
+        {
+          "hint": 254,
+          "name": "pow"
+        },
+        {
+          "hint": 266,
+          "name": "roundf"
+        },
+        {
+          "hint": 218,
+          "name": "log"
+        },
+        {
+          "hint": 274,
+          "name": "sin"
+        },
+        {
+          "hint": 265,
+          "name": "round"
+        },
+        {
+          "hint": 220,
+          "name": "log10f"
+        },
+        {
+          "hint": 85,
+          "name": "atan2"
+        },
+        {
+          "hint": 277,
+          "name": "sinhf"
+        },
+        {
+          "hint": 147,
+          "name": "coshf"
+        },
+        {
+          "hint": 82,
+          "name": "asinhf"
+        }
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+      "count": 1,
+      "functions": [
+        {
+          "hint": 16,
+          "name": "getenv"
+        }
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+      "count": 3,
+      "functions": [
+        {
+          "hint": 25,
+          "name": "qsort"
+        },
+        {
+          "hint": 27,
+          "name": "rand"
+        },
+        {
+          "hint": 16,
+          "name": "bsearch"
+        }
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-time-l1-1-0.dll",
+      "count": 6,
+      "functions": [
+        {
+          "hint": 32,
+          "name": "_gmtime64_s"
+        },
+        {
+          "hint": 36,
+          "name": "_localtime64_s"
+        },
+        {
+          "hint": 48,
+          "name": "_time64"
+        },
+        {
+          "hint": 40,
+          "name": "_mktime64"
+        },
+        {
+          "hint": 31,
+          "name": "_gmtime64"
+        },
+        {
+          "hint": 70,
+          "name": "strftime"
+        }
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "count": 7,
+      "functions": [
+        {
+          "hint": 27,
+          "name": "_splitpath"
+        },
+        {
+          "hint": 52,
+          "name": "_wmkdir"
+        },
+        {
+          "hint": 62,
+          "name": "_wunlink"
+        },
+        {
+          "hint": 60,
+          "name": "_wstat64"
+        },
+        {
+          "hint": 54,
+          "name": "_wrename"
+        },
+        {
+          "hint": 16,
+          "name": "_fstat64"
+        },
+        {
+          "hint": 55,
+          "name": "_wrmdir"
+        }
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+      "count": 2,
+      "functions": [
+        {
+          "hint": 8,
+          "name": "_configthreadlocale"
+        },
+        {
+          "hint": 5,
+          "name": "__initialize_lconv_for_unsigned_char"
+        }
+      ]
+    },
+    {
+      "dll": "WINHTTP.dll",
+      "count": 15,
+      "functions": [
+        {
+          "hint": 4,
+          "name": "WinHttpAddRequestHeaders"
+        },
+        {
+          "hint": 50,
+          "name": "WinHttpSendRequest"
+        },
+        {
+          "hint": 37,
+          "name": "WinHttpOpen"
+        },
+        {
+          "hint": 47,
+          "name": "WinHttpReceiveResponse"
+        },
+        {
+          "hint": 38,
+          "name": "WinHttpOpenRequest"
+        },
+        {
+          "hint": 59,
+          "name": "WinHttpWebSocketCompleteUpgrade"
+        },
+        {
+          "hint": 61,
+          "name": "WinHttpWebSocketReceive"
+        },
+        {
+          "hint": 58,
+          "name": "WinHttpWebSocketClose"
+        },
+        {
+          "hint": 60,
+          "name": "WinHttpWebSocketQueryCloseStatus"
+        },
+        {
+          "hint": 7,
+          "name": "WinHttpCloseHandle"
+        },
+        {
+          "hint": 55,
+          "name": "WinHttpSetTimeouts"
+        },
+        {
+          "hint": 53,
+          "name": "WinHttpSetOption"
+        },
+        {
+          "hint": 44,
+          "name": "WinHttpReadData"
+        },
+        {
+          "hint": 8,
+          "name": "WinHttpConnect"
+        },
+        {
+          "hint": 42,
+          "name": "WinHttpQueryHeaders"
+        }
+      ]
+    },
+    {
+      "dll": "GFSDK_SSAO_D3D12.win64.dll",
+      "count": 1,
+      "functions": [
+        {
+          "hint": 0,
+          "name": "GFSDK_SSAO_CreateContext_D3D12"
+        }
+      ]
+    },
+    {
+      "dll": "COMDLG32.dll",
+      "count": 1,
+      "functions": [
+        {
+          "hint": 9,
+          "name": "GetFileTitleA"
+        }
+      ]
+    },
+    {
+      "dll": "CRYPT32.dll",
+      "count": 12,
+      "functions": [
+        {
+          "hint": 71,
+          "name": "CertGetEnhancedKeyUsage"
+        },
+        {
+          "hint": 130,
+          "name": "CryptDecodeObject"
+        },
+        {
+          "hint": 125,
+          "name": "CryptBinaryToStringW"
+        },
+        {
+          "hint": 124,
+          "name": "CryptBinaryToStringA"
+        },
+        {
+          "hint": 64,
+          "name": "CertFreeCertificateContext"
+        },
+        {
+          "hint": 74,
+          "name": "CertGetNameStringA"
+        },
+        {
+          "hint": 236,
+          "name": "CryptVerifyMessageSignature"
+        },
+        {
+          "hint": 170,
+          "name": "CryptMemAlloc"
+        },
+        {
+          "hint": 171,
+          "name": "CryptMemFree"
+        },
+        {
+          "hint": 121,
+          "name": "CertVerifyTimeValidity"
+        },
+        {
+          "hint": 89,
+          "name": "CertOpenStore"
+        },
+        {
+          "hint": 15,
+          "name": "CertAddStoreToCollection"
+        }
+      ]
+    },
+    {
+      "dll": "WINTRUST.dll",
+      "count": 4,
+      "functions": [
+        {
+          "hint": 136,
+          "name": "WinVerifyTrust"
+        },
+        {
+          "hint": 104,
+          "name": "WTHelperProvDataFromStateData"
+        },
+        {
+          "hint": 97,
+          "name": "WTHelperGetProvCertFromChain"
+        },
+        {
+          "hint": 99,
+          "name": "WTHelperGetProvSignerFromChain"
+        }
+      ]
+    },
+    {
+      "dll": "imagehlp.dll",
+      "count": 3,
+      "functions": [
+        {
+          "hint": 22,
+          "name": "ImageGetCertificateData"
+        },
+        {
+          "hint": 24,
+          "name": "ImageGetCertificateHeader"
+        },
+        {
+          "hint": 21,
+          "name": "ImageEnumerateCertificates"
+        }
+      ]
+    },
+    {
+      "dll": "SHLWAPI.dll",
+      "count": 4,
+      "functions": [
+        {
+          "hint": 54,
+          "name": "PathAppendA"
+        },
+        {
+          "hint": 71,
+          "name": "PathFileExistsA"
+        },
+        {
+          "hint": 142,
+          "name": "PathRemoveFileSpecA"
+        },
+        {
+          "hint": 60,
+          "name": "PathCombineA"
+        }
+      ]
+    },
+    {
+      "dll": "VERSION.dll",
+      "count": 3,
+      "functions": [
+        {
+          "hint": 0,
+          "name": "GetFileVersionInfoA"
+        },
+        {
+          "hint": 4,
+          "name": "GetFileVersionInfoSizeA"
+        },
+        {
+          "hint": 15,
+          "name": "VerQueryValueA"
+        }
+      ]
+    }
+  ],
+  "exports": {
+    "dll_name": "ship_epic.exe",
+    "num_funcs": 359,
+    "num_names": 359,
+    "names": [
+      "??0ReadBytesMem@AK@@QEAA@PEBXJ@Z",
+      "??0ReadBytesMem@AK@@QEAA@XZ",
+      "??0ReadBytesSkip@AK@@QEAA@PEBXJ@Z",
+      "??0ReadBytesSkip@AK@@QEAA@XZ",
+      "??0WriteBytesCount@AK@@QEAA@XZ",
+      "??0WriteBytesMem@AK@@QEAA@XZ",
+      "??1CAkEmitter@@UEAA@XZ",
+      "??1CAkGameObject@@UEAA@XZ",
+      "??1CAkRegisteredObj@@UEAA@XZ",
+      "??1ReadBytesMem@AK@@UEAA@XZ",
+      "??1ReadBytesSkip@AK@@UEAA@XZ",
+      "??1WriteBytesCount@AK@@UEAA@XZ",
+      "??1WriteBytesMem@AK@@UEAA@XZ",
+      "?AddDefaultListener@SoundEngine@AK@@YA?AW4AKRESULT@@_K@Z",
+      "?AddListener@SoundEngine@AK@@YA?AW4AKRESULT@@_K0@Z",
+      "?AddOutput@SoundEngine@AK@@YA?AW4AKRESULT@@AEBUAkOutputSettings@@PEA_KPEB_KK@Z",
+      "?AddOutputCaptureMarker@SoundEngine@AK@@YA?AW4AKRESULT@@PEBD@Z",
+      "?ApplyGain@AkMixer@@YAXPEAVAkAudioBuffer@@0UAkRamp@@_N@Z",
+      "?ApplyGainAndInterleave@AkMixer@@YAXPEAVAkAudioBuffer@@0UAkRamp@@_N@Z",
+      "?Attach@ReadBytesMem@AK@@QEAAXPEBXJ@Z",
+      "?Attach@ReadBytesSkip@AK@@QEAAXPEBXJ@Z",
+      "?Break@DynamicSequence@SoundEngine@AK@@YA?AW4AKRESULT@@K@Z",
+      "?Bytes@WriteBytesCount@AK@@UEBAPEAEXZ",
+      "?Bytes@WriteBytesMem@AK@@UEBAPEAEXZ",
+      "?CancelBankCallbackCookie@SoundEngine@AK@@YAXPEAX@Z",
+      "?CancelEventCallback@SoundEngine@AK@@YAXK@Z",
+      "?CancelEventCallbackCookie@SoundEngine@AK@@YAXPEAX@Z",
+      "?CancelEventCallbackGameObject@SoundEngine@AK@@YAX_K@Z",
+      "?Clear@WriteBytesCount@AK@@UEAAXXZ",
+      "?Clear@WriteBytesMem@AK@@UEAAXXZ",
+      "?ClearBanks@SoundEngine@AK@@YA?AW4AKRESULT@@XZ",
+      "?ClearPreparedEvents@SoundEngine@AK@@YA?AW4AKRESULT@@XZ",
+      "?Close@DynamicSequence@SoundEngine@AK@@YA?AW4AKRESULT@@K@Z",
+      "?Count@ReadBytesSkip@AK@@QEAAJXZ",
+      "?Count@WriteBytesCount@AK@@UEBAJXZ",
+      "?Count@WriteBytesMem@AK@@UEBAJXZ",
+      "?DecodeBank@SoundEngine@AK@@YA?AW4AKRESULT@@PEBXKJAEAPEAXAEAK@Z",
+      "?Detach@WriteBytesCount@AK@@UEAAPEAEXZ",
+      "?Detach@WriteBytesMem@AK@@UEAAPEAEXZ",
+      "?EncodeVector@CAkSpeakerPan@@SAXHPEAM0@Z",
+      "?ExecuteActionOnEvent@SoundEngine@AK@@YA?AW4AKRESULT@@KW4AkActionOnEventType@12@_KJW4AkCurveInterpolation@@K@Z",
+      "?ExecuteActionOnEvent@SoundEngine@AK@@YA?AW4AKRESULT@@PEBDW4AkActionOnEventType@12@_KJW4AkCurveInterpolation@@K@Z",
+      "?ExecuteActionOnEvent@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_WW4AkActionOnEventType@12@_KJW4AkCurveInterpolation@@K@Z",
+      "?ExecuteActionOnPlayingID@SoundEngine@AK@@YAXW4AkActionOnEventType@12@KJW4AkCurveInterpolation@@@Z",
+      "?Falign@MemoryMgr@AK@@YAXJPEAX@Z",
+      "?Free@MemoryMgr@AK@@YAXJPEAX@Z",
+      "?GetAudioSettings@SoundEngine@AK@@YA?AW4AKRESULT@@AEAUAkAudioSettings@@@Z",
+      "?GetBackgroundMusicMute@SoundEngine@AK@@YA_NXZ",
+      "?GetBufferStatusForPinnedEvent@SoundEngine@AK@@YA?AW4AKRESULT@@KAEAMAEA_N@Z",
+      "?GetBufferStatusForPinnedEvent@SoundEngine@AK@@YA?AW4AKRESULT@@PEBDAEAMAEA_N@Z",
+      "?GetBufferStatusForPinnedEvent@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_WAEAMAEA_N@Z",
+      "?GetBufferTick@SoundEngine@AK@@YAKXZ",
+      "?GetCategoryStats@MemoryMgr@AK@@YAXJAEAUCategoryStats@12@@Z",
+      "?GetContainerHistory@SoundEngine@AK@@YA?AW4AKRESULT@@PEAVIWriteBytes@2@@Z",
+      "?GetDecodingMatrixShape@CAkSpeakerPan@@SAXUAkChannelConfig@@AEAKAEAH@Z",
+      "?GetDefaultInitSettings@MusicEngine@AK@@YAXAEAUAkMusicSettings@@@Z",
+      "?GetDefaultInitSettings@SoundEngine@AK@@YAXAEAUAkInitSettings@@@Z",
+      "?GetDefaultPlatformInitSettings@SoundEngine@AK@@YAXAEAUAkPlatformInitSettings@@@Z",
+      "?GetDefaultSettings@MemoryMgr@AK@@YAXAEAUAkMemSettings@@@Z",
+      "?GetDeviceID@AK@@YAKPEAUIMMDevice@@@Z",
+      "?GetDeviceIDFromName@AK@@YAKPEA_W@Z",
+      "?GetDeviceList@SoundEngine@AK@@YA?AW4AKRESULT@@KAEAKPEAUAkDeviceDescription@@@Z",
+      "?GetDeviceList@SoundEngine@AK@@YA?AW4AKRESULT@@KKAEAKPEAUAkDeviceDescription@@@Z",
+      "?GetDeviceSpatialAudioSupport@SoundEngine@AK@@YA?AW4AKRESULT@@K@Z",
+      "?GetDialogueEventCustomPropertyValue@DynamicDialogue@SoundEngine@AK@@YA?AW4AKRESULT@@KKAEAJ@Z",
+      "?GetDialogueEventCustomPropertyValue@DynamicDialogue@SoundEngine@AK@@YA?AW4AKRESULT@@KKAEAM@Z",
+      "?GetDirectSoundInstance@AK@@YAPEAUIDirectSound8@@XZ",
+      "?GetGlobalPluginContext@SoundEngine@AK@@YAPEAVIAkGlobalPluginContext@2@XZ",
+      "?GetGlobalStats@MemoryMgr@AK@@YAXAEAUGlobalStats@12@@Z",
+      "?GetIDFromString@SoundEngine@AK@@YAKPEBD@Z",
+      "?GetIDFromString@SoundEngine@AK@@YAKPEB_W@Z",
+      "?GetObjAndAddref@CAkRegistryMgr@@QEAAPEAVCAkRegisteredObj@@_K@Z",
+      "?GetOutputID@SoundEngine@AK@@YA_KKK@Z",
+      "?GetOutputID@SoundEngine@AK@@YA_KPEBDK@Z",
+      "?GetOutputID@SoundEngine@AK@@YA_KPEB_WK@Z",
+      "?GetPanningRule@SoundEngine@AK@@YA?AW4AKRESULT@@AEAW4AkPanningRule@@_K@Z",
+      "?GetPauseTimes@DynamicSequence@SoundEngine@AK@@YA?AW4AKRESULT@@KAEAK0@Z",
+      "?GetPlayingItem@DynamicSequence@SoundEngine@AK@@YA?AW4AKRESULT@@KAEAKAEAPEAX@Z",
+      "?GetPlayingSegmentInfo@MusicEngine@AK@@YA?AW4AKRESULT@@KAEAUAkSegmentInfo@@_N@Z",
+      "?GetSourcePlayPosition@SoundEngine@AK@@YA?AW4AKRESULT@@KPEAJ_N@Z",
+      "?GetSourcePlayPositions@SoundEngine@AK@@YA?AW4AKRESULT@@KPEAUAkSourcePosition@@PEAK_N@Z",
+      "?GetSourceStreamBuffering@SoundEngine@AK@@YA?AW4AKRESULT@@KAEAJAEA_N@Z",
+      "?GetSpeakerAngles@SoundEngine@AK@@YA?AW4AKRESULT@@PEAMAEAKAEAM_K@Z",
+      "?GetSpeakerConfiguration@SoundEngine@AK@@YA?AUAkChannelConfig@@_K@Z",
+      "?GetTimeStamp@Monitor@AK@@YAJXZ",
+      "?GetWindowsDevice@AK@@YA_NJAEAKPEAPEAUIMMDevice@@W4AkAudioDeviceState@@@Z",
+      "?GetWindowsDeviceCount@AK@@YAKW4AkAudioDeviceState@@@Z",
+      "?GetWindowsDeviceName@AK@@YAPEB_WJAEAKW4AkAudioDeviceState@@@Z",
+      "?GetWwiseXAudio2Interface@AK@@YAPEAUIUnknown@@XZ",
+      "?Init@MemoryMgr@AK@@YA?AW4AKRESULT@@PEAUAkMemSettings@@@Z",
+      "?Init@MusicEngine@AK@@YA?AW4AKRESULT@@PEAUAkMusicSettings@@@Z",
+      "?Init@SoundEngine@AK@@YA?AW4AKRESULT@@PEAUAkInitSettings@@PEAUAkPlatformInitSettings@@@Z",
+      "?InitForThread@MemoryMgr@AK@@YAXXZ",
+      "?Instance@AkRuntimeEnvironmentMgr@AK@@SAPEAV12@XZ",
+      "?IsInitialized@MemoryMgr@AK@@YA_NXZ",
+      "?IsInitialized@SoundEngine@AK@@YA_NXZ",
+      "?LoadBank@SoundEngine@AK@@YA?AW4AKRESULT@@K@Z",
+      "?LoadBank@SoundEngine@AK@@YA?AW4AKRESULT@@KP6AXKPEBXW43@PEAX@Z2@Z",
+      "?LoadBank@SoundEngine@AK@@YA?AW4AKRESULT@@PEBDAEAK@Z",
+      "?LoadBank@SoundEngine@AK@@YA?AW4AKRESULT@@PEBDP6AXKPEBXW43@PEAX@Z3AEAK@Z",
+      "?LoadBank@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_WAEAK@Z",
+      "?LoadBank@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_WP6AXKPEBXW43@PEAX@Z3AEAK@Z",
+      "?LoadBankMemoryCopy@SoundEngine@AK@@YA?AW4AKRESULT@@PEBXKAEAK@Z",
+      "?LoadBankMemoryCopy@SoundEngine@AK@@YA?AW4AKRESULT@@PEBXKP6AXK0W43@PEAX@Z2AEAK@Z",
+      "?LoadBankMemoryView@SoundEngine@AK@@YA?AW4AKRESULT@@PEBXKAEAK@Z",
+      "?LoadBankMemoryView@SoundEngine@AK@@YA?AW4AKRESULT@@PEBXKP6AXK0W43@PEAX@Z2AEAK@Z",
+      "?LockPlaylist@DynamicSequence@SoundEngine@AK@@YAPEAVPlaylist@123@K@Z",
+      "?Malign@MemoryMgr@AK@@YAPEAXJ_KK@Z",
+      "?Malloc@MemoryMgr@AK@@YAPEAXJ_K@Z",
+      "?MixBypassNinNChannels@AkMixer@@YAXPEAVAkAudioBuffer@@0AEAUAkRamp@@PEBM2MGPEAVCAkSrcLpHpFilter@@@Z",
+      "?MixChannel@AkMixer@@YAXPEAM0MMK@Z",
+      "?MixFilterNinNChannels@AkMixer@@YAXPEAVAkAudioBuffer@@0AEAUAkRamp@@PEBM2MGPEAVCAkSrcLpHpFilter@@@Z",
+      "?MixNinNChannels@AkMixer@@YAXPEAVAkAudioBuffer@@0AEAUAkRamp@@PEBM2MG@Z",
+      "?MixOneInNChannels@AkMixer@@YAXPEIAMPEAVAkAudioBuffer@@UAkChannelConfig@@AEAUAkRamp@@PEBM4MG@Z",
+      "?MuteBackgroundMusic@SoundEngine@AK@@YAX_N@Z",
+      "?Open@DynamicSequence@SoundEngine@AK@@YAK_KKP6AXW4AkCallbackType@@PEAUAkCallbackInfo@@@ZPEAXW4DynamicSequenceType@123@@Z",
+      "?Pause@DynamicSequence@SoundEngine@AK@@YA?AW4AKRESULT@@KJW4AkCurveInterpolation@@@Z",
+      "?PinEventInStreamCache@SoundEngine@AK@@YA?AW4AKRESULT@@KDD@Z",
+      "?PinEventInStreamCache@SoundEngine@AK@@YA?AW4AKRESULT@@PEBDDD@Z",
+      "?PinEventInStreamCache@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_WDD@Z",
+      "?Play@DynamicSequence@SoundEngine@AK@@YA?AW4AKRESULT@@KJW4AkCurveInterpolation@@@Z",
+      "?PlaySourcePlugin@SoundEngine@AK@@YAKKK_K@Z",
+      "?PostCode@Monitor@AK@@YA?AW4AKRESULT@@W4ErrorCode@12@W4ErrorLevel@12@K_KK_N@Z",
+      "?PostEvent@SoundEngine@AK@@YAKK_KKP6AXW4AkCallbackType@@PEAUAkCallbackInfo@@@ZPEAXKPEAUAkExternalSourceInfo@@K@Z",
+      "?PostEvent@SoundEngine@AK@@YAKPEBD_KKP6AXW4AkCallbackType@@PEAUAkCallbackInfo@@@ZPEAXKPEAUAkExternalSourceInfo@@K@Z",
+      "?PostEvent@SoundEngine@AK@@YAKPEB_W_KKP6AXW4AkCallbackType@@PEAUAkCallbackInfo@@@ZPEAXKPEAUAkExternalSourceInfo@@K@Z",
+      "?PostMIDIOnEvent@SoundEngine@AK@@YA?AW4AKRESULT@@K_KPEAUAkMIDIPost@@G@Z",
+      "?PostString@Monitor@AK@@YA?AW4AKRESULT@@PEBDW4ErrorLevel@12@K_KK_N@Z",
+      "?PostString@Monitor@AK@@YA?AW4AKRESULT@@PEB_WW4ErrorLevel@12@K_KK_N@Z",
+      "?PostTrigger@SoundEngine@AK@@YA?AW4AKRESULT@@K_K@Z",
+      "?PostTrigger@SoundEngine@AK@@YA?AW4AKRESULT@@PEBD_K@Z",
+      "?PostTrigger@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_W_K@Z",
+      "?PrepareBank@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@KP6AXKPEBXW43@PEAX@Z3W4AkBankContent@12@@Z",
+      "?PrepareBank@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@KW4AkBankContent@12@@Z",
+      "?PrepareBank@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@PEBDP6AXKPEBXW43@PEAX@Z4W4AkBankContent@12@@Z",
+      "?PrepareBank@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@PEBDW4AkBankContent@12@@Z",
+      "?PrepareBank@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@PEB_WP6AXKPEBXW43@PEAX@Z4W4AkBankContent@12@@Z",
+      "?PrepareBank@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@PEB_WW4AkBankContent@12@@Z",
+      "?PrepareEvent@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@PEAKK@Z",
+      "?PrepareEvent@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@PEAKKP6AXKPEBXW43@PEAX@Z4@Z",
+      "?PrepareEvent@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@PEAPEBDK@Z",
+      "?PrepareEvent@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@PEAPEBDKP6AXKPEBXW43@PEAX@Z4@Z",
+      "?PrepareEvent@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@PEAPEB_WK@Z",
+      "?PrepareEvent@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@PEAPEB_WKP6AXKPEBXW43@PEAX@Z4@Z",
+      "?PrepareGameSyncs@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@W4AkGroupType@@KPEAKK@Z",
+      "?PrepareGameSyncs@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@W4AkGroupType@@KPEAKKP6AXKPEBXW43@PEAX@Z5@Z",
+      "?PrepareGameSyncs@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@W4AkGroupType@@PEBDPEAPEBDK@Z",
+      "?PrepareGameSyncs@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@W4AkGroupType@@PEBDPEAPEBDKP6AXKPEBXW43@PEAX@Z6@Z",
+      "?PrepareGameSyncs@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@W4AkGroupType@@PEB_WPEAPEB_WK@Z",
+      "?PrepareGameSyncs@SoundEngine@AK@@YA?AW4AKRESULT@@W4PreparationType@12@W4AkGroupType@@PEB_WPEAPEB_WKP6AXKPEBXW43@PEAX@Z6@Z",
+      "?ReadBytes@ReadBytesMem@AK@@UEAA_NPEAXJAEAJ@Z",
+      "?ReadBytes@ReadBytesSkip@AK@@UEAA_NPEAXJAEAJ@Z",
+      "?Realloc@MemoryMgr@AK@@YAPEAXJPEAX_K@Z",
+      "?RegisterAudioDeviceStatusCallback@SoundEngine@AK@@YA?AW4AKRESULT@@P6AXPEAVIAkGlobalPluginContext@2@KKW4AkAudioDeviceEvent@2@W43@@Z@Z",
+      "?RegisterBusMeteringCallback@SoundEngine@AK@@YA?AW4AKRESULT@@KP6AXPEAVIAkMetering@2@UAkChannelConfig@@W4AkMeteringFlags@@@Z2@Z",
+      "?RegisterBusVolumeCallback@SoundEngine@AK@@YA?AW4AKRESULT@@KP6AXPEAUAkSpeakerVolumeMatrixCallbackInfo@@@Z@Z",
+      "?RegisterCodec@SoundEngine@AK@@YA?AW4AKRESULT@@KKP6APEAVIAkSoftwareCodec@@PEAX@Z1@Z",
+      "?RegisterGameObj@SoundEngine@AK@@YA?AW4AKRESULT@@_K@Z",
+      "?RegisterGameObj@SoundEngine@AK@@YA?AW4AKRESULT@@_KPEBD@Z",
+      "?RegisterGlobalCallback@SoundEngine@AK@@YA?AW4AKRESULT@@P6AXPEAVIAkGlobalPluginContext@2@W4AkGlobalCallbackLocation@@PEAX@ZK2W4AkPluginType@@KK@Z",
+      "?RegisterPlugin@SoundEngine@AK@@YA?AW4AKRESULT@@W4AkPluginType@@KKP6APEAVIAkPlugin@2@PEAVIAkPluginMemAlloc@2@@ZP6APEAVIAkPluginParam@2@1@ZP6A?AW43@AEAKPEAUAkDeviceDescription@@@Z@Z",
+      "?RegisterPluginDLL@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_W0@Z",
+      "?RegisterResourceMonitorCallback@SoundEngine@AK@@YA?AW4AKRESULT@@P6AXPEBUAkResourceMonitorDataSummary@@@Z@Z",
+      "?RemoveDefaultListener@SoundEngine@AK@@YA?AW4AKRESULT@@_K@Z",
+      "?RemoveListener@SoundEngine@AK@@YA?AW4AKRESULT@@_K0@Z",
+      "?RemoveOutput@SoundEngine@AK@@YA?AW4AKRESULT@@_K@Z",
+      "?RenderAudio@SoundEngine@AK@@YA?AW4AKRESULT@@_N@Z",
+      "?ReplaceOutput@SoundEngine@AK@@YA?AW4AKRESULT@@AEBUAkOutputSettings@@_KPEA_K@Z",
+      "?Reserve@WriteBytesCount@AK@@UEAA_NJ@Z",
+      "?Reserve@WriteBytesMem@AK@@UEAA_NJ@Z",
+      "?ResetListenersToDefault@SoundEngine@AK@@YA?AW4AKRESULT@@_K@Z",
+      "?ResetRTPCValue@SoundEngine@AK@@YA?AW4AKRESULT@@K_KJW4AkCurveInterpolation@@_N@Z",
+      "?ResetRTPCValue@SoundEngine@AK@@YA?AW4AKRESULT@@PEBD_KJW4AkCurveInterpolation@@_N@Z",
+      "?ResetRTPCValue@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_W_KJW4AkCurveInterpolation@@_N@Z",
+      "?ResolveDialogueEvent@DynamicDialogue@SoundEngine@AK@@YAKKPEAKKKP6A_NKKPEAX@Z1@Z",
+      "?ResolveDialogueEvent@DynamicDialogue@SoundEngine@AK@@YAKPEBDPEAPEBDKKP6A_NKKPEAX@Z2@Z",
+      "?ResolveDialogueEvent@DynamicDialogue@SoundEngine@AK@@YAKPEB_WPEAPEB_WKKP6A_NKKPEAX@Z2@Z",
+      "?Resume@DynamicSequence@SoundEngine@AK@@YA?AW4AKRESULT@@KJW4AkCurveInterpolation@@@Z",
+      "?Seek@DynamicSequence@SoundEngine@AK@@YA?AW4AKRESULT@@KJ_N@Z",
+      "?Seek@DynamicSequence@SoundEngine@AK@@YA?AW4AKRESULT@@KM_N@Z",
+      "?SeekOnEvent@SoundEngine@AK@@YA?AW4AKRESULT@@K_KJ_NK@Z",
+      "?SeekOnEvent@SoundEngine@AK@@YA?AW4AKRESULT@@K_KM_NK@Z",
+      "?SeekOnEvent@SoundEngine@AK@@YA?AW4AKRESULT@@PEBD_KJ_NK@Z",
+      "?SeekOnEvent@SoundEngine@AK@@YA?AW4AKRESULT@@PEBD_KM_NK@Z",
+      "?SeekOnEvent@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_W_KJ_NK@Z",
+      "?SeekOnEvent@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_W_KM_NK@Z",
+      "?SendPluginCustomGameData@SoundEngine@AK@@YA?AW4AKRESULT@@K_KW4AkPluginType@@KKPEBXK@Z",
+      "?SetActorMixerEffect@SoundEngine@AK@@YA?AW4AKRESULT@@KKK@Z",
+      "?SetBankLoadIOSettings@SoundEngine@AK@@YA?AW4AKRESULT@@MD@Z",
+      "?SetBusConfig@SoundEngine@AK@@YA?AW4AKRESULT@@KUAkChannelConfig@@@Z",
+      "?SetBusConfig@SoundEngine@AK@@YA?AW4AKRESULT@@PEBDUAkChannelConfig@@@Z",
+      "?SetBusConfig@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_WUAkChannelConfig@@@Z",
+      "?SetBusDevice@SoundEngine@AK@@YA?AW4AKRESULT@@KK@Z",
+      "?SetBusDevice@SoundEngine@AK@@YA?AW4AKRESULT@@PEBD0@Z",
+      "?SetBusDevice@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_W0@Z",
+      "?SetBusEffect@SoundEngine@AK@@YA?AW4AKRESULT@@KKK@Z",
+      "?SetBusEffect@SoundEngine@AK@@YA?AW4AKRESULT@@PEBDKK@Z",
+      "?SetBusEffect@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_WKK@Z",
+      "?SetContainerHistory@SoundEngine@AK@@YA?AW4AKRESULT@@PEAVIReadBytes@2@@Z",
+      "?SetCount@WriteBytesCount@AK@@UEAAXJ@Z",
+      "?SetCount@WriteBytesMem@AK@@UEAAXJ@Z",
+      "?SetDefaultListeners@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_KK@Z",
+      "?SetGameObjectAuxSendValues@SoundEngine@AK@@YA?AW4AKRESULT@@_KPEAUAkAuxSendValue@@K@Z",
+      "?SetGameObjectOutputBusVolume@SoundEngine@AK@@YA?AW4AKRESULT@@_K0M@Z",
+      "?SetListenerSpatialization@SoundEngine@AK@@YA?AW4AKRESULT@@_K_NUAkChannelConfig@@PEAM@Z",
+      "?SetListeners@SoundEngine@AK@@YA?AW4AKRESULT@@_KPEB_KK@Z",
+      "?SetLocalOutput@Monitor@AK@@YA?AW4AKRESULT@@KP6AXW4ErrorCode@12@PEB_WW4ErrorLevel@12@K_K@Z@Z",
+      "?SetMaxNumVoicesLimit@SoundEngine@AK@@YA?AW4AKRESULT@@G@Z",
+      "?SetMedia@SoundEngine@AK@@YA?AW4AKRESULT@@PEAUAkSourceSettings@@K@Z",
+      "?SetMemPool@WriteBytesMem@AK@@QEAAXJ@Z",
+      "?SetMixer@SoundEngine@AK@@YA?AW4AKRESULT@@KK@Z",
+      "?SetMixer@SoundEngine@AK@@YA?AW4AKRESULT@@PEBDK@Z",
+      "?SetMixer@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_WK@Z",
+      "?SetMultipleObstructionAndOcclusion@SoundEngine@AK@@YA?AW4AKRESULT@@_K0PEAUAkObstructionOcclusionValues@@K@Z",
+      "?SetMultiplePositions@SoundEngine@AK@@YA?AW4AKRESULT@@_KPEBUAkChannelEmitter@@GW4MultiPositionType@12@@Z",
+      "?SetMultiplePositions@SoundEngine@AK@@YA?AW4AKRESULT@@_KPEBVAkTransform@@GW4MultiPositionType@12@@Z",
+      "?SetObjectObstructionAndOcclusion@SoundEngine@AK@@YA?AW4AKRESULT@@_K0MM@Z",
+      "?SetOutputVolume@SoundEngine@AK@@YA?AW4AKRESULT@@_KM@Z",
+      "?SetPanningRule@SoundEngine@AK@@YA?AW4AKRESULT@@W4AkPanningRule@@_K@Z",
+      "?SetPosition@SoundEngine@AK@@YA?AW4AKRESULT@@_KAEBVAkTransform@@@Z",
+      "?SetPositionInternal@SoundEngine@AK@@YA?AW4AKRESULT@@_KAEBVAkTransform@@@Z",
+      "?SetRTPCInternal@CAkRTPCMgr@@QEAA?AW4AKRESULT@@KMAEBVAkRTPCKey@@AEAUTransParamsBase@@W4AkValueMeaning@@_N@Z",
+      "?SetRTPCInternal@CAkRTPCMgr@@QEAA?AW4AKRESULT@@KMPEAVCAkRegisteredObj@@KAEAUTransParamsBase@@W4AkValueMeaning@@@Z",
+      "?SetRTPCValue@SoundEngine@AK@@YA?AW4AKRESULT@@KM_KJW4AkCurveInterpolation@@_N@Z",
+      "?SetRTPCValue@SoundEngine@AK@@YA?AW4AKRESULT@@PEBDM_KJW4AkCurveInterpolation@@_N@Z",
+      "?SetRTPCValue@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_WM_KJW4AkCurveInterpolation@@_N@Z",
+      "?SetRTPCValueByPlayingID@SoundEngine@AK@@YA?AW4AKRESULT@@KMKJW4AkCurveInterpolation@@_N@Z",
+      "?SetRTPCValueByPlayingID@SoundEngine@AK@@YA?AW4AKRESULT@@PEBDMKJW4AkCurveInterpolation@@_N@Z",
+      "?SetRTPCValueByPlayingID@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_WMKJW4AkCurveInterpolation@@_N@Z",
+      "?SetRandomSeed@SoundEngine@AK@@YAXK@Z",
+      "?SetScalingFactor@SoundEngine@AK@@YA?AW4AKRESULT@@_KM@Z",
+      "?SetSpeakerAngles@SoundEngine@AK@@YA?AW4AKRESULT@@PEBMKM_K@Z",
+      "?SetState@SoundEngine@AK@@YA?AW4AKRESULT@@KK@Z",
+      "?SetState@SoundEngine@AK@@YA?AW4AKRESULT@@PEBD0@Z",
+      "?SetState@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_W0@Z",
+      "?SetSwitch@SoundEngine@AK@@YA?AW4AKRESULT@@KK_K@Z",
+      "?SetSwitch@SoundEngine@AK@@YA?AW4AKRESULT@@PEBD0_K@Z",
+      "?SetSwitch@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_W0_K@Z",
+      "?SetVolumeThreshold@SoundEngine@AK@@YA?AW4AKRESULT@@M@Z",
+      "?Size@WriteBytesMem@AK@@QEBAJXZ",
+      "?StartOutputCapture@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_W@Z",
+      "?StartProfileThreadUsage@MemoryMgr@AK@@YAXXZ",
+      "?StartProfilerCapture@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_W@Z",
+      "?Stop@DynamicSequence@SoundEngine@AK@@YA?AW4AKRESULT@@KJW4AkCurveInterpolation@@@Z",
+      "?StopAll@SoundEngine@AK@@YAX_K@Z",
+      "?StopMIDIOnEvent@SoundEngine@AK@@YA?AW4AKRESULT@@K_K@Z",
+      "?StopOutputCapture@SoundEngine@AK@@YA?AW4AKRESULT@@XZ",
+      "?StopPlayingID@SoundEngine@AK@@YAXKJW4AkCurveInterpolation@@@Z",
+      "?StopProfileThreadUsage@MemoryMgr@AK@@YA_KXZ",
+      "?StopProfilerCapture@SoundEngine@AK@@YA?AW4AKRESULT@@XZ",
+      "?StopSourcePlugin@SoundEngine@AK@@YA?AW4AKRESULT@@KKK@Z",
+      "?Suspend@SoundEngine@AK@@YA?AW4AKRESULT@@_N@Z",
+      "?Term@MemoryMgr@AK@@YAXXZ",
+      "?Term@MusicEngine@AK@@YAXXZ",
+      "?Term@SoundEngine@AK@@YAXXZ",
+      "?TermForThread@MemoryMgr@AK@@YAXXZ",
+      "?UnloadBank@SoundEngine@AK@@YA?AW4AKRESULT@@KPEBX@Z",
+      "?UnloadBank@SoundEngine@AK@@YA?AW4AKRESULT@@KPEBXP6AXK0W43@PEAX@Z2@Z",
+      "?UnloadBank@SoundEngine@AK@@YA?AW4AKRESULT@@PEBDPEBX@Z",
+      "?UnloadBank@SoundEngine@AK@@YA?AW4AKRESULT@@PEBDPEBXP6AXK1W43@PEAX@Z3@Z",
+      "?UnloadBank@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_WPEBX@Z",
+      "?UnloadBank@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_WPEBXP6AXK1W43@PEAX@Z3@Z",
+      "?UnlockPlaylist@DynamicSequence@SoundEngine@AK@@YA?AW4AKRESULT@@K@Z",
+      "?UnpinEventInStreamCache@SoundEngine@AK@@YA?AW4AKRESULT@@K@Z",
+      "?UnpinEventInStreamCache@SoundEngine@AK@@YA?AW4AKRESULT@@PEBD@Z",
+      "?UnpinEventInStreamCache@SoundEngine@AK@@YA?AW4AKRESULT@@PEB_W@Z",
+      "?UnregisterAllGameObj@SoundEngine@AK@@YA?AW4AKRESULT@@XZ",
+      "?UnregisterAudioDeviceStatusCallback@SoundEngine@AK@@YA?AW4AKRESULT@@XZ",
+      "?UnregisterGameObj@SoundEngine@AK@@YA?AW4AKRESULT@@_K@Z",
+      "?UnregisterGlobalCallback@SoundEngine@AK@@YA?AW4AKRESULT@@P6AXPEAVIAkGlobalPluginContext@2@W4AkGlobalCallbackLocation@@PEAX@ZK@Z",
+      "?UnregisterResourceMonitorCallback@SoundEngine@AK@@YA?AW4AKRESULT@@P6AXPEBUAkResourceMonitorDataSummary@@@Z@Z",
+      "?UnsetMedia@SoundEngine@AK@@YA?AW4AKRESULT@@PEAUAkSourceSettings@@K@Z",
+      "?WakeupFromSuspend@SoundEngine@AK@@YA?AW4AKRESULT@@XZ",
+      "?WriteBytes@WriteBytesCount@AK@@UEAA_NPEBXJAEAJ@Z",
+      "?WriteBytes@WriteBytesMem@AK@@UEAA_NPEBXJAEAJ@Z",
+      "?g_PlayingID@SoundEngine@AK@@3JC",
+      "?g_pAssertHook@@3P6AXPEBD0H@ZEA",
+      "?g_pRTPCMgr@@3PEAVCAkRTPCMgr@@EA",
+      "?g_pRegistryMgr@@3PEAVCAkRegistryMgr@@EA",
+      "?g_pSwitchMgr@@3PEAVCAkSwitchMgr@@EA",
+      "AkTlsAllocateSlot",
+      "AkTlsFreeSlot",
+      "AkTlsGetValue",
+      "AkTlsSetValue",
+      "AmdPowerXpressRequestHighPerformance",
+      "D3D12SDKPath",
+      "D3D12SDKVersion",
+      "LZ4_compress",
+      "LZ4_compressBound",
+      "LZ4_compress_continue",
+      "LZ4_compress_default",
+      "LZ4_compress_destSize",
+      "LZ4_compress_fast",
+      "LZ4_compress_fast_continue",
+      "LZ4_compress_fast_extState",
+      "LZ4_compress_limitedOutput",
+      "LZ4_compress_limitedOutput_continue",
+      "LZ4_compress_limitedOutput_withState",
+      "LZ4_compress_withState",
+      "LZ4_create",
+      "LZ4_createStream",
+      "LZ4_createStreamDecode",
+      "LZ4_decoderRingBufferSize",
+      "LZ4_decompress_fast",
+      "LZ4_decompress_fast_continue",
+      "LZ4_decompress_fast_usingDict",
+      "LZ4_decompress_fast_withPrefix64k",
+      "LZ4_decompress_safe",
+      "LZ4_decompress_safe_continue",
+      "LZ4_decompress_safe_partial",
+      "LZ4_decompress_safe_usingDict",
+      "LZ4_decompress_safe_withPrefix64k",
+      "LZ4_freeStream",
+      "LZ4_freeStreamDecode",
+      "LZ4_initStream",
+      "LZ4_loadDict",
+      "LZ4_resetStream",
+      "LZ4_resetStreamState",
+      "LZ4_resetStream_fast",
+      "LZ4_saveDict",
+      "LZ4_setStreamDecode",
+      "LZ4_sizeofState",
+      "LZ4_sizeofStreamState",
+      "LZ4_slideInputBuffer",
+      "LZ4_uncompress",
+      "LZ4_uncompress_unknownOutputSize",
+      "LZ4_versionNumber",
+      "LZ4_versionString",
+      "NVSDK_NGX_D3D12_AllocateParameters",
+      "NVSDK_NGX_D3D12_CreateFeature",
+      "NVSDK_NGX_D3D12_DestroyParameters",
+      "NVSDK_NGX_D3D12_EvaluateFeature",
+      "NVSDK_NGX_D3D12_EvaluateFeature_C",
+      "NVSDK_NGX_D3D12_GetCapabilityParameters",
+      "NVSDK_NGX_D3D12_GetFeatureRequirements",
+      "NVSDK_NGX_D3D12_GetParameters",
+      "NVSDK_NGX_D3D12_GetScratchBufferSize",
+      "NVSDK_NGX_D3D12_ReleaseFeature",
+      "NVSDK_NGX_D3D12_Shutdown",
+      "NVSDK_NGX_D3D12_Shutdown1",
+      "NVSDK_NGX_Parameter_GetD",
+      "NVSDK_NGX_Parameter_GetD3d11Resource",
+      "NVSDK_NGX_Parameter_GetD3d12Resource",
+      "NVSDK_NGX_Parameter_GetF",
+      "NVSDK_NGX_Parameter_GetI",
+      "NVSDK_NGX_Parameter_GetUI",
+      "NVSDK_NGX_Parameter_GetULL",
+      "NVSDK_NGX_Parameter_GetVoidPointer",
+      "NVSDK_NGX_Parameter_SetD",
+      "NVSDK_NGX_Parameter_SetD3d11Resource",
+      "NVSDK_NGX_Parameter_SetD3d12Resource",
+      "NVSDK_NGX_Parameter_SetF",
+      "NVSDK_NGX_Parameter_SetI",
+      "NVSDK_NGX_Parameter_SetUI",
+      "NVSDK_NGX_Parameter_SetULL",
+      "NVSDK_NGX_Parameter_SetVoidPointer",
+      "NVSDK_NGX_UpdateFeature",
+      "NvOptimusEnablement",
+      "g_pAKPluginList"
+    ]
+  }
+}

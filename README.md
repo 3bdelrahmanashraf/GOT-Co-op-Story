@@ -284,12 +284,18 @@ This is a **gate-based** roadmap: each stage ends with a verifiable exit conditi
   - Engine/AC: `um scan` reports unknown native engine (proprietary Sucker Punch/Nixxes PC port), no anti-cheat detected.
   - Saves confirmed: `%USERPROFILE%\Documents\Ghost of Tsushima DIRECTOR'S CUT\<profile-id>\` (`auto.sav`, `manual_XXXX.sav`, `backup_XX.sav`, `user.sav`, binary format). AppData also has `Sucker Punch Productions\Ghost of Tsushima DIRECTOR'S CUT\user.pso` and CRS data.
 - [x] Initial Nexus ecosystem recon: active mod scene (GoT Mod Launcher d3d12 proxy, MeshHooker/TextureHooker, GoT Extractor/Blender toolkit, Vortex PSARC/save mods, runtime mod menus like Simple Mod Menu / Master Thyself / Tsushima Advanced Configurator). Confirms runtime hooking/injection is feasible on PC build.
-- [ ] Confirm Steam/Epic legit launch differences (same exe/version family?) and safe loader strategy that coexists with existing DLL proxies.
-- [ ] Research Coop Anything / Universal Modder fit for GoT (transport/sync scaffolding vs game-specific hooks).
+- [x] PE/import + string recon (read-only, 2026-12-25):
+  - `GhostOfTsushima.exe` imports `WINMM.dll` and `VERSION.dll` (both occupied in this build); no static `d3d12.dll`/`dxgi.dll` import, but strings show dynamic d3d12/dxgi loading (possible `d3d12.dll` proxy slot). Exports 359 Wwise/AK symbols (`ship_epic.exe`).
+  - Major signal: Legends/network strings present (`IS_NETWORK_HOST/CLIENT`, `LegendsSessionInfo`, lobby/party/matchmaking, `RemoteSpawnRequest/Response`, `SpawnProxy/UnspawnProxy/SpawnAttach`, `SteamNetworkingSockets_LibV12`) alongside campaign markers (`GHOSTSINGLEPLAYR`, `CampaignMode`). Reuse for story co-op is unproven.
+- [x] Initial loader strategy (build-specific): prefer **launcher-managed injection** that preserves the `EOSAuthLauncher.exe -> GhostOfTsushima.exe` arg chain; `d3d12.dll` proxy is the main alternative; avoid occupied `winmm.dll`/`version.dll` slots.
+- [x] Initial Coop Anything / Universal Modder fit check: both are reference workflows/toolkits, not GoT drop-in co-op runtimes. Use as process/reference; GoT-specific hooks + host-authoritative sync remain custom (transport decision still open).
+- [ ] [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences (same exe/version family?).
+- [ ] Prototype safe loader path for this build (no-op DLL injection, log + coexistence check).
 - [ ] Reverse-engineer basics: player entity, NPC/enemy list, damage application, mission/story state, cutscene state, save structure boundaries.
+- [ ] Map save/profile format boundaries for guest profile (Decision 1b).
 - [ ] Decide architecture route (hook/injection, network transport, host-authority model, guest profile format).
 - **Exit gate:** A written, evidence-backed architecture decision; no assumption left unverified.
-- **Evidence:** `research/game-recon/stage00-recon.md`, `research/game-recon/um-scan.txt`.
+- **Evidence:** `research/game-recon/stage00-recon.md`, `research/game-recon/um-scan.txt`, `research/game-recon/ghostoftsushima-imports.json`, `tools/pe_scan.py`.
 
 ### Stage 01 — Game Recon & Toolchain ⬜
 

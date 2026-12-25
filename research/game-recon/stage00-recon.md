@@ -88,10 +88,49 @@ Observed mod types: `.psarc` archive mods (`cache_pc\psarc`), `.xmesh/.sps` mode
 - **Save format unknown/custom binary:** guest profile persistence format (Decision 1b) needs RE.
 - **Two-player character spawning/animation/camera:** hardest unknown; may require deep engine hooks.
 
+## PE/import findings (verified 2026-12-25)
+
+From `GhostOfTsushima.exe` (x64, image base 0x140000000), scanned with a local no-dependency PE tool (`tools/pe_scan.py`):
+- Imports include `WINMM.dll` (`timeBeginPeriod/timeGetDevCaps/timeGetTime/timeEndPeriod`) and `VERSION.dll` (`GetFileVersionInfoA/GetFileVersionInfoSizeA/VerQueryValueA`). These are the exact slots currently occupied by Online-Fix (`winmm.dll`) and DLSS Enabler (`version.dll`) in this install.
+- No static import of `d3d12.dll` or `dxgi.dll`; strings show dynamic loading (`Failed to load d3d12.dll`, `D3D12CreateDevice`, `Failed to load dxgi.dll.`, `CreateDXGIFactory2/1`). This supports a **d3d12.dll proxy** pattern (used by GoT Mod Launcher) but proxying must be done carefully.
+- Imports include `EOSSDK-Win64-Shipping.dll` and `sl.interposer.dll` (Streamline). Wwise/AK symbols are exported (`ship_epic.exe` export name, AkSoundEngine methods; 359 named exports total).
+- Notable imports also include `WS2_32.dll` and `WINHTTP.dll` (network-capable binary).
+
+## Legends / network strings finding (major)
+
+Read-only string scan found built-in multiplayer/Legends-related symbols, including:
+- Network/host/client: `IS_NETWORK_HOST`, `IS_NETWORK_CLIENT`, `NetworkManager`, `SteamNetworkingSockets_LibV12`.
+- Session/lobby/party/matchmaking: `LegendsSessionInfo`, `LegendsLobbyStateChanged`, `MatchmakeParty`, `EOS_Platform_GetLobbyInterface`, invite/session handlers.
+- Spawn/sync primitives: `RemoteSpawnRequest`, `RemoteSpawnResponse`, `SpawnProxy`, `UnspawnProxy`, `SpawnAttach`.
+- Campaign/singleplayer markers: `GHOSTSINGLEPLAYR`, `SinglePlayer`, `CampaignMode`, `REQUEST_ENTER_CAMPAIGN_MODE`.
+- Teleport/warp primitives: `ActionTeleport`, `CWarpToDestinationComponent`, `WarpedToCheckpoint`.
+
+Interpretation: the PC binary includes Legends co-op infrastructure. This is promising for reuse/reference, but story-campaign co-op is still a different problem (campaign mode/state is separate). No assumption that Legends systems are directly reusable for full story sync yet.
+
+## Loader / injection strategy (initial recommendation)
+
+Given current build constraints (winmm/version occupied) and our planned launcher:
+- **Preferred for our mod:** launcher-managed injection/process launch. The launcher starts the game and injects our DLL, so we do not depend on fragile proxy slots and can preserve the cracked build launch chain (`EOSAuthLauncher.exe -> GhostOfTsushima.exe` with required args). This also gives us a place to validate settings/save/exe before attach.
+- **Alternative:** `d3d12.dll` proxy (slot appears free right now; game loads d3d12 dynamically) — compatible with known GoT mod tooling pattern, but risks conflict with future wrappers and requires careful coexistence with existing hook chains.
+- **Avoid for this build:** `winmm.dll` and `version.dll` proxies (already occupied by Online-Fix loader and DLSS Enabler).
+
+Steam/legit launch parity is unverified (no Steam files available). Keep launch/injection abstraction so Steam/Epic launcher flow can be added later.
+
+## Coop Anything / Universal Modder fit (initial)
+
+- **Coop Anything** is an agent workflow/playbook for researching and building co-op mods per game; it is not a drop-in runtime for GoT. Useful as a process/reference (recon, state mapping, testing discipline), but GoT-specific hooks/sync remain custom.
+- **Universal Modder** is a general modding toolkit/agent workflow; also not a GoT co-op runtime. Useful for recon/tooling patterns, not as the sync transport itself.
+- **Decision implication:** we will likely own a small GoT-specific hook + host-authoritative sync layer; transport can be a plain LAN protocol (custom) or a small library evaluated later (Decision #5).
+
+## RE pass notes (initial, read-only)
+
+- Plaintext string mining yielded useful system/Legends markers, but few clear gameplay class/method names (expected for proprietary/native engine; symbols likely stripped/hashed internally).
+- Confirmed strings relevant to future hooks/sync: `LocalPlayer`, `Failed to create root directory for savegames: %ls`, `CWarpToDestinationComponent` / warp events, `ExplodeOnDeath*`, Legends spawn/session symbols listed above.
+- Practical next RE step (project-local): use a disassembler/debugger to locate functions by string xrefs (save path, `IS_NETWORK_HOST`, `RemoteSpawnRequest`, `CWarpToDestinationComponent`, cutscene/mission markers). Candidate project-local tools to evaluate: Ghidra/IDA Free/radare2/x64dbg portable placed under `tools/` (no C-drive installs). This is required before Stage 01 "hello world" hook can target real game systems.
+
 ## Next research actions (Stage 00 continuation)
-1. Identify Steam app ID / legit launch flow differences and confirm same exe/version family.
-2. Inspect Nexus modding tools more deeply (GoT Mod Launcher/ModMenu source or binaries behavior) for safe injection pattern.
-3. Check for existing multiplayer/networking remnants (Legends mode traces?) in binaries/strings (read-only).
+1. [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences and same exe/version family.
+2. Prototype safe loader path for this build: preserve EOSAuthLauncher arg chain, inject a no-op DLL, log success (project-local tooling only).
+3. RE pass: locate player pawn/controller, NPC/enemy actors, health/damage functions, mission/cutscene managers, save/load boundaries.
 4. Map save file structure (high-level) and identify profile/build fields vs story fields.
-5. Evaluate Coop Anything/Universal Modder applicability: can they host transport/state sync while game-specific hooks remain custom?
-6. Produce Stage 00 exit artifact: architecture decision draft + risk-ranked route.
+5. Draft Stage 00 exit artifact: architecture decision draft + risk-ranked route.
