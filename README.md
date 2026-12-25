@@ -14,6 +14,36 @@ The host is the storyteller: the campaign clock, missions, cutscenes, and world 
 
 **Current state: design blueprint only.** No game files have been inspected, no code has been written, and no technical route has been locked in. Everything below is the target specification and the plan to reach it.
 
+## Table of Contents
+
+- [00 · The Mission](#00--the-mission)
+- [01 · Doctrine](#01--doctrine)
+- [02 · Party & Save Model](#02--party--save-model)
+- [03 · Launcher Blueprint](#03--launcher-blueprint)
+  - [3.1 First-Run Identity & Save Discovery](#31-first-run-identity--save-discovery)
+  - [3.2 Tab 1 — Host](#32-tab-1--host)
+  - [3.3 Tab 2 — Join](#33-tab-2--join)
+  - [3.4 Tab 3 — Settings](#34-tab-3--settings)
+  - [3.5 Bottom-Right Action State Logic](#35-bottom-right-action-state-logic)
+  - [3.6 Session Flow](#36-session-flow)
+- [04 · In-Game Systems Specification](#04--in-game-systems-specification)
+  - [4.1 World & Story Progression](#41-world--story-progression-host-save)
+  - [4.2 Enemy Synchronization](#42-enemy-synchronization)
+  - [4.3 Character Builds & Personal Progression](#43-character-builds--personal-progression)
+  - [4.4 Leveling & Loot](#44-leveling--loot-shared-awards)
+  - [4.5 Horses](#45-horses)
+  - [4.6 Cutscenes](#46-cutscenes)
+  - [4.7 In-Game Chat](#47-in-game-chat)
+  - [4.8 Session Lifecycle & Moderation](#48-session-lifecycle--moderation)
+  - [4.9 Host Teleport Menu](#49-host-teleport-menu)
+  - [4.10 Player Presence & HUD](#410-player-presence--hud)
+- [05 · Campaign Stages](#05--campaign-stages)
+- [06 · Research Queue](#06--research-queue)
+- [07 · Scope Ladder](#07--scope-ladder)
+- [08 · Risk Register & Open Decisions](#08--risk-register--open-decisions)
+- [09 · Repository Conventions](#09--repository-conventions)
+- [10 · Credits & References](#10--credits--references)
+
 ---
 
 ## 01 · Doctrine
