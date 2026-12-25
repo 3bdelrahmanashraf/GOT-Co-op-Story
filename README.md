@@ -319,7 +319,7 @@ Nothing here is assumed to work yet — these are the leads to investigate in St
 | --- | --- | --- |
 | **Universal Modder** | https://github.com/rehan-remade/universal-modder | Whether it provides a usable route for game-agnostic co-op / mod integration, and its actual requirements. |
 | **Coop Anything** | https://github.com/cranebeaker/coop-anything#quick-start | Its quick-start architecture, host/guest sync model, and how much of the sync contract it can carry for this game. |
-| **Reverse Engineer Anything (RVEA)** | Skill / REA workflow | Decompiling or inspecting the game's binaries, save structures, and runtime state where documentation is absent. |
+| **Reverse Engineer Anything (REA)** | Skill / REA workflow | Decompiling or inspecting the game's binaries, save structures, and runtime state where documentation is absent. |
 | **Nexus Mods** | https://www.nexusmods.com/ | What existing *Ghost of Tsushima* modders use for injection, scripting, save editing, and multiplayer-adjacent features; compatibility and load-order lessons. |
 | **Game save & runtime** | Local install (not yet inspected) | Default save path, save format/validation rules, executable version, loader compatibility, anti-cheat behavior. |
 
