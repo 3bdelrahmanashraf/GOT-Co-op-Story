@@ -289,20 +289,21 @@ This is a **gate-based** roadmap: each stage ends with a verifiable exit conditi
   - Major signal: Legends/network strings present (`IS_NETWORK_HOST/CLIENT`, `LegendsSessionInfo`, lobby/party/matchmaking, `RemoteSpawnRequest/Response`, `SpawnProxy/UnspawnProxy/SpawnAttach`, `SteamNetworkingSockets_LibV12`) alongside campaign markers (`GHOSTSINGLEPLAYR`, `CampaignMode`). Reuse for story co-op is unproven.
 - [x] Initial loader strategy (build-specific): prefer **launcher-managed injection** that preserves the `EOSAuthLauncher.exe -> GhostOfTsushima.exe` arg chain; `d3d12.dll` proxy is the main alternative; avoid occupied `winmm.dll`/`version.dll` slots.
 - [x] Initial Coop Anything / Universal Modder fit check: both are reference workflows/toolkits, not GoT drop-in co-op runtimes. Use as process/reference; GoT-specific hooks + host-authoritative sync remain custom (transport decision still open).
+- [x] Prototype safe loader path for this build (2026-12-25): launcher-managed injection verified end-to-end via `EOSAuthLauncher.exe` -> `GhostOfTsushima.exe` using a harmless probe DLL; coexistence confirmed with Online-Fix `WINMM.dll`/`OnlineFix64.dll`, DLSS Enabler `VERSION.dll`, EOS SDK, and System32 `d3d12.dll`/`dxgi.dll`. Launcher-to-child delay ~55–60s measured.
 - [ ] [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences (same exe/version family?).
-- [ ] Prototype safe loader path for this build (no-op DLL injection, log + coexistence check).
 - [ ] Reverse-engineer basics: player entity, NPC/enemy list, damage application, mission/story state, cutscene state, save structure boundaries.
 - [ ] Map save/profile format boundaries for guest profile (Decision 1b).
 - [ ] Decide architecture route (hook/injection, network transport, host-authority model, guest profile format).
 - **Exit gate:** A written, evidence-backed architecture decision; no assumption left unverified.
-- **Evidence:** `research/game-recon/stage00-recon.md`, `research/game-recon/um-scan.txt`, `research/game-recon/ghostoftsushima-imports.json`, `tools/pe_scan.py`.
+- **Evidence:** `research/game-recon/stage00-recon.md`, `research/game-recon/um-scan.txt`, `research/game-recon/ghostoftsushima-imports.json`, `tools/pe_scan.py`, `src/hook/got_coop_hook.cpp`, `tools/dev_launcher/prototype_launcher.py`.
 
-### Stage 01 — Game Recon & Toolchain ⬜
+### Stage 01 — Game Recon & Toolchain 🔄
 
-- Identify game version, executable, loader/injection route, anti-cheat status, and save format.
-- Establish a safe, isolated test environment (separate save copy — never test on the host's real save).
-- Build a minimal "hello world" mod hook and verify it loads.
-- **Exit gate:** Launcher can start the game with the mod attached; a harmless hook is observable in logs.
+- [x] Identify game version, executable, loader/injection route, and anti-cheat status (see Stage 00 evidence).
+- [x] Build a minimal "hello world" probe DLL and verify it loads in the real game via launcher-managed injection (2026-12-25; harmless log-only DLL, no hooks/patches).
+- [ ] Establish a safe, isolated test environment (separate save copy — never test on the host's real save).
+- [ ] Identify save format and hook targets via RE pass.
+- **Exit gate:** Launcher can start the game with the mod attached; a harmless hook is observable in logs (loader half verified; save isolation + first real hook pending).
 
 ### Stage 02 — Vertical Slice: Two Players, One Enemy ⬜
 

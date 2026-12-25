@@ -1,6 +1,8 @@
-# Local tools / cloned reference repos (keep in-folder, do not commit)
+# Local tools / cloned reference repos / portable toolchain (keep in-folder, do not commit)
 tools/universal-modder/
 tools/coop-anything/
+tools/w64devkit/
+tools/_downloads/
 
 # OS / editor noise
 .DS_Store

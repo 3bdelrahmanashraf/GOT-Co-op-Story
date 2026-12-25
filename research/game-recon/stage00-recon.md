@@ -128,9 +128,25 @@ Steam/legit launch parity is unverified (no Steam files available). Keep launch/
 - Confirmed strings relevant to future hooks/sync: `LocalPlayer`, `Failed to create root directory for savegames: %ls`, `CWarpToDestinationComponent` / warp events, `ExplodeOnDeath*`, Legends spawn/session symbols listed above.
 - Practical next RE step (project-local): use a disassembler/debugger to locate functions by string xrefs (save path, `IS_NETWORK_HOST`, `RemoteSpawnRequest`, `CWarpToDestinationComponent`, cutscene/mission markers). Candidate project-local tools to evaluate: Ghidra/IDA Free/radare2/x64dbg portable placed under `tools/` (no C-drive installs). This is required before Stage 01 "hello world" hook can target real game systems.
 
-## Next research actions (Stage 00 continuation)
+## Loader prototype VERIFIED (2026-12-25, Stage 01 exit criterion part 1)
+
+Project-local tooling used (no C-drive installs):
+- Portable compiler: `w64devkit` 2.12.1 (GCC 16.2.0, x64) extracted under `tools/w64devkit/`.
+- Source: `src/hook/got_coop_hook.cpp` (harmless probe DLL; Win32 file logging only, no hooks/patches).
+- Dev launcher/injector: `tools/dev_launcher/prototype_launcher.py` (Python stdlib + ctypes; CreateProcessW + child-process detection + VirtualAllocEx/WriteProcessMemory/CreateRemoteThread LoadLibraryW).
+- Benign test target: `tools/dev_launcher/test_target.c`.
+
+Verified steps:
+1. Built x64 `got_coop_hook.dll` with local GCC.
+2. Injected into a benign local test process -> `DLL_PROCESS_ATTACH` and module-check log confirmed.
+3. Full chain test: launcher started `EOSAuthLauncher.exe` with cwd = `<game-install>` and **no forwarded args** (the launcher reads `OnlineFixEOSAuthLauncher.ini` itself), detected child `GhostOfTsushima.exe`, injected probe DLL -> `LoadLibraryW` returned non-NULL HMODULE; game remained running and responsive.
+4. **Timing finding:** `EOSAuthLauncher.exe` takes ~55–60 seconds to spawn `GhostOfTsushima.exe` on this machine. Child-detection timeout must be >= 90s (prototype uses 120s for the real chain).
+5. **Coexistence confirmed** (module snapshot inside `GhostOfTsushima.exe`): probe DLL loaded alongside `WINMM.dll` (Online-Fix loader), `OnlineFix64.dll`, `VERSION.dll` (DLSS Enabler), `EOSSDK-Win64-Shipping.dll`, `crs-client.dll`, System32 `d3d12.dll`/`dxgi.dll`, and NVIDIA NGX/DLSS modules — no crash, no integrity rejection observed.
+
+Conclusion: **launcher-managed injection is viable on this build** and satisfies the Stage 01 "mod attaches and is observable in logs" gate. Keep abstraction so Steam/Epic launch flow can be added later.
+
+## Next research actions (Stage 00/01 continuation)
 1. [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences and same exe/version family.
-2. Prototype safe loader path for this build: preserve EOSAuthLauncher arg chain, inject a no-op DLL, log success (project-local tooling only).
-3. RE pass: locate player pawn/controller, NPC/enemy actors, health/damage functions, mission/cutscene managers, save/load boundaries.
-4. Map save file structure (high-level) and identify profile/build fields vs story fields.
-5. Draft Stage 00 exit artifact: architecture decision draft + risk-ranked route.
+2. RE pass (project-local disassembler/debugger): locate player pawn/controller, NPC/enemy actors, health/damage functions, mission/cutscene managers, save/load boundaries; start with string xrefs (`IS_NETWORK_HOST`, `RemoteSpawnRequest`, `CWarpToDestinationComponent`, `Failed to create root directory for savegames`).
+3. Map save file structure (high-level) and identify profile/build fields vs story fields.
+4. Draft Stage 00 exit artifact: architecture decision draft + risk-ranked route.
