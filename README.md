@@ -12,7 +12,7 @@ Play the entire *Ghost of Tsushima* story — main acts, optional tales, side mi
 
 The host is the storyteller: the campaign clock, missions, cutscenes, and world state live on the **host's save**. The guest is a full partner: they fight, level, loot, and ride their own horse, and their character progression is theirs to keep. Nobody is a spectator and nobody is a disposable AI companion.
 
-**Current state: Stage 01 (Game Recon & Toolchain).** Isolated sandbox launch and launcher-managed probe DLL injection are verified on the local build; no gameplay hooks or architecture decisions are locked yet. Everything below is the target specification and the plan to reach it.
+**Current state: Stage 01 (Game Recon & Toolchain).** Isolated sandbox launch, launcher-managed DLL injection, and the first functional hook (guest-mode NxSave write/delete/backup guard) are verified on the local build; no gameplay sync hooks or architecture decisions are locked yet. Everything below is the target specification and the plan to reach it.
 
 ## Table of Contents
 
@@ -305,6 +305,7 @@ This is a **gate-based** roadmap: each stage ends with a verifiable exit conditi
 - [x] Establish a safe, isolated test environment (2026-12-25): real save backed up to gitignored `research/_local/backup-save-real/`; sandbox profile at `research/_local/sandbox-profile/` launched via `--env USERPROFILE=... APPDATA=... LOCALAPPDATA=...`. Game log confirmed `Game directory: <sandbox>\Documents\Ghost of Tsushima DIRECTOR'S CUT\`; real save untouched across all test launches.
 - [x] First real runtime probe (read-only, `src/hook/got_coop_hook.cpp`): ASLR-aware (`DYNAMIC_BASE|HIGH_ENTROPY_VA`) base/RVA logging, packet-registry/condition-globals inspection, and optional heap scan (`GOT_COOP_SCAN=1`) via `ReadProcessMemory`. Confirmed live `IS_NETWORK_HOST` fact slot and NxSave strings at runtime; packet registry exists but is inactive in Story single-player.
 - [x] Static RE map (2026-12-26): NxSave vtable identified (`0x141105A00`) with WRITE/READ/REMOVE/INFO/FIND/BACKUP entry points; WRITE gate at `0x140479620` is the prime host-only save-authority choke point.
+- [x] NxSave runtime ABI + first functional guest save guard (2026-12-27): 6-arg MS-x64 signature confirmed via `src/hook/nxsave_trace.cpp` (READ has a 5th stack arg `uint64_t* bytesReadOut`; `name` is a C string). `src/hook/nxsave_guard.cpp` with `GOT_COOP_ROLE=guest` blocks WRITE/REMOVE/BACKUP (returns NxSave success `0` with no disk I/O) while allowing READ/INFO/FIND; sandbox verified 31 writes blocked, `manual_0004.sav` never created, game responsive, and host role still saves/deletes normally.
 - [ ] Identify save format and hook targets via RE pass.
 - **Exit gate:** Launcher can start the game with the mod attached; a harmless hook is observable in logs. ✅ Met (loader + isolated save + read-only runtime probe verified).
 

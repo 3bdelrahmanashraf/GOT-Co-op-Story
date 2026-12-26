@@ -191,9 +191,31 @@ Separate globals around `0x1434B6B48` reference `LegendsSessionInfo`, `LegendsCo
 - `src/hook/got_coop_hook.cpp` evolved from log-only probe to a **read-only runtime probe**: env/module report, packet registry & condition-global inspection, and heap scan for runtime string pointers / sandbox save path. Safe memory access via `ReadProcessMemory(GetCurrentProcess(), ...)`; found 8 heap occurrences of the sandbox save path, no crashes, game stayed responsive.
 - **Gotcha discovered:** direct pointer dereference during memory scanning hit a `PAGE_GUARD` region and crashed one sandbox instance (`STATUS_GUARD_PAGE_VIOLATION`, `0x80000001`); minidump is inside gitignored sandbox dir. All runtime reads must use `ReadProcessMemory` and skip `PAGE_GUARD`.
 
+## NxSave runtime trace & guest guard (VERIFIED 2026-12-27)
+
+**ABI (MS x64; all 6 vtable slots take 6 args: 4 register + 2 stack):**
+- `WRITE(this, const char* name, const void* data, uint64_t size, arg5, arg6)` (`0x140479620`); returns `0` on success, `1` bad args/too large, `2` inactive.
+- `READ(this, const char* name, void* buf, uint64_t bufSize, uint64_t* bytesReadOut, arg6)` (`0x140478870`); `0x14047889E` loads **5th stack arg** `[rbp+0x7F]`, forwarded to `0x1404791A0` as `rdi` and written via `mov [rdi], rax` at `0x140479347`. A 4-arg hook crashes here; all 6 args must be forwarded.
+- `name` is an ANSI/UTF-8 C string (e.g. `"user.sav"`, `"auto.sav"`, `"manual_0003.sav"`), converted to wide + joined with the save root by `0x140476960` / `0x140413160`.
+- `INFO(name)` returns `1` when file exists, `0` when missing; `FIND("")` returns an enumeration/listing object pointer.
+
+**Verified call sequence (Continue -> load -> manual save / delete):**
+- `READ "user.sav"` (bufSize `0x40000`), `READ "auto.sav"` (bufSize `0x87800`) -> both `0`.
+- 7x `WRITE "auto.sav"` (`size=0x5DC27` = 384,039 bytes) -> `0`.
+- `FIND ""` + `INFO "manual_0000..0004.sav"` (existence probe) -> `WRITE "manual_0004.sav"` once -> `0`.
+- Delete -> `REMOVE "manual_0001.sav"` -> `0`. No `BACKUP` vtable calls seen in these flows.
+
+**Guest guard (`src/hook/nxsave_guard.cpp`, `dist/got_nxsave_guard.dll`):**
+- `GOT_COOP_ROLE=guest`: intercepts vtable slots `+0x38 WRITE`, `+0x48 REMOVE`, `+0x60 BACKUP` and returns `0` (NxSave success) without disk I/O; `READ/INFO/FIND` pass through (all 6 args forwarded).
+- Sandbox test: 31 `WRITE`s blocked (`auto.sav` + `manual_0004.sav`), no `manual_0004.sav` created, game responsive, `READ "user.sav"`/`"auto.sav"` succeeded.
+- `GOT_COOP_ROLE=host`: all ops pass through; `WRITE "manual_0004.sav"` and `REMOVE "manual_0001.sav"` succeeded on disk.
+- Note: in-game "Load" from the save menu produced no NxSave `READ` even when blocked, so the no-op Load is not caused by the guard; host/guest both should rely on title-screen Continue for story load while co-op session load is host-controlled.
+- `src/hook/nxsave_trace.cpp` is the read-only v3 trace tool used to capture the above (log-only, 6-arg forwarding; no blocking).
+
+**Implication:** host save authority is now enforceable at a single stable vtable boundary. Guest can read/validate the host save but cannot write/delete/backup it; guest progression belongs in the launcher-managed local profile.
+
 ## Next research actions (Stage 00/01 continuation)
 1. [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences and same exe/version family.
 2. Decode the live condition/blackboard value slots behind the contiguous name-pointer table; map `LOCAL_HERO_POS` / `CURRENT_WORLD` / horse facts to readable runtime values.
-3. Runtime-confirm NxSave vtable call behavior (which ops fire on load/save/checkpoint) in sandbox; prototype guest-mode write/backup blocking at `0x140479620`.
-4. Locate player/enemy actors, health/damage functions, and cutscene/camera state via targeted runtime RE.
-5. Draft Stage 00 exit artifact: architecture decision draft + risk-ranked route (Decision #5 still open).
+3. Locate player/enemy actors, health/damage functions, and cutscene/camera state via targeted runtime RE.
+4. Draft Stage 00 exit artifact: architecture decision draft + risk-ranked route (Decision #5 still open).
