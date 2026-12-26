@@ -91,10 +91,15 @@ static void LogModules(HANDLE h) {
     CloseHandle(snap);
 }
 
-// Known VAs for build 1053.3.0612.1334, image base 0x140000000.
+// Known RVAs for build 1053.3.0612.1334, preferred image base 0x140000000.
+static const uintptr_t PREFERRED_BASE            = 0x140000000ULL;
 static const uintptr_t VA_PACKET_REGISTRY_GLOBAL = 0x143481850; // passed as rcx to 0x140863D60
-static const uintptr_t VA_FACT_STRING_HOST       = 0x1418D8D20; // holds ptr to "IS_NETWORK_HOST"
-static const uintptr_t VA_FACT_STRING_CLIENT     = 0x1418D8D28; // holds 0 during init
+static const uintptr_t VA_FACT_STRING_HOST       = 0x1418D8D20; // holds ptr to "IS_NETWORK_HOST" during init
+static const uintptr_t VA_FACT_STRING_CLIENT     = 0x1418D8D28;
+static const uintptr_t VA_NXSAVE_WRITE_GUARD_MSG = 0x141104F30; // "Trying to write save data..." xref 0x140479661
+
+static uintptr_t g_base = 0;
+static uintptr_t RVA(uintptr_t preferred_va) { return g_base + (preferred_va - PREFERRED_BASE); }
 
 static void InspectRuntimeTables(HANDLE h) {
     char val[MAX_PATH];
@@ -102,44 +107,59 @@ static void InspectRuntimeTables(HANDLE h) {
     LogF(h, "  env USERPROFILE=%s", n ? val : "<unset>");
     n = GetEnvironmentVariableA("APPDATA", val, MAX_PATH);
     LogF(h, "  env APPDATA=%s", n ? val : "<unset>");
+    LogF(h, "  base=0x%llX (preferred 0x%llX, aslr_delta=0x%llX)",
+         (unsigned long long)g_base, (unsigned long long)PREFERRED_BASE,
+         (unsigned long long)(g_base - PREFERRED_BASE));
 
-    Log(h, "--- packet registry (0x140863D60 layout, 64-byte entries) ---");
-    uintptr_t reg = ReadPtr(VA_PACKET_REGISTRY_GLOBAL);
-    LogF(h, "  [0x%llX] = 0x%llX", (unsigned long long)VA_PACKET_REGISTRY_GLOBAL,
-         (unsigned long long)reg);
-    uintptr_t table = reg ? ReadPtr(reg + 0x08) : 0;
-    LogF(h, "  [reg+0x08] = 0x%llX", (unsigned long long)table);
-    if (table) {
-        for (int i = 0; i < 64; ++i) {
-            uintptr_t e = table + (uintptr_t)i * 64;
+    Log(h, "--- packet registry (0x140863D60 registration object) ---");
+    // Caller passes LEA rcx,[0x143481850] (RVA 0x3481850). 0x140863D60 writes:
+    //   [rcx+0x08 + r9w*64 + 0x00] = name, +0x08 = handler table, +0x10 = flags
+    // In single-player this object is non-null but the dispatch table may be inactive.
+    uintptr_t regObj = RVA(VA_PACKET_REGISTRY_GLOBAL);
+    uintptr_t reg0 = ReadPtr(regObj);
+    uintptr_t reg8 = ReadPtr(regObj + 0x08);
+    LogF(h, "  reg_obj 0x%llX: [+0x00]=0x%llX [+0x08]=0x%llX",
+         (unsigned long long)regObj, (unsigned long long)reg0, (unsigned long long)reg8);
+    // Heuristic: only dump slots if table pointer looks like a mapped heap/image address.
+    if (reg8 > 0x10000) {
+        for (int i = 0; i < 96; ++i) {
+            uintptr_t e = reg8 + (uintptr_t)i * 64;
             uint8_t probe[24];
             if (!SafeRead(e, probe, sizeof(probe))) break;
             uintptr_t name = ReadPtr(e);
             uintptr_t handlers = ReadPtr(e + 0x08);
             uint32_t flags = ReadU32(e + 0x10);
             if (!name && !handlers && !flags) continue;
-            LogF(h, "  slot[%02d] handler_table=0x%llX flags=0x%X",
-                 i, (unsigned long long)handlers, flags);
-            LogAscii(h, "          name", name);
+            if (name >= g_base && name < g_base + 0x40000000) {
+                LogF(h, "  slot[%02d] handler_table=0x%llX flags=0x%X",
+                     i, (unsigned long long)handlers, flags);
+                LogAscii(h, "          name", name);
+            }
         }
     }
 
     Log(h, "--- condition/fact registration globals ---");
-    LogAscii(h, "  [0x1418D8D20]", ReadPtr(VA_FACT_STRING_HOST));
-    LogF(h, "  [0x1418D8D28] = 0x%llX", (unsigned long long)ReadPtr(VA_FACT_STRING_CLIENT));
+    uintptr_t hostSlot = RVA(VA_FACT_STRING_HOST);
+    uintptr_t clientSlot = RVA(VA_FACT_STRING_CLIENT);
+    LogAscii(h, "  HOST_SLOT", ReadPtr(hostSlot));
+    LogF(h, "  CLIENT_SLOT 0x%llX = 0x%llX", (unsigned long long)clientSlot,
+         (unsigned long long)ReadPtr(clientSlot));
+
+    Log(h, "--- NxSave write-guard string check ---");
+    LogAscii(h, "  NXSAVE_MSG", RVA(VA_NXSAVE_WRITE_GUARD_MSG));
 }
 
 // Read-only live memory scan for pointers to known .rdata strings and for the
 // runtime save-directory path. Bounded to avoid disturbing the game.
 static void ScanLiveState(HANDLE h) {
-    static const struct { uintptr_t va; const char* name; } kTargets[] = {
-        {0x14127F700, "LOCAL_HERO"},
-        {0x14127F710, "LOCAL_HERO_POS"},
-        {0x14127F720, "CURRENT_WORLD"},
-        {0x14127F758, "IS_NETWORK_HOST"},
-        {0x14127F768, "IS_NETWORK_CLIENT"},
-        {0x141104F24, "NxSave"},
-        {0x14111B560, "manual_%04i"},
+    struct { uintptr_t va; const char* name; } kTargets[] = {
+        {RVA(0x14127F700), "LOCAL_HERO"},
+        {RVA(0x14127F710), "LOCAL_HERO_POS"},
+        {RVA(0x14127F720), "CURRENT_WORLD"},
+        {RVA(0x14127F758), "IS_NETWORK_HOST"},
+        {RVA(0x14127F768), "IS_NETWORK_CLIENT"},
+        {RVA(0x141104F24), "NxSave"},
+        {RVA(0x14111B560), "manual_%04i"},
     };
     const int nTargets = (int)(sizeof(kTargets) / sizeof(kTargets[0]));
     int hits[16] = {0};
@@ -152,11 +172,18 @@ static void ScanLiveState(HANDLE h) {
     uint8_t* buf = (uint8_t*)VirtualAlloc(NULL, kChunk, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
     if (!buf) { Log(h, "  scan buffer allocation failed"); return; }
 
+    ULONG_PTR stackLow = 0, stackHigh = 0;
+    GetCurrentThreadStackLimits(&stackLow, &stackHigh);
+    uintptr_t selfLow = (uintptr_t)buf;
+    uintptr_t selfHigh = selfLow + kChunk;
+
     uintptr_t addr = 0x10000;
     MEMORY_BASIC_INFORMATION mbi;
     while (VirtualQuery((const void*)addr, &mbi, sizeof(mbi)) == sizeof(mbi)) {
         uintptr_t base = (uintptr_t)mbi.BaseAddress;
         uintptr_t end = base + mbi.RegionSize;
+        if (end > (uintptr_t)stackLow && base < (uintptr_t)stackHigh) { addr = end; continue; }
+        if (end > selfLow && base < selfHigh) { addr = end; continue; }
         if (mbi.State == MEM_COMMIT && mbi.Type != MEM_IMAGE &&
             (mbi.Protect & (PAGE_READONLY | PAGE_READWRITE | PAGE_WRITECOPY)) &&
             !(mbi.Protect & PAGE_GUARD)) {
@@ -212,7 +239,14 @@ static DWORD WINAPI ProbeWorker(LPVOID) {
     Log(h, line);
     LogModules(h);
     InspectRuntimeTables(h);
-    ScanLiveState(h);
+    char scanFlag[8] = {0};
+    DWORD scan = GetEnvironmentVariableA("GOT_COOP_SCAN", scanFlag, sizeof(scanFlag));
+    if (scan > 0 && scanFlag[0] == '1') {
+        Log(h, "--- GOT_COOP_SCAN=1: scanning live heap (read-only) ---");
+        ScanLiveState(h);
+    } else {
+        Log(h, "--- heap scan skipped (set GOT_COOP_SCAN=1 to enable) ---");
+    }
     CloseHandle(h);
     return 0;
 }
@@ -226,12 +260,14 @@ extern "C" __declspec(dllexport) void GotCoopProbe(void) {
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         DisableThreadLibraryCalls(hModule);
+        g_base = (uintptr_t)GetModuleHandleA(NULL);
         HANDLE h = OpenProbeLog();
         char exe[MAX_PATH], self[MAX_PATH];
         GetModuleFileNameA(NULL, exe, MAX_PATH);
         GetModuleFileNameA(hModule, self, MAX_PATH);
-        LogF(h, "=== DLL_PROCESS_ATTACH pid=%lu exe=%s dll=%s ===",
-             (unsigned long)GetCurrentProcessId(), exe, self);
+        LogF(h, "=== DLL_PROCESS_ATTACH pid=%lu exe=%s dll=%s base=0x%llX ===",
+             (unsigned long)GetCurrentProcessId(), exe, self,
+             (unsigned long long)g_base);
         CloseHandle(h);
         HANDLE t = CreateThread(NULL, 0, ProbeWorker, NULL, 0, NULL);
         if (t) CloseHandle(t);

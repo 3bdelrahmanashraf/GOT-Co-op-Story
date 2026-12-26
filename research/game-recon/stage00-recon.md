@@ -153,21 +153,30 @@ All VAs assume image base `0x140000000`. Tools: `tools/xref_scan.py` (local Pyth
 Initialization code registers named blackboard/condition variables including:
 `LOCAL_HERO`, `LOCAL_HERO_POS`, `CURRENT_WORLD`, `TIME_OF_DAY`, `IS_DAY`, `IS_NIGHT`, `IS_NETWORK_HOST`, `IS_NETWORK_CLIENT`, `legends_mode`, `LEGENDS_AVAILABILITY_STATE`, `COMBAT_ALLOWED`, `SINGLE_PLAYER_DIFFICULTY`, `LEGENDS_MODE_DIFFICULTY`, `NEW_GAME_PLUS_ACTIVE`, `HERO_HORSE_IS_LOANER`, `HERO_HORSE_NAME`, `HERO_HORSE_TYPE`, `DEC_FACT_PATH`.
 Related string/action table around `0x1417A65xx` contains `SetFact`, `IncFact`, `DecFact`, `Affect`, `CBlackboard`, `HERO_SCRIPT_COMPONENT`, `CWarpToDestinationComponent`.
-**Runtime correction (2026-12-25):** `0x1418D8D20`/`0x1418D8D28` (seen in `0x14031AACA` initialization as a string pointer + 0) are **init-time stack/descriptor copies, not persistent globals** — both read 0 in a live single-player process. The live blackboard/condition table still needs to be located (likely keyed by hashed names rather than string pointers: live heap scan found no pointers to `LOCAL_HERO`/`IS_NETWORK_HOST` string VAs).
-**Implication:** story/mission scripts appear to read named facts/conditions; still a plausible sync surface, but not yet a confirmed hook point.
+**Runtime (2026-12-26, ASLR-corrected probe):** exe is `DYNAMIC_BASE|HIGH_ENTROPY_VA`; runtime base observed at `0x7FF7E8FC0000` (ASLR delta `0x7FF6A8FC0000`). After rebasing, `RVA(0x1418D8D20)` contains the `IS_NETWORK_HOST` string pointer live; `RVA(0x1418D8D28)` was 0. A heap scan found contiguous 0x10-spaced pointers to `LOCAL_HERO`, `LOCAL_HERO_POS`, `CURRENT_WORLD`, `IS_NETWORK_HOST`, `IS_NETWORK_CLIENT`, `NxSave`, `manual_%04i` string VAs (live condition/name table). The table structure still needs full decode, but the live locations are now observable.
+**Implication:** story/mission scripts read named facts/conditions; this is a plausible host-authoritative sync surface once the value slots behind the name table are mapped.
 
 ### 2. Network packet registration (`0x140863D60`)
 Small function writes a **64-byte entry** into a table at `[rcx+0x08]`, indexed by `r9w` (packet ID): `{ name_ptr (rdx), handler_table_ptr (r8), flags (dword from stack) }`.
-Called from ~`0x1406F60xx` with registry object `0x143481850` to register packet types: `SoakMigrate`, `RequestMigration`, `MigrateQuery`, `MigrateQueryResponse`, `MigrateSequester`, `MigrateSequesterResponse`, `RejectPackAuth`, `RemoteSpawnRequest`, `RemoteSpawnResponse`.
+Called from ~`0x1406F60xx` with registry object `0x143481850` to register packet types: `MigrateSequester*`, `RequestMigration`, `MigrateQuery*`, `SoakMigrate`, `RequestSwitchSession`, `RejectPackAuth`, `RemoteSpawnRequest/Response`.
 Separate globals around `0x1434B6B48` reference `LegendsSessionInfo`, `LegendsConnectResponse`, `LegendsClientDisconnect`, `LegendsMatchmakeJwtError`.
-**Runtime check (2026-12-25):** in live single-player, `[0x143481850]` is NULL (so `[reg+0x08]` is NULL) — no packet registry is allocated outside a network session. This is consistent with Legends-only networking; the table is populated only when the game's network stack starts.
-**Implication:** the binary has a structured RPC/packet dispatch table, but it is not active in Story single-player. Wiring custom packets through it would require starting/emulating that network stack, so a lightweight custom LAN transport remains the safer first slice (Decision #5 still open).
+**Runtime check (2026-12-26, ASLR-corrected):** `RVA(0x143481850)` is non-null (`[+0x00]=self/vptr-like inside image, [+0x08]=heap table pointer`) but slot contents were not valid name pointers in single-player; the table appears uninitialized/inactive until a Legends/network session starts. Needs a Legends/network-session capture to confirm real slot layout.
+**Implication:** native RPC/packet dispatch exists, but is not active in Story single-player. Custom LAN transport remains the safer first slice (Decision #5 still open).
 
 ### 3. Nixxes save subsystem ("NxSave")
-- `Failed to create root directory for savegames: %ls` (VA `0x141104EF0`) xref `0x140478701`, next to log channel `"NxSave"`.
-- `Trying to write save data but save system is not active (check NxSave initialization in log)` (VA `0x141104F30`) xref `0x140479661`.
+- `Failed to create root directory for savegames: %ls` (VA `0x141104EF0`) xref `0x140478701`, log channel `"NxSave"`.
 - `manual_%04i` (VA `0x14111B560`) xrefs `0x140513F2B`, `0x14052BED5`, `0x14052CADA`.
-**Implication:** save I/O goes through identifiable NxSave functions — good hook candidates for host-only write gating and backup/validation.
+
+**NxSave vtable/interface (VA `0x141105A00`, .rdata):**
+- `+0x38` `0x140479620` — **WRITE** save data (`Trying to write save data...` at `0x140479661`). Entry checks `byte [rcx+0x08]` (save system active); returns 2 inactive, 1 bad args/too large, else performs write. Prime choke point for host-only save authority.
+- `+0x40` `0x140478870` — READ (`Trying to read save data...` at `0x1404788B0`).
+- `+0x48` `0x140478B30` — REMOVE/DELETE (`Trying to remove file...` at `0x140478B6E`).
+- `+0x50` `0x140477AD0` — GET INFO (`Trying to obtain save data information...` at `0x140477B0B`).
+- `+0x58` `0x140477D00` — FIND (`Trying to find save data...` at `0x140477D6C`).
+- `+0x60` `0x140477460` — CREATE BACKUPS (`Trying to create save backups...` at `0x1404774A9`).
+- `+0x00..+0x30` also present (`0x14042E9F0`, `0x140478F90`, `0x140478850`, `0x1404782A0`, `0x1404793A0`, `0x140478E10`, `0x140478860`) — roles TBD.
+
+**Implication:** save I/O has a clean vtable-level choke point. For co-op, guest mode should block WRITE/REMOVE/CREATE BACKUPS and allow READ/INFO/FIND (subject to validation). Needs runtime confirmation of call args and which ops fire during normal play.
 
 ### Architecture implication (draft; not yet locked)
 - Keep our own lightweight LAN protocol for the first vertical slice; do not depend on EOS/Legends session services (cracked build + separate campaign mode).
@@ -184,6 +193,7 @@ Separate globals around `0x1434B6B48` reference `LegendsSessionInfo`, `LegendsCo
 
 ## Next research actions (Stage 00/01 continuation)
 1. [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences and same exe/version family.
-2. Locate the *live* blackboard/condition table (hashed keys) and NxSave write entry via targeted RE + runtime probe; verify save-write gating on a guest-like session.
-3. Locate player/enemy actors, health/damage functions, and cutscene/camera state via targeted runtime RE.
-4. Draft Stage 00 exit artifact: architecture decision draft + risk-ranked route (Decision #5 still open).
+2. Decode the live condition/blackboard value slots behind the contiguous name-pointer table; map `LOCAL_HERO_POS` / `CURRENT_WORLD` / horse facts to readable runtime values.
+3. Runtime-confirm NxSave vtable call behavior (which ops fire on load/save/checkpoint) in sandbox; prototype guest-mode write/backup blocking at `0x140479620`.
+4. Locate player/enemy actors, health/damage functions, and cutscene/camera state via targeted runtime RE.
+5. Draft Stage 00 exit artifact: architecture decision draft + risk-ranked route (Decision #5 still open).

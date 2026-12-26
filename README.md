@@ -303,7 +303,8 @@ This is a **gate-based** roadmap: each stage ends with a verifiable exit conditi
 - [x] Identify game version, executable, loader/injection route, and anti-cheat status (see Stage 00 evidence).
 - [x] Build a minimal "hello world" probe DLL and verify it loads in the real game via launcher-managed injection (2026-12-25; harmless log-only DLL, no hooks/patches).
 - [x] Establish a safe, isolated test environment (2026-12-25): real save backed up to gitignored `research/_local/backup-save-real/`; sandbox profile at `research/_local/sandbox-profile/` launched via `--env USERPROFILE=... APPDATA=... LOCALAPPDATA=...`. Game log confirmed `Game directory: <sandbox>\Documents\Ghost of Tsushima DIRECTOR'S CUT\`; real save untouched across all test launches.
-- [x] First real runtime probe (read-only, `src/hook/got_coop_hook.cpp`): logs env/module facts, inspects packet registry and condition globals, and scans live heap safely via `ReadProcessMemory` (found 8 occurrences of the sandbox save path string). No hooks/patches yet.
+- [x] First real runtime probe (read-only, `src/hook/got_coop_hook.cpp`): ASLR-aware (`DYNAMIC_BASE|HIGH_ENTROPY_VA`) base/RVA logging, packet-registry/condition-globals inspection, and optional heap scan (`GOT_COOP_SCAN=1`) via `ReadProcessMemory`. Confirmed live `IS_NETWORK_HOST` fact slot and NxSave strings at runtime; packet registry exists but is inactive in Story single-player.
+- [x] Static RE map (2026-12-26): NxSave vtable identified (`0x141105A00`) with WRITE/READ/REMOVE/INFO/FIND/BACKUP entry points; WRITE gate at `0x140479620` is the prime host-only save-authority choke point.
 - [ ] Identify save format and hook targets via RE pass.
 - **Exit gate:** Launcher can start the game with the mod attached; a harmless hook is observable in logs. ✅ Met (loader + isolated save + read-only runtime probe verified).
 
