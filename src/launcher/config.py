@@ -143,8 +143,11 @@ class Config:
 
     def identity_ok(self) -> tuple[bool, str]:
         name = self.username.strip()
-        if not name or len(name) > 24:
-            return False, "Username required (1-24 characters)"
+        if not name:
+            # Username is optional: no "required" message, no blocking.
+            return True, ""
+        if len(name) > 24:
+            return False, "Username too long (max 24 characters)"
         return True, "Username OK"
 
     def save_ok(self) -> tuple[bool, str]:

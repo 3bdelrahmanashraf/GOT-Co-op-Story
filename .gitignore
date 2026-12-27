@@ -3,9 +3,14 @@ tools/universal-modder/
 tools/coop-anything/
 tools/w64devkit/
 tools/rizin/
+tools/rustup/
+tools/rustup.exe
+tools/cargo/
+tools/rust-link/
 tools/_downloads/
 __pycache__/
 *.pyc
+*.rs.bk
 
 # OS / editor noise
 .DS_Store

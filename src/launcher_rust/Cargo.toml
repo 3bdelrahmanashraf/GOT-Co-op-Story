@@ -1,0 +1,21 @@
+[package]
+name = "got-coop-story-launcher"
+version = "0.1.0"
+edition = "2021"
+description = "Ghost of Tsushima - Co-op Story desktop launcher (Rust)"
+
+[[bin]]
+name = "GOTCoopStoryLauncher"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "default_fonts", "clipboard"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "0.18"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+strip = true
