@@ -208,6 +208,10 @@ impl LauncherApp {
         cc.egui_ctx.set_theme(egui::ThemePreference::Dark);
         cc.egui_ctx.set_visuals_of(egui::Theme::Dark, visuals.clone());
         cc.egui_ctx.set_visuals(visuals);
+        cc.egui_ctx.tessellation_options_mut(|t| {
+            t.feathering = true;
+            t.feathering_size_in_pixels = 1.25;
+        });
 
         Self {
             client: ClientConnection::new(tx.clone()),

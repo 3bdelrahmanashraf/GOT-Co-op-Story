@@ -606,9 +606,13 @@ fn header(app: &mut LauncherApp, ui: &mut Ui, origin: Pos2) {
     }
     let title_font = theme::semibold(23.0);
     let title_cy = origin.y + 48.5;
-    left(&p, origin.x + 113.0, title_cy, "Ghost of Tsushima", title_font.clone(), Color32::from_rgb(250, 250, 252));
-    left(&p, origin.x + 342.5, title_cy, "/", title_font.clone(), Color32::from_rgb(244, 244, 248));
-    left(&p, origin.x + 368.0, title_cy, "Co-op Story", title_font, Color32::from_rgb(250, 250, 252));
+    let ts = "Ghost of Tsushima";
+    let w_ts = theme::text_width(&p, ts, title_font.clone());
+    left(&p, origin.x + 113.0, title_cy, ts, title_font.clone(), Color32::from_rgb(250, 250, 252));
+    let slash_x = origin.x + 113.0 + w_ts + 6.0;
+    left(&p, slash_x, title_cy, "/", title_font.clone(), Color32::from_rgb(244, 244, 248));
+    let w_slash = theme::text_width(&p, "/", title_font.clone());
+    left(&p, slash_x + w_slash + 6.0, title_cy, "Co-op Story", title_font, Color32::from_rgb(250, 250, 252));
 
     // Identity: show the user's name (right-aligned above the divider; hidden when empty).
     let name = app.cfg.lock().unwrap().username.trim().to_owned();
