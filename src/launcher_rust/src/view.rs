@@ -610,16 +610,16 @@ fn header(app: &mut LauncherApp, ui: &mut Ui, origin: Pos2) {
     left(&p, origin.x + 342.5, title_cy, "/", title_font.clone(), Color32::from_rgb(244, 244, 248));
     left(&p, origin.x + 368.0, title_cy, "Co-op Story", title_font, Color32::from_rgb(250, 250, 252));
 
-    // Identity status (right-aligned above the divider; hidden when there is nothing to report).
-    let (id_ok, id_msg) = app.cfg.lock().unwrap().identity_ok();
-    if !id_msg.is_empty() {
+    // Identity: show the user's name (right-aligned above the divider; hidden when empty).
+    let name = app.cfg.lock().unwrap().username.trim().to_owned();
+    if !name.is_empty() {
         right(
             &p,
             origin.x + 1502.0,
             origin.y + 77.5,
-            &id_msg,
+            &name,
             theme::regular(13.5),
-            if id_ok { Color32::from_rgb(224, 225, 233) } else { theme::WARN },
+            Color32::from_rgb(224, 225, 233),
         );
     }
 
