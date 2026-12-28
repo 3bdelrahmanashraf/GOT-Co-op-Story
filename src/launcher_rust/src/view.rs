@@ -622,7 +622,7 @@ fn header(app: &mut LauncherApp, ui: &mut Ui, origin: Pos2) {
             origin.x + 1502.0,
             origin.y + 77.5,
             &name,
-            theme::regular(18.0),
+            theme::regular(16.0),
             Color32::from_rgb(224, 225, 233),
         );
     }
