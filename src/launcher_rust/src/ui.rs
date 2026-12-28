@@ -494,9 +494,7 @@ impl LauncherApp {
                 }
                 Event::RoomClosed => {}
                 Event::Roster(players) => {
-                    if self.room.is_some() {
-                        self.host_roster = players;
-                    }
+                    self.host_roster = players;
                 }
                 Event::Chat { sender, text } => {
                     let line = format!("{sender}: {text}");
