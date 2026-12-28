@@ -369,6 +369,18 @@ registry that owns handle 0x123C28; deferred. ROOT_STATE (0x1434D67A0) is a real
 object with child pointers at +0x10/+0x18/+0x20/+0x40 etc. and is the better
 anchor for world/entity state sync until the handle registry is mapped.
 
+
+## Hero handle lives on a stack frame, not a registry (2026-12-28)
+
+Memory scan for the in-world handle 0x123C28 found it only in a small committed
+page (0x31E2EFE000..0x31E2F00000, ~8KB) at two locations: 0x31E2EFFAD0 and
+0x31E2EFFB38. Each has the handle at offset 0 followed by a code pointer
+(0x7FFD0128172B / 0x7FFD23520E50, system-DLL range). This is a stack frame
+or small transient context, not a persistent entity registry. Resolving the handle
+to a transform requires hooking the function whose stack holds it (dynamic RE at
+runtime) or using the game's own replication path (RemoteSpawnRequest handler
+0x1406F96D0). ROOT_STATE (0x1434D67A0) remains the better persistent anchor.
+
 ## Next research actions (Stage 00/01 continuation)
 1. [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences and same exe/version family.
 2. Decode the runtime fact value slots behind the 0x10-spaced heap array; map `LOCAL_HERO_POS` / `CURRENT_WORLD` / `IS_NETWORK_HOST` to readable values.
