@@ -337,6 +337,27 @@ launch artifact and is no longer used as an architecture assumption. The static
 0x88-stride descriptor table and its runtime-populated `+0x58` getters are stable
 and reproduced across runs.
 
+
+## Damage / spawn hook candidates (static RE, build 1053.3.0612.1334)
+
+Script-token table at 0x1417A5558..0x1417A5588 registers the damage pipeline callbacks:
+OnAdjustDamageResult, OnFinalizeDamageResult, OnDelegateAdjustDamageResult,
+OnDelegateFinalizeDamageResult, OnInflictDamage (all pointers to ASCII strings in .rdata).
+
+Related engine strings: DamageResult (0x141150B10, ptr at 0x1417A4730),
+SharedHealthPool (0x14114E460, LEA at 0x14082C3A5), hero|default (0x14111B438,
+ptr at 0x141486F10).
+
+Remote spawn packet path (already mapped):
+- RemoteSpawnRequest (0x1411322D0) registered at 0x1406F61F0 via 0x140863D60
+  into packet registry 0x143481850; handler 0x1406F96D0 reads packet fields via
+  0x140AD1960, walks peer list 0x143481840, calls 0x14087C410 (transform
+  helper, 1320 xrefs) or 0x14051FED0 (script-world helper, 3 xrefs).
+- HERO_%s LEA at 0x140564D36; hero|default pointer load at 0x14050F05C.
+
+Stage 02 next: hook into the damage-result finalization path and the remote-spawn
+handler to relay entity state over the own LAN TCP/JSON transport (Decision 5).
+
 ## Next research actions (Stage 00/01 continuation)
 1. [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences and same exe/version family.
 2. Decode the runtime fact value slots behind the 0x10-spaced heap array; map `LOCAL_HERO_POS` / `CURRENT_WORLD` / `IS_NETWORK_HOST` to readable values.
