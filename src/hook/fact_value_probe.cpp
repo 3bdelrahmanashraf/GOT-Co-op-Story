@@ -1,7 +1,8 @@
-// Read-only runtime probe for the live fact table (sandbox only, build 1053.3.0612.1334).
-// Locates the 0x10-stride heap array of fact-name pointers found by got_coop_hook.cpp,
-// then dumps surrounding slots and the static descriptor array. No hooks, no patches,
-// no save I/O. All memory reads use ReadProcessMemory on self (PAGE_GUARD safe).
+// Read-only repeating live-snapshot probe (sandbox only, build 1053.3.0612.1334).
+// Dumps the 183 fact descriptors and verified global state variables every 3s for
+// 4 minutes so a running game can be inspected at any point (title, in-world, etc.).
+// No hooks, no patches, no save I/O. All memory reads use ReadProcessMemory on self
+// (PAGE_GUARD safe). Output: %GOT_COOP_LOG_DIR%fact-value-probe.log (latest snapshot).
 #include <windows.h>
 #include <stdio.h>
 #include <stdarg.h>
@@ -18,24 +19,6 @@ static int SafeRead(uintptr_t addr, void* out, size_t n) { SIZE_T got = 0; retur
 static uint64_t ReadQ(uintptr_t addr) { uint64_t v = 0; return SafeRead(addr, &v, 8) ? v : 0; }
 static uintptr_t RVA(uintptr_t va) { return g_base + (va - PREFERRED_BASE); }
 
-static const char* NameOf(uintptr_t q) {
-    static const struct { uintptr_t va; const char* name; } kNames[] = {
-        {RVA(0x14127F700), "LOCAL_HERO"},
-        {RVA(0x14127F710), "LOCAL_HERO_POS"},
-        {RVA(0x14127F720), "CURRENT_WORLD"},
-        {RVA(0x14127F730), "TIME_OF_DAY"},
-        {RVA(0x14127F73C), "IS_DAY"},
-        {RVA(0x14127F748), "IS_NIGHT"},
-        {RVA(0x14127F758), "IS_NETWORK_HOST"},
-        {RVA(0x14127F768), "IS_NETWORK_CLIENT"},
-        {RVA(0x141104F24), "NxSave"},
-        {RVA(0x14111B560), "manual_%04i"},
-    };
-    (void)q;
-    (void)kNames;
-    return NULL;
-}
-
 static void Describe(uintptr_t q) {
     if (!q || q < 0x10000) return;
     char c[96]; size_t i = 0;
@@ -44,51 +27,13 @@ static void Describe(uintptr_t q) {
         c[i] = (ch >= 0x20 && (unsigned char)ch < 0x7f) ? ch : '?'; c[i + 1] = 0;
     }
     if (i >= 3) {
-        // reject mostly-garbage strings
         size_t printable = 0;
         for (size_t k = 0; k < i; ++k) if (c[k] != '?') printable++;
         if (printable * 2 >= i) LogF("      -> str \"%s\"", c);
     }
 }
 
-static void DumpSlots(uintptr_t addr, size_t count) {
-    const uintptr_t known[] = {
-        RVA(0x14127F700), RVA(0x14127F710), RVA(0x14127F720), RVA(0x14127F730),
-        RVA(0x14127F73C), RVA(0x14127F748), RVA(0x14127F758), RVA(0x14127F768),
-        RVA(0x141104F24), RVA(0x14111B560),
-    };
-    const char* knownNames[] = {
-        "LOCAL_HERO", "LOCAL_HERO_POS", "CURRENT_WORLD", "TIME_OF_DAY",
-        "IS_DAY", "IS_NIGHT", "IS_NETWORK_HOST", "IS_NETWORK_CLIENT",
-        "NxSave", "manual_%04i",
-    };
-    for (size_t i = 0; i < count; ++i) {
-        uintptr_t a = addr + i * 0x10;
-        uint64_t k = ReadQ(a), v = ReadQ(a + 8);
-        const char* hit = NULL;
-        for (size_t t = 0; t < sizeof(known) / sizeof(known[0]); ++t)
-            if ((uintptr_t)k == known[t]) hit = knownNames[t];
-        LogF("  [%03llX] 0x%016llX  0x%016llX  f32=%.4g%s",
-             (unsigned long long)(i * 0x10), (unsigned long long)k, (unsigned long long)v,
-             (double)*(float*)&v, hit ? hit : "");
-        if (!hit) Describe((uintptr_t)k);
-        Describe((uintptr_t)v);
-    }
-}
-
-static DWORD WINAPI Worker(LPVOID) {
-    Sleep(2000);
-    char dir[MAX_PATH];
-    if (!GetEnvironmentVariableA("GOT_COOP_LOG_DIR", dir, MAX_PATH)) return 0;
-    char path[MAX_PATH + 64];
-    snprintf(path, sizeof(path), "%sfact-value-probe.log", dir);
-    g_h = CreateFileA(path, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL,
-                      CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-    if (g_h == INVALID_HANDLE_VALUE) return 0;
-    g_base = (uintptr_t)GetModuleHandleA(NULL);
-    LogF("=== fact value probe v2 base=0x%llX ===", (unsigned long long)g_base);
-
-    // 0. Dump all 183 live fact descriptors (+0x00 name, +0x10 hash, +0x58 getter).
+static void DumpDescriptorTable(void) {
     Log("--- all 183 live descriptors ---");
     for (int i = 0; i < 183; ++i) {
         uintptr_t d = RVA(0x1418D89F0ULL + (uintptr_t)i * 0x88);
@@ -109,88 +54,89 @@ static DWORD WINAPI Worker(LPVOID) {
              (unsigned long long)q20, (unsigned long long)q28, (unsigned long long)q58,
              (unsigned long long)(q58 ? PREFERRED_BASE + (q58 - g_base) : 0));
     }
+}
 
-    // 1. Direct check of the previously observed deterministic heap address.
-    Log("--- direct check 0x640AAFF680 ---");
-    uint8_t probe[8];
-    if (SafeRead(0x640AAFF680ULL, probe, 8)) {
-        Log("  0x640AAFF680 is readable");
-        DumpSlots(0x640AAFF640ULL, 0x40);
-    } else Log("  0x640AAFF680 not readable");
-
-    // 2. Heap scan for partial 0x10-stride name arrays (>= 2 hits in 5 windows).
-    const uintptr_t names[] = {
-        RVA(0x14127F700), RVA(0x14127F710), RVA(0x14127F720), RVA(0x14127F730),
-        RVA(0x14127F73C), RVA(0x14127F748), RVA(0x14127F758), RVA(0x14127F768),
-        RVA(0x141104F24), RVA(0x14111B560),
+static void DumpGlobals(void) {
+    Log("--- live global state ---");
+    struct { uintptr_t va; const char* name; int bytes; } kGlobals[] = {
+        {0x141802448, "CURRENT_WORLD", 4},
+        {0x14180244C, "legends_mode", 4},
+        {0x141802450, "COMBAT_ALLOWED", 4},
+        {0x141802454, "SINGLE_PLAYER_DIFFICULTY", 4},
+        {0x141EDC048, "LOCAL_HERO_POS", 8},
+        {0x1434D9200, "IS_NIGHT", 1},
+        {0x1434D9201, "IS_NETWORK_HOST", 1},
+        {0x1434D9202, "JAPANESE_LIPSYNC", 1},
+        {0x1434D9203, "IS_NETWORK_CLIENT", 1},
+        {0x1434D9204, "LEGENDS_AVAILABILITY_STATE", 1},
+        {0x1434D9205, "LEGENDS_ARENA_LOCAL", 1},
+        {0x1434D92C0, "LOCAL_HERO_default128", 16},
+        {0x1434D67A0, "ROOT_STATE", 8},
+        {0x143481840, "NET_PEER_LIST", 8},
+        {0x141CE0090, "SCRIPT_WORLD_STATE", 8},
+        {0x141486F10, "HERO_TEMPLATE_PTR", 8},
     };
-    const char* nameStrs[] = {
-        "LOCAL_HERO", "LOCAL_HERO_POS", "CURRENT_WORLD", "TIME_OF_DAY",
-        "IS_DAY", "IS_NIGHT", "IS_NETWORK_HOST", "IS_NETWORK_CLIENT",
-        "NxSave", "manual_%04i",
-    };
-    const int n = (int)(sizeof(names) / sizeof(names[0]));
-    char fullScan[8] = {0};
-    if (!GetEnvironmentVariableA("GOT_COOP_FULL_SCAN", fullScan, sizeof(fullScan)) || fullScan[0] != '1') {
-        Log("--- heap scan skipped (set GOT_COOP_FULL_SCAN=1) ---");
-        CloseHandle(g_h); g_h = INVALID_HANDLE_VALUE;
-        return 0;
-    }
-    Log("--- heap scan for 0x10-stride name arrays ---");
-    const size_t kChunk = 1u << 20;
-    uint8_t* buf = (uint8_t*)VirtualAlloc(NULL, kChunk, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
-    int reports = 0;
-    if (buf) {
-        ULONG_PTR slo = 0, shi = 0; GetCurrentThreadStackLimits(&slo, &shi);
-        uintptr_t ptr = 0x10000;
-        MEMORY_BASIC_INFORMATION mbi;
-        while (VirtualQuery((const void*)ptr, &mbi, sizeof(mbi)) == sizeof(mbi)) {
-            uintptr_t base = (uintptr_t)mbi.BaseAddress, end = base + mbi.RegionSize;
-            if (end > (uintptr_t)slo && base < (uintptr_t)shi) { ptr = end; continue; }
-            if (end > (uintptr_t)buf && base < (uintptr_t)(buf + kChunk)) { ptr = end; continue; }
-            if (mbi.State == MEM_COMMIT && mbi.Type != MEM_IMAGE &&
-                !(mbi.Protect & PAGE_GUARD) && !(mbi.Protect & PAGE_NOACCESS)) {
-                for (uintptr_t a = base; a + 8 <= end;) {
-                    size_t take = kChunk; if (end - a < take) take = end - a; take &= ~(size_t)7;
-                    if (take < 8) { a = end; break; }
-                    if (!SafeRead(a, buf, take)) { a += take; continue; }
-                    for (size_t j = 0; j + 8 <= take; ++j) {
-                        uint64_t q; memcpy(&q, buf + j, 8);
-                        int ti = -1;
-                        for (int t = 0; t < n; ++t) if ((uintptr_t)q == names[t]) { ti = t; break; }
-                        if (ti < 0) continue;
-                        // Count how many of the next/previous 0x10 slots are also known names.
-                        int score = 1;
-                        char desc[256] = {0};
-                        snprintf(desc, sizeof(desc), "[%d]=%s", ti, nameStrs[ti]);
-                        for (int step = -4; step <= 4; ++step) {
-                            if (step == 0) continue;
-                            long long off = (long long)j + (long long)step * 0x10;
-                            if (off < 0 || (size_t)off + 8 > take) continue;
-                            uint64_t q2; memcpy(&q2, buf + (size_t)off, 8);
-                            for (int t = 0; t < n; ++t) {
-                                if ((uintptr_t)q2 == names[t]) {
-                                    score++;
-                                    char tmp[64]; snprintf(tmp, sizeof(tmp), " [%d]=%s", t, nameStrs[t]);
-                                    strncat(desc, tmp, sizeof(desc) - strlen(desc) - 1);
-                                    break;
-                                }
-                            }
-                        }
-                        if (score >= 2 && reports < 40) {
-                            reports++;
-                            LogF("HIT 0x%llX score=%d%s", (unsigned long long)(a + j), score, desc);
-                        }
-                    }
-                    a += take;
-                }
-            }
-            if (end <= ptr) break;
-            ptr = end;
+    for (size_t i = 0; i < sizeof(kGlobals) / sizeof(kGlobals[0]); ++i) {
+        uintptr_t a = RVA(kGlobals[i].va);
+        uint8_t raw[16] = {0};
+        if (!SafeRead(a, raw, kGlobals[i].bytes)) {
+            LogF("  %-26s (0x%llX) = <unreadable>", kGlobals[i].name, (unsigned long long)a);
+            continue;
         }
-        VirtualFree(buf, 0, MEM_RELEASE);
+        if (kGlobals[i].bytes == 1) {
+            LogF("  %-26s (0x%llX) = u8 %u", kGlobals[i].name, (unsigned long long)a, raw[0]);
+        } else if (kGlobals[i].bytes == 4) {
+            uint32_t v; memcpy(&v, raw, 4);
+            LogF("  %-26s (0x%llX) = u32 %u (0x%X)", kGlobals[i].name,
+                 (unsigned long long)a, v, v);
+        } else if (kGlobals[i].bytes == 16) {
+            LogF("  %-26s (0x%llX) = %016llX %016llX", kGlobals[i].name,
+                 (unsigned long long)a,
+                 (unsigned long long)(ReadQ(a)), (unsigned long long)(ReadQ(a + 8)));
+        } else {
+            uint64_t v = 0; memcpy(&v, raw, 8);
+            LogF("  %-26s (0x%llX) = 0x%016llX", kGlobals[i].name,
+                 (unsigned long long)a, (unsigned long long)v);
+            if (v > 0x10000) Describe((uintptr_t)v);
+        }
     }
-    LogF("--- scan complete reports=%d ---", reports);
+    // First qwords of LOCAL_HERO_POS / ROOT_STATE objects.
+    uintptr_t hp = ReadQ(RVA(0x141EDC048));
+    if (hp > 0x10000) {
+        LogF("--- LOCAL_HERO_POS object 0x%llX ---", (unsigned long long)hp);
+        for (int i = 0; i < 8; ++i) {
+            uint64_t q = ReadQ(hp + i * 8);
+            LogF("  +%03X: 0x%016llX f32=%.6g", i * 8,
+                 (unsigned long long)q, (double)*(float*)&q);
+        }
+    }
+    uintptr_t root = ReadQ(RVA(0x1434D67A0));
+    if (root > 0x10000) {
+        LogF("--- ROOT_STATE object 0x%llX ---", (unsigned long long)root);
+        for (int i = 0; i < 8; ++i) LogF("  +%03X: 0x%016llX", i * 8,
+            (unsigned long long)ReadQ(root + i * 8));
+    }
+}
+
+static DWORD WINAPI Worker(LPVOID) {
+    char dir[MAX_PATH];
+    if (!GetEnvironmentVariableA("GOT_COOP_LOG_DIR", dir, MAX_PATH)) return 0;
+    char path[MAX_PATH + 64];
+    snprintf(path, sizeof(path), "%sfact-value-probe.log", dir);
+    g_h = CreateFileA(path, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL,
+                      CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (g_h == INVALID_HANDLE_VALUE) return 0;
+    g_base = (uintptr_t)GetModuleHandleA(NULL);
+
+    for (int cycle = 0; cycle < 80; ++cycle) {
+        SetFilePointer(g_h, 0, NULL, FILE_BEGIN);
+        SetEndOfFile(g_h);
+        LogF("=== fact value probe live snapshot cycle=%d base=0x%llX ===",
+             cycle, (unsigned long long)g_base);
+        DumpGlobals();
+        if (cycle == 0 || cycle == 30) DumpDescriptorTable();
+        Sleep(3000);
+    }
     CloseHandle(g_h); g_h = INVALID_HANDLE_VALUE;
     return 0;
 }
