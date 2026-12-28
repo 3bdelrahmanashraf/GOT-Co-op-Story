@@ -111,7 +111,7 @@ fn chat_log(ui: &mut Ui, p: &Painter, box_rect: Rect, lines: &[String], id: &'st
             } else {
                 Color32::from_rgb(232, 233, 241)
             };
-            p.layout(line.clone(), theme::regular(15.0), color, wrap_w)
+            p.layout(line.clone(), theme::regular(18.0), color, wrap_w)
         })
         .collect();
     let gap = 7.0_f32;
@@ -328,7 +328,7 @@ pub fn host_page(app: &mut LauncherApp, ui: &mut Ui, o: Pos2) {
     chat_log(ui, &p, msg_box, &app.host_chat, "host_chat_scroll");
 
     let input_rect = view::r(o, 663.0, 629.0, 691.0, 53.0);
-    let input_resp = chat_input(ui, input_rect, "host_chat_input", &mut app.host_chat_input, 17.0, 19.5);
+    let input_resp = chat_input(ui, input_rect, "host_chat_input", &mut app.host_chat_input, 18.0, 19.5);
     let send_enabled = app.room.is_some() && !app.host_chat_input.trim().is_empty();
     let send_rect = view::r(o, 1366.0, 629.0, 124.0, 53.0);
     let send = chat_send_button(app, ui, &p, o, send_rect, "host_send", send_enabled);
@@ -511,7 +511,7 @@ pub fn join_page(app: &mut LauncherApp, ui: &mut Ui, o: Pos2) {
     chat_log(ui, &p, msg_box, &app.guest_chat, "join_chat_scroll");
 
     let input_rect = view::r(o, 46.0, 1040.0, 1309.0, 53.0);
-    let input_resp = chat_input(ui, input_rect, "join_chat_input", &mut app.join_chat_input, 17.0, 19.5);
+    let input_resp = chat_input(ui, input_rect, "join_chat_input", &mut app.join_chat_input, 18.0, 19.5);
     let send_enabled = app.connected && !app.join_chat_input.trim().is_empty();
     let send_rect = view::r(o, 1367.0, 1040.0, 124.0, 53.0);
     let send = chat_send_button(app, ui, &p, o, send_rect, "join_send", send_enabled);

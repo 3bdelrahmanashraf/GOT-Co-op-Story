@@ -445,7 +445,10 @@ impl LauncherApp {
     pub(crate) fn footer_hint(&self) -> String {
         match self.tab {
             Tab::Host => {
-                if self.action_enabled() {
+                let roster = self.room.as_ref().map(|r| r.roster()).unwrap_or_default();
+                if self.room.is_some() && roster.is_empty() {
+                    "Room active - No players".into()
+                } else if self.action_enabled() {
                     "Room active - all players ready".into()
                 } else {
                     "Play requires valid settings, an active room, and every player Ready".into()

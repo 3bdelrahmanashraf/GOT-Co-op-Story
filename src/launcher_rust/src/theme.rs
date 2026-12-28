@@ -50,12 +50,12 @@ pub const OK: Color32 = Color32::from_rgb(111, 191, 115);
 pub const ERR: Color32 = Color32::from_rgb(224, 108, 117);
 pub const WARN: Color32 = Color32::from_rgb(224, 176, 96);
 
-// ---------- Fonts (DIN Next LT Arabic Heavy) ----------
+// ---------- Fonts (Tsushima) ----------
 
-pub const F_REGULAR: &str = "DINNextLTArabic-Heavy2-2";
-pub const F_MEDIUM: &str = "DINNextLTArabic-Heavy2-2";
-pub const F_SEMIBOLD: &str = "DINNextLTArabic-Heavy2-2";
-pub const F_BOLD: &str = "DINNextLTArabic-Heavy2-2";
+pub const F_REGULAR: &str = "Tsushima";
+pub const F_MEDIUM: &str = "Tsushima";
+pub const F_SEMIBOLD: &str = "Tsushima";
+pub const F_BOLD: &str = "Tsushima";
 
 pub fn install_fonts(ctx: &egui::Context) {
     let mut fonts = FontDefinitions::default();
@@ -65,34 +65,34 @@ pub fn install_fonts(ctx: &egui::Context) {
             Arc::new(FontData::from_owned(bytes.to_vec())),
         );
     };
-    // Single DIN Next LT Arabic Heavy font used for every weight.
+    // Single Tsushima font used for every weight.
     add(
         &mut fonts,
-        "DINNextArabicHeavy",
-        include_bytes!("../assets/fonts/DINNextLTArabic-Heavy2-2.ttf"),
+        "Tsushima",
+        include_bytes!("../assets/fonts/Tsushima.otf"),
     );
 
-    // All style families point at the same DIN font data.
+    // All style families point at the same Tsushima font data.
     fonts
         .families
-        .insert(FontFamily::Name(F_REGULAR.into()), vec!["DINNextArabicHeavy".into()]);
+        .insert(FontFamily::Name(F_REGULAR.into()), vec!["Tsushima".into()]);
     fonts
         .families
-        .insert(FontFamily::Name(F_MEDIUM.into()), vec!["DINNextArabicHeavy".into()]);
+        .insert(FontFamily::Name(F_MEDIUM.into()), vec!["Tsushima".into()]);
     fonts
         .families
-        .insert(FontFamily::Name(F_SEMIBOLD.into()), vec!["DINNextArabicHeavy".into()]);
+        .insert(FontFamily::Name(F_SEMIBOLD.into()), vec!["Tsushima".into()]);
     fonts
         .families
-        .insert(FontFamily::Name(F_BOLD.into()), vec!["DINNextArabicHeavy".into()]);
+        .insert(FontFamily::Name(F_BOLD.into()), vec!["Tsushima".into()]);
 
-    // Make DIN Next LT Arabic Heavy the default proportional face while keeping egui's
+    // Make Tsushima the default proportional face while keeping egui's
     // symbol/emoji fallbacks.
     if let Some(fam) = fonts.families.get_mut(&FontFamily::Proportional) {
-        fam.insert(0, "DINNextArabicHeavy".to_owned());
+        fam.insert(0, "Tsushima".to_owned());
     }
     if let Some(fam) = fonts.families.get_mut(&FontFamily::Monospace) {
-        fam.insert(0, "DINNextArabicHeavy".to_owned());
+        fam.insert(0, "Tsushima".to_owned());
     }
     ctx.set_fonts(fonts);
 }
