@@ -448,6 +448,19 @@ pub fn join_page(app: &mut LauncherApp, ui: &mut Ui, o: Pos2) {
                     view::left(&cp, o.x + cols[2], cy, &room.players.to_string(), theme::regular(15.0), base);
                     view::left(&cp, o.x + cols[3], cy, if room.locked { "Yes" } else { "No" }, theme::regular(15.0), base);
                     view::left(&cp, o.x + cols[4], cy, &addr, theme::regular(15.0), base);
+                    // Add a Join button in each row
+                    let join_btn_rect = egui::Rect::from_min_size(
+                        egui::pos2(rr.right() - 100.0, rr.top() + 4.0),
+                        egui::vec2(80.0, row_h - 8.0),
+                    );
+                    let join_btn = egui::Button::new("Join")
+                        .min_size(egui::vec2(80.0, row_h - 8.0))
+                        .fill(if is_sel { Color32::from_rgb(34, 36, 54) } else { view::ROW_BG })
+                        .stroke(Stroke::new(1.0, if is_sel { Color32::from_rgb(92, 88, 158) } else { view::ROW_BORDER }));
+                    let join_resp = ui.put(join_btn_rect, join_btn);
+                    if join_resp.clicked() {
+                        pick = Some(i);
+                    }
                     if resp.clicked() {
                         pick = Some(i);
                     }

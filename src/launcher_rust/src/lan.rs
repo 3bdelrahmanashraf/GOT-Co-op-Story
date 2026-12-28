@@ -107,9 +107,9 @@ pub fn local_ipv4_addresses() -> Vec<String> {
     }
     fn rank(ip: &str) -> u8 {
         match ip.parse::<Ipv4Addr>() {
-            Ok(_) if ip.starts_with("192.168.") => 0,
+            Ok(_) if ip.starts_with("192.168.") => 2, // local LAN - lower priority for Radmin/VPN
             Ok(_) if ip.starts_with("10.") => 1,
-            Ok(v) if v.is_private() => 2, // 172.16/12 often virtual adapters
+            Ok(v) if v.is_private() => 0, // 172.16/12 - prefer for virtual adapters (Radmin, VPN)
             Ok(v) if v.is_loopback() || v.is_link_local() => 4,
             Ok(_) => 3,
             Err(_) => 5,
@@ -508,6 +508,7 @@ fn client_loop(
         None => return,
     };
     if first.get("type").and_then(|v| v.as_str()) != Some("join") {
+        eprintln!("[host] client {} sent non-join message, dropping", addr);
         return;
     }
     let raw_name = first.get("username").and_then(|v| v.as_str()).unwrap_or("Guest").trim();
@@ -515,6 +516,7 @@ fn client_loop(
     let name = if name.is_empty() { "Guest".to_owned() } else { name };
     let password = first.get("password").and_then(|v| v.as_str()).unwrap_or("");
     let key = addr.ip().to_string();
+    eprintln!("[host] client {} (name='{}') sent join request", addr, name);
     {
         let c = cfg.lock().unwrap();
         if c.is_banned(&key) || c.is_banned(&name.to_ascii_lowercase()) {
@@ -540,6 +542,7 @@ fn client_loop(
         });
     }
     let room_name = state.lock().unwrap().name.clone();
+    eprintln!("[host] sending welcome to {} (pid={})", addr, pid);
     let _ = send_json(&mut stream, &json_msg("welcome", serde_json::json!({ "id": pid, "room": room_name })));
     let host_name = cfg.lock().unwrap().username.clone();
     let _ = events.send(Event::Roster(roster_of(&state.lock().unwrap(), &host_name)));
@@ -638,6 +641,7 @@ fn client_loop(
         }
     }
 
+    eprintln!("[host] client {} (pid={}) disconnected", addr, pid);
     let removed = state.lock().unwrap().players.remove(&pid);
     let _ = stream.shutdown(std::net::Shutdown::Both);
     if let Some(g) = removed {
