@@ -338,6 +338,7 @@ impl LauncherApp {
         ) {
             Ok(room) => {
                 room.set_host_ready(self.host_ready);
+                self.host_roster = room.roster();
                 self.room = Some(room);
                 self.set_status("Room created");
             }
