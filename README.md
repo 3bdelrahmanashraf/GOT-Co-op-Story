@@ -314,7 +314,7 @@ This is a **gate-based** roadmap: each stage ends with a verifiable exit conditi
 - [x] Launcher identity (optional username, shown in top bar), save detection/validation, exe browse — `src/launcher_rust/src/config.rs`, `pages.rs`.
 - [x] LAN room create/join, password, ready state, lobby chat, kick/mute/ban — `src/launcher_rust/src/lan.rs`, `ui.rs`, `pages.rs`.
 - [x] Role-aware game launch + mod attachment (`GOT_COOP_ROLE=host|guest`) — `src/launcher_rust/src/inject.rs`.
-- [ ] Two player characters visible to each other + one shared enemy with host-authoritative damage.
+- [ ] Two player characters visible to each other + one shared enemy with host-authoritative damage. (2026-12-28: 45 live fact-getter thunks decoded to global state variables — `CURRENT_WORLD` `0x141802448`, `LOCAL_HERO_POS` `0x141EDC048`, `IS_NETWORK_HOST` `0x1434D9201`, `IS_NETWORK_CLIENT` `0x1434D9203`, health/context field offsets — `research/game-recon/fact-getters.md`.)
 - **Exit gate:** Two machines on LAN enter a session, both hit and kill the same enemy.
 
 ### Stage 03 — Save Authority & Story Sync ⬜

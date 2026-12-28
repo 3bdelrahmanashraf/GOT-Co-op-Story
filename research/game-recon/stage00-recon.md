@@ -296,6 +296,47 @@ Still open: Steam/Epic legit parity (blocked, no Steam files), distinct non-Jin 
 model (Decision 2b), full decode of runtime fact value slots, player/enemy/damage/cutscene
 hook targets.
 
+## Live fact getters & global state (VERIFIED 2026-12-28, in-world runtime probe)
+
+`src/hook/fact_value_probe.cpp` (read-only, injected into the isolated sandbox while
+the player was in the world) dumped all 183 live descriptors. Each descriptor's
+`+0x58` is a **per-fact getter thunk** in `.text`; 45 of 183 descriptors have a
+direct getter (the rest are context/script-evaluated). Batch disassembly via
+`tools/fact_getter_scan.py` produced the full table in
+`research/game-recon/fact-getters.md`.
+
+Verified global state variables (preferred VAs, image base `0x140000000`):
+
+| Global VA | Type | Fact / meaning |
+| --- | --- | --- |
+| `0x141802448` | `u32` | `CURRENT_WORLD` (`TIME_OF_DAY`, `IS_DAY` derive from it) |
+| `0x14180244C` | `u32` | `legends_mode` |
+| `0x141802450` | `u32` | `COMBAT_ALLOWED` |
+| `0x141802454` | `u32` | `SINGLE_PLAYER_DIFFICULTY` |
+| `0x141EDC048` | `ptr` | `LOCAL_HERO_POS` (pointer to local hero position struct) |
+| `0x1434D9200` | `u8` | `IS_NIGHT` |
+| `0x1434D9201` | `u8` | `IS_NETWORK_HOST` |
+| `0x1434D9202` | `u8` | `JAPANESE_LIPSYNC` |
+| `0x1434D9203` | `u8` | `IS_NETWORK_CLIENT` |
+| `0x1434D9204` | `u8` | `LEGENDS_AVAILABILITY_STATE` |
+| `0x1434D9205` | `u8` | `LEGENDS_ARENA_LOCAL` |
+| `0x1434D92C0` | `u128` | `LOCAL_HERO` default (-1 = invalid hero ID); getter copies 16 bytes into `rdx` |
+| `0x1434D67A0` | `ptr` | root game state used by horse/hero getters (`+0x1668` = horse object) |
+| `0x14148660C` | `u32` | `UNSTABLE_MODE` (`== 0` -> true) |
+
+Context-relative getters (rcx = fact evaluation context) expose health/ability fields
+at `rcx+0x68/+0x70`, `+0x80/+0x88`, `+0x98/+0xa0`, `+0xb0/+0xb8`, `+0xc8/+0xd0`,
+`+0xe0/+0xe8`, `+0xf8/+0x100`, and `rcx+0x28` -> `+0xb0/+0xb4/+0x120/+0x124`.
+These are the exact state fields a co-op hook can read/sync once the context object
+is located in the running process.
+
+**Correction to earlier note:** the 0x10-spaced `PTR_HIT` cluster at `0x640AAFF680`
+seen in the 2025-12-25 `got_coop_hook.dll` run did not reproduce in the 2026-12-28
+in-world runs (two full heap scans, 0 hits). It is treated as a transient/earlier
+launch artifact and is no longer used as an architecture assumption. The static
+0x88-stride descriptor table and its runtime-populated `+0x58` getters are stable
+and reproduced across runs.
+
 ## Next research actions (Stage 00/01 continuation)
 1. [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences and same exe/version family.
 2. Decode the runtime fact value slots behind the 0x10-spaced heap array; map `LOCAL_HERO_POS` / `CURRENT_WORLD` / `IS_NETWORK_HOST` to readable values.

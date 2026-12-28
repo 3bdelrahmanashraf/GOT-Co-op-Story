@@ -149,10 +149,15 @@ def main():
             continue
         type_q = d0.get(0x28, (0, '', None))[2]
         tag = d0.get(0x20, (0, '', None))[2]
+        getter = d0.get(0x58, (0, '', None))[2]
         print(f'[{idx:03d}] 0x{va:X} "{name}" str=0x{name_va:X}'
               f' hash=0x{(hash_val or 0) & 0xFFFFFFFFFFFFFFFF:016X}'
               f' tag={tag} type={hex(type_q) if isinstance(type_q, int) else type_q}'
-              f' fields={sorted(hex(k) for k in d0)}')
+              f' getter=0x{getter:X}' if isinstance(getter, int) else
+              f'[{idx:03d}] 0x{va:X} "{name}" str=0x{name_va:X}'
+              f' hash=0x{(hash_val or 0) & 0xFFFFFFFFFFFFFFFF:016X}'
+              f' tag={tag} type={hex(type_q) if isinstance(type_q, int) else type_q}'
+              f' getter={getter}')
     return 0
 
 
