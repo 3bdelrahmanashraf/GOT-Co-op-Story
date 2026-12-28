@@ -531,6 +531,7 @@ impl LauncherApp {
                     }
                 }
                 Event::Status(text) => self.set_status(text),
+                Event::State { .. } => {}
             }
         }
     }

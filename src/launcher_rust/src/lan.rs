@@ -55,6 +55,7 @@ pub enum Event {
     Error(String),
     Start { host: String, host_port: Option<u16>, players: Vec<Player> },
     Status(String),
+    State { payload: serde_json::Value },
 }
 
 fn send_json(stream: &mut TcpStream, msg: &serde_json::Value) -> std::io::Result<()> {
@@ -429,6 +430,23 @@ impl HostRoom {
         let _ = self.events.send(Event::Start { host, host_port: Some(self.local_port), players: roster.clone() });
         roster
     }
+
+    pub fn broadcast_state(&self, payload: serde_json::Value) {
+        let msg = json_msg("state", payload.clone());
+        let guests: Vec<TcpStream> = self
+            .state
+            .lock()
+            .unwrap()
+            .players
+            .values()
+            .map(|g| g.stream.try_clone())
+            .flatten()
+            .collect();
+        for mut s in guests {
+            let _ = send_json(&mut s, &msg);
+        }
+        let _ = self.events.send(Event::State { payload });
+    }
 }
 
 impl Drop for HostRoom {
@@ -598,6 +616,23 @@ fn client_loop(
                     let _ = send_json(&mut s, &msg);
                 }
             }
+            Some("state") => {
+                let payload = m.clone();
+                let _ = events.send(Event::State { payload: payload.clone() });
+                let guests: Vec<TcpStream> = state
+                    .lock()
+                    .unwrap()
+                    .players
+                    .iter()
+                    .filter(|(id, _)| id.as_str() != pid)
+                    .map(|(_, g)| g.stream.try_clone())
+                    .flatten()
+                    .collect();
+                let msg = json_msg("state", payload);
+                for mut s in guests {
+                    let _ = send_json(&mut s, &msg);
+                }
+            }
             Some("leave") => break,
             _ => {}
         }
@@ -701,6 +736,9 @@ impl ClientConnection {
                             players: serde_json::from_value(m.get("players").cloned().unwrap_or_default()).unwrap_or_default(),
                         });
                     }
+                    Some("state") => {
+                        let _ = events.send(Event::State { payload: m.clone() });
+                    }
                     Some("error") => {
                         let _ = events.send(Event::Error(m.get("message").and_then(|v| v.as_str()).unwrap_or("Room error").into()));
                     }
@@ -734,6 +772,10 @@ impl ClientConnection {
         }
         self.send(json_msg("chat", serde_json::json!({ "text": text })));
         let _ = self.events.send(Event::Chat { sender: "[you]".into(), text: text.into() });
+    }
+
+    pub fn send_state(&self, payload: serde_json::Value) {
+        self.send(json_msg("state", payload));
     }
 
     pub fn close(&mut self) {
