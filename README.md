@@ -12,7 +12,7 @@ Play the entire *Ghost of Tsushima* story — main acts, optional tales, side mi
 
 The host is the storyteller: the campaign clock, missions, cutscenes, and world state live on the **host's save**. The guest is a full partner: they fight, level, loot, and ride their own horse, and their character progression is theirs to keep. Nobody is a spectator and nobody is a disposable AI companion.
 
-**Current state: Stage 01 (Game Recon & Toolchain).** Isolated sandbox launch, launcher-managed DLL injection, and the first functional hook (guest-mode NxSave write/delete/backup guard) are verified on the local build; no gameplay sync hooks or architecture decisions are locked yet. Everything below is the target specification and the plan to reach it.
+**Current state: entering Stage 02 (Vertical Slice).** Stage 01 toolchain and save-authority hook are complete, and the Stage 00 architecture decisions (transport, injection route, guest profile format) are locked on evidence. The Rust launcher implements identity, save/exe validation, LAN rooms, moderation, ready checks, lobby chat, and role-aware DLL injection; in-game player/enemy synchronization hooks are the next build target. Everything below is the target specification and the plan to reach it.
 
 ## Table of Contents
 
@@ -274,7 +274,7 @@ Status legend: `⬜ Not started` · `🔄 In progress` · `✅ Complete` · `⛔
 
 This is a **gate-based** roadmap: each stage ends with a verifiable exit condition before the next begins.
 
-### Stage 00 — Charter & Research 🔄
+### Stage 00 — Charter & Research 🔄 *(exit gate ✅ met 2026-12-28)*
 
 - [x] Lock down the public blueprint (this README).
 - [x] Initial local game recon (read-only) — verified on 2026-12-25:
@@ -292,13 +292,13 @@ This is a **gate-based** roadmap: each stage ends with a verifiable exit conditi
 - [x] Prototype safe loader path for this build (2026-12-25): launcher-managed injection verified end-to-end via `EOSAuthLauncher.exe` -> `GhostOfTsushima.exe` using a harmless probe DLL; coexistence confirmed with Online-Fix `WINMM.dll`/`OnlineFix64.dll`, DLSS Enabler `VERSION.dll`, EOS SDK, and System32 `d3d12.dll`/`dxgi.dll`. Launcher-to-child delay ~55–60s measured.
 - [x] Initial RE pass with project-local `rizin` 0.9.1 + `tools/xref_scan.py` (2026-12-25): located condition/fact registration code (`LOCAL_HERO`, `LOCAL_HERO_POS`, `CURRENT_WORLD`, `IS_NETWORK_HOST/CLIENT`, horse facts), in-engine network packet registration function (`0x140863D60`, 64-byte entries; `RemoteSpawnRequest/Response` etc.), and NxSave I/O functions (`0x140478701`, `0x140479661`, `manual_%04i` xrefs). Runtime probe (2026-12-25) confirmed the packet registry global `0x143481850` is NULL in single-player (Legends-only until a session exists) and the `0x1418D8D20` condition string slot is an init-time temporary, not a persistent blackboard pointer — both leads still need deeper RE.
 - [ ] [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences (same exe/version family?).
-- [ ] Reverse-engineer basics: player entity, NPC/enemy list, damage application, mission/story state, cutscene state, save structure boundaries.
-- [ ] Map save/profile format boundaries for guest profile (Decision 1b).
-- [ ] Decide architecture route (hook/injection, network transport, host-authority model, guest profile format).
-- **Exit gate:** A written, evidence-backed architecture decision; no assumption left unverified.
-- **Evidence:** `research/game-recon/stage00-recon.md`, `research/game-recon/um-scan.txt`, `research/game-recon/ghostoftsushima-imports.json`, `tools/pe_scan.py`, `tools/xref_scan.py`, `src/hook/got_coop_hook.cpp`, `tools/dev_launcher/prototype_launcher.py`.
+- [ ] Reverse-engineer basics: player entity, NPC/enemy list, damage application, mission/story state, cutscene state (2026-12-28: 183 named fact descriptors mapped at `0x1418D89F0` + 0x88 stride with `tools/fact_init_scan.py`; save structure boundaries and value-slot decode follow in Stage 01/02).
+- [x] Map save/profile format boundaries for guest profile (Decision 1b, 2026-12-28): `.sav` payloads are encrypted/authenticated (`mbedtls`/`BCrypt`); guest progression uses a launcher-managed JSON profile, no `.sav` parsing.
+- [x] Decide architecture route (Decisions 1b, 5, 7 locked 2026-12-28 in §08; evidence in `research/game-recon/stage00-recon.md`).
+- **Exit gate:** A written, evidence-backed architecture decision; no assumption left unverified. ✅ Met 2026-12-28 (Steam/Epic parity remains a tracked blocked follow-up; gameplay hook targets continue in Stage 01/02).
+- **Evidence:** `research/game-recon/stage00-recon.md`, `research/game-recon/um-scan.txt`, `research/game-recon/ghostoftsushima-imports.json`, `tools/pe_scan.py`, `tools/xref_scan.py`, `tools/fact_init_scan.py`, `src/hook/blackboard_probe.cpp`, `src/hook/got_coop_hook.cpp`, `tools/dev_launcher/prototype_launcher.py`.
 
-### Stage 01 — Game Recon & Toolchain 🔄
+### Stage 01 — Game Recon & Toolchain ✅
 
 - [x] Identify game version, executable, loader/injection route, and anti-cheat status (see Stage 00 evidence).
 - [x] Build a minimal "hello world" probe DLL and verify it loads in the real game via launcher-managed injection (2026-12-25; harmless log-only DLL, no hooks/patches).
@@ -306,14 +306,15 @@ This is a **gate-based** roadmap: each stage ends with a verifiable exit conditi
 - [x] First real runtime probe (read-only, `src/hook/got_coop_hook.cpp`): ASLR-aware (`DYNAMIC_BASE|HIGH_ENTROPY_VA`) base/RVA logging, packet-registry/condition-globals inspection, and optional heap scan (`GOT_COOP_SCAN=1`) via `ReadProcessMemory`. Confirmed live `IS_NETWORK_HOST` fact slot and NxSave strings at runtime; packet registry exists but is inactive in Story single-player.
 - [x] Static RE map (2026-12-26): NxSave vtable identified (`0x141105A00`) with WRITE/READ/REMOVE/INFO/FIND/BACKUP entry points; WRITE gate at `0x140479620` is the prime host-only save-authority choke point.
 - [x] NxSave runtime ABI + first functional guest save guard (2026-12-27): 6-arg MS-x64 signature confirmed via `src/hook/nxsave_trace.cpp` (READ has a 5th stack arg `uint64_t* bytesReadOut`; `name` is a C string). `src/hook/nxsave_guard.cpp` with `GOT_COOP_ROLE=guest` blocks WRITE/REMOVE/BACKUP (returns NxSave success `0` with no disk I/O) while allowing READ/INFO/FIND; sandbox verified 31 writes blocked, `manual_0004.sav` never created, game responsive, and host role still saves/deletes normally.
-- [ ] Identify save format and hook targets via RE pass.
-- **Exit gate:** Launcher can start the game with the mod attached; a harmless hook is observable in logs. ✅ Met (loader + isolated save + read-only runtime probe verified).
+- [x] Identify save format and hook targets via RE pass (2026-12-28): NxSave vtable `0x141105A00` + 6-arg ABI + encrypted `.sav` header boundary; 183 named fact descriptors at `0x1418D89F0` (0x88 stride) reconstructed statically and confirmed at runtime.
+- **Exit gate:** Launcher can start the game with the mod attached; a harmless hook is observable in logs. ✅ Met (loader + isolated save + read-only runtime probe + guest NxSave guard verified).
 
-### Stage 02 — Vertical Slice: Two Players, One Enemy ⬜
+### Stage 02 — Vertical Slice: Two Players, One Enemy 🔄
 
-- Launcher identity, save detection/validation, exe browse.
-- LAN room create/join, password, ready state, lobby chat, kick/mute/ban.
-- Two player characters visible to each other + one shared enemy with host-authoritative damage.
+- [x] Launcher identity (optional username, shown in top bar), save detection/validation, exe browse — `src/launcher_rust/src/config.rs`, `pages.rs`.
+- [x] LAN room create/join, password, ready state, lobby chat, kick/mute/ban — `src/launcher_rust/src/lan.rs`, `ui.rs`, `pages.rs`.
+- [x] Role-aware game launch + mod attachment (`GOT_COOP_ROLE=host|guest`) — `src/launcher_rust/src/inject.rs`.
+- [ ] Two player characters visible to each other + one shared enemy with host-authoritative damage.
 - **Exit gate:** Two machines on LAN enter a session, both hit and kill the same enemy.
 
 ### Stage 03 — Save Authority & Story Sync ⬜
@@ -404,24 +405,25 @@ Research outputs must record exact game version, tool versions, and what was act
 | Loot duplication or missed awards on packet loss | Medium | Acknowledged loot events with idempotent award IDs. |
 | LAN discovery fails on some Windows network profiles | Low/Medium | Manual address field from day one; clear firewall guidance. |
 
-### Locked decisions (2026-12-25)
+### Locked decisions
 
 | # | Decision | Choice | Rationale / note |
 | --- | --- | --- | --- |
-| 1 | Guest persistence | **Launcher-managed local profile per guest** (separate from host save), keyed by username/ID. Load on join; never write guest progression into the host's story save. | Satisfies D2 (own progress) and D1 (host owns story). |
-| 2 | Guest identity / appearance | **Baseline: second Jin model (distinct/copy) + own horse.** Configurable skin/model is a later cosmetic option if recon proves it feasible. | Satisfies D7; distinct non-Jin model is a research-gated upgrade. |
-| 3 | Empty room Play | **Allowed.** Host may start solo (host-only room, host Ready) for testing or to keep session open. Play stays grayed when settings are invalid or any present player is not Ready. | No conflict with D1–D8; useful for testing. |
-| 4 | Ban scope | **Persistent local ban list per host profile** (launcher config), with unban support. Mute remains session-scoped. | Bad-actor control without touching game files. |
-| 6 | Distribution | **Dev: source + local build. Release: packaged launcher + hook; Nexus Mods as public distribution channel when stable.** | Fast iteration now, one-click install later. |
+| 1 | Guest persistence | **Launcher-managed local profile per guest** (separate from host save), keyed by username/ID. Load on join; never write guest progression into the host's story save. | Satisfies D2 (own progress) and D1 (host owns story). *(2026-12-25)* |
+| 1b | Guest profile storage format | **Launcher-managed JSON profile** (username/ID keyed), independent of game `.sav` format. | Sandbox `.sav` payloads are encrypted/authenticated (`mbedtls`/`BCrypt`); parsing them is unnecessary for co-op. *(2026-12-28)* |
+| 2 | Guest identity / appearance | **Baseline: second Jin model (distinct/copy) + own horse.** Configurable skin/model is a later cosmetic option if recon proves it feasible. | Satisfies D7; distinct non-Jin model is a research-gated upgrade. *(2026-12-25)* |
+| 3 | Empty room Play | **Allowed.** Host may start solo (host-only room, host Ready) for testing or to keep session open. Play stays grayed when settings are invalid or any present player is not Ready. | No conflict with D1–D8; useful for testing. *(2026-12-25)* |
+| 4 | Ban scope | **Persistent local ban list per host profile** (launcher config), with unban support. Mute remains session-scoped. | Bad-actor control without touching game files. *(2026-12-25)* |
+| 5 | Network transport & protocol | **Own lightweight LAN TCP/JSON protocol between launcher and hook processes; host authoritative.** No EOS/Legends session dependency; sync via named game facts (183 descriptors at `0x1418D89F0`, 0x88 stride) + gameplay hooks, with NxSave vtable `0x141105A00` as the save boundary. | Legends packet registry is inactive in Story single-player; cracked/EOS build cannot rely on EOS services; named facts give a version-tolerant, host-owned state surface. *(2026-12-28)* |
+| 6 | Distribution | **Dev: source + local build. Release: packaged launcher + hook; Nexus Mods as public distribution channel when stable.** | Fast iteration now, one-click install later. *(2026-12-25)* |
+| 7 | Injection/load route & integrity constraints | **Launcher-managed injection** preserving `EOSAuthLauncher.exe -> GhostOfTsushima.exe` + `GOT_COOP_ROLE=host|guest`; no `winmm.dll`/`version.dll` proxy (occupied), no `d3d12.dll` proxy needed. | Verified in real game with coexistence (Online-Fix, DLSS, EOS, d3d12), no anti-cheat, and functional NxSave guest guard. *(2026-12-28)* |
 
 ### Open decisions (research-gated)
 
 | # | Decision | Why it waits | Evidence needed | Gate |
 | --- | --- | --- | --- | --- |
-| 5 | Network transport & protocol | Depends on Coop Anything/Universal Modder fit, hook point, sync rate, and serialization constraints. | Stage 00 findings: feasible sync path, LAN prototype, tool constraints. | Stage 00 exit / Stage 02 |
-| 1b | Guest profile storage format | "Launcher-managed profile" is locked, but format/location depends on game build/progression structure. | Save/character structure from recon (REA + save inspection). | Stage 01 |
 | 2b | Distinct non-Jin guest model | Engine/model support unknown. | Runtime entity/model spawn tests after hook works. | Stage 01/02 |
-| 7 | Injection/load route & integrity constraints | Core feasibility/risk; must not be assumed. | Game version, exe, anti-cheat/integrity checks, Nexus mod loader ecosystem, REA recon. | Stage 00–01 |
+| 8 | Steam/Epic legit launch parity | No legit Steam files available locally (blocked). | Launch-chain and version comparison against legit install. | Post-Stage 02 |
 
 ---
 

@@ -20,6 +20,8 @@ Thumbs.db
 # Build outputs (future)
 dist/
 build/
+src/launcher_rust/target/
+*.res
 out/
 bin/
 obj/

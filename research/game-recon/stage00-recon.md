@@ -214,8 +214,90 @@ Separate globals around `0x1434B6B48` reference `LegendsSessionInfo`, `LegendsCo
 
 **Implication:** host save authority is now enforceable at a single stable vtable boundary. Guest can read/validate the host save but cannot write/delete/backup it; guest progression belongs in the launcher-managed local profile.
 
+## Named fact-descriptor table (VERIFIED 2026-12-28, static + runtime)
+
+Tool: `tools/fact_init_scan.py` (read-only static reconstruction of .text absolute stores).
+Runtime confirmation: `src/hook/blackboard_probe.cpp` -> `research/_local/loader-logs/blackboard-probe.log`.
+
+The game initializes **183 named fact descriptors** at `VA 0x1418D89F0`, **0x88-byte stride**
+(table ends `0x1418DEB28`), populated by init code around `0x14031A000-0x14031C28A`.
+Runtime dump at `base=0x7FF77EAE0000` confirms the first five descriptor slots match
+the static reconstruction exactly (`LOCAL_HERO`, `LOCAL_HERO_POS`, `CURRENT_WORLD`,
+`TIME_OF_DAY`, `IS_DAY`) with identical name pointers, 64-bit hashes, flags and helper pointers.
+
+Descriptor layout (relative to descriptor start):
+
+| Offset | Size | Meaning (verified) |
+| --- | --- | --- |
+| `+0x00` | 8 | `const char* name` (image string, e.g. `0x14127F700` `"LOCAL_HERO"`) |
+| `+0x08` | 8 | 0 |
+| `+0x10` | 8 | 64-bit name hash (e.g. `0xF8BC0F25ABC454E5` for `LOCAL_HERO`) |
+| `+0x18` | 8 | `-1` |
+| `+0x20` | 8 | packed type/flags qword (e.g. `0x0000004000000004`) |
+| `+0x28` | 8 | computed type/policy pointer (init calls `0x140BF5160`/`0x140BF5150`) |
+| `+0x50` | 4 | `0xFFFFFFFF` |
+| `+0x58` | 8 | image code/data pointer |
+| `+0x80` | 4 | `0xFFFFFFFF` |
+
+Notable registered facts for co-op (full list in `research/_local/fact-descriptors.txt`, regenerable
+with `tools/fact_init_scan.py <exe>`):
+`LOCAL_HERO`, `LOCAL_HERO_POS`, `CURRENT_WORLD`, `IS_NETWORK_HOST`, `IS_NETWORK_CLIENT`,
+`HERO_HORSE_NAME`, `HERO_HORSE_TYPE`, `HERO_IS_MOUNTED`, `HERO_HAS_CLAIMED_HORSE`,
+`COMBAT_THREAT_FACTIONS`, `FOCUS_IS_ENEMY`, `TARGET_HERO`, `LAST_HOSTILE_DAMAGE_HP`,
+`LAST_HOSTILE_DAMAGE_TIME`, `WAS_EVER_DAMAGED_BY_HERO`, `HEALTH_STATE`,
+`LOCAL_HERO_DISTANCE`, `IS_LOCAL_HERO`, `IS_REMOTE_HERO`,
+`SHOULD_BE_HOSTILE_TO_HERO`, `CLOSEST_REMOTE_HERO_DISTANCE`, `CLAIMED_HORSE`, `MOUNTED_HORSE`.
+
+Related script/condition token table at `0x1417A08xx-0x1417A5xxx` includes
+`RemoteHero`, `AuthorityHero`, `PackAttach`, `SpawnAttach`, `TooManyPlayers`,
+`NotHost`, `HeroHealth`, `DAMAGE_ARBITER`, `LevelUp`, `XpChanged`, `MissionStateChanged`,
+`LootDropped`, `HeroAbilitiesChangedRemote`, `RemoteHeroGadgetsUpdated`, `NetworkSnapshots`,
+`NetworkDynDirty`, `NetworkConnectionChanged`. Built-in net replication primitives exist,
+but are tied to Legends sessions (packet registry inactive in Story single-player).
+
+**Runtime value side (partially mapped):** `got_coop_hook.cpp` (`GOT_COOP_SCAN=1`, 12s delay)
+found 7 consecutive 0x10-spaced heap slots holding pointers to `LOCAL_HERO`,
+`LOCAL_HERO_POS`, `CURRENT_WORLD`, `IS_NETWORK_HOST`, `IS_NETWORK_CLIENT`, `NxSave`,
+`manual_%04i` (e.g. `0x640AAFF680..0x640AAFF6E0`). `blackboard_probe.cpp` ran at +1.5s
+and found 0 heap hits, so that runtime array materializes after startup. Decoding the
+fact *value* slots behind this array is the next concrete RE step for Stage 02.
+
+## Save file format boundary (VERIFIED 2026-12-28, sandbox copies)
+
+All `.sav` files in the sandbox profile (`auto.sav`, `backup_XX.sav`, `manual_XXXX.sav`,
+`user.sav`) begin with `4e 01 00 00` (`0x14E` magic/version). World saves carry the
+file length at `+0x04` (`auto.sav`: 384,047 = `0x5DC2F`), followed by a 4-byte varying
+checksum then the common marker `31 00 00 00 1b 26 42 fa cf 43 79 59 04 71 d9 d4 ca 8f ac b6 f5`.
+`user.sav` has that same marker starting at `+0x04`. Payloads are encrypted/authenticated
+(`mbedtls_cipher_auth_encrypt/decrypt`, `BCrypt*`, `"encrypt then mac"` strings in the exe).
+
+**Implication:** parsing/editing raw `.sav` contents is not a viable first route and is
+unnecessary for co-op. Keep the engine's own NxSave vtable (`0x141105A00`) as the single
+save I/O boundary (guest guard already verified), and store the guest's own progression
+in a launcher-managed JSON profile (Decision 1b).
+
+## Architecture decision (Stage 00 exit artifact, 2026-12-28)
+
+Based on the verified evidence above, the following decisions are locked (see `README.md` §08):
+
+- **Decision 5 — Network transport & protocol:** Own lightweight LAN TCP/JSON protocol
+  between the two launcher/hook processes; host is authoritative. Do not depend on
+  EOS/Legends session services (inactive in Story single-player, cracked-build specific).
+  Sync targets are named game facts (0x88-stride descriptor table + decoded runtime value
+  slots) and engine hooks for entity/damage state, with NxSave vtable as the save boundary.
+- **Decision 1b — Guest profile format:** Launcher-managed JSON profile keyed by username/ID;
+  no parsing of encrypted game `.sav` files.
+- **Decision 7 — Injection/load route:** Launcher-managed injection preserving the
+  `EOSAuthLauncher.exe -> GhostOfTsushima.exe` chain, with `GOT_COOP_ROLE=host|guest`;
+  no `winmm.dll`/`version.dll` proxy (both occupied), no `d3d12.dll` proxy needed.
+  Guest NxSave WRITE/REMOVE/BACKUP guard verified in sandbox.
+
+Still open: Steam/Epic legit parity (blocked, no Steam files), distinct non-Jin guest
+model (Decision 2b), full decode of runtime fact value slots, player/enemy/damage/cutscene
+hook targets.
+
 ## Next research actions (Stage 00/01 continuation)
 1. [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences and same exe/version family.
-2. Decode the live condition/blackboard value slots behind the contiguous name-pointer table; map `LOCAL_HERO_POS` / `CURRENT_WORLD` / horse facts to readable runtime values.
+2. Decode the runtime fact value slots behind the 0x10-spaced heap array; map `LOCAL_HERO_POS` / `CURRENT_WORLD` / `IS_NETWORK_HOST` to readable values.
 3. Locate player/enemy actors, health/damage functions, and cutscene/camera state via targeted runtime RE.
-4. Draft Stage 00 exit artifact: architecture decision draft + risk-ranked route (Decision #5 still open).
+4. Build the Stage 02 vertical slice: two player presence + one host-authoritative shared enemy on LAN.
