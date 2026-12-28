@@ -375,6 +375,10 @@ impl LauncherApp {
         });
     }
 
+    pub(crate) fn join_room(&mut self) {
+        self.join_connect();
+    }
+
     pub(crate) fn join_connect(&mut self) {
         let (id_ok, id_msg) = self.cfg.lock().unwrap().identity_ok();
         if !id_ok {

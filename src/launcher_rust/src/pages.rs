@@ -260,7 +260,7 @@ pub fn host_page(app: &mut LauncherApp, ui: &mut Ui, o: Pos2) {
                     );
 
                     if pl.is_host {
-                        view::right(&cp, rr.right() - 18.0, rr.center().y + 0.5, "(you)", theme::regular(14.5), view::DIM_TEXT);
+                        view::right(&cp, rr.right() - 18.0, rr.center().y + 0.5, "HOST", theme::semibold(14.5), theme::ACCENT);
                     } else {
                         let btn_h = 28.0;
                         let ban_r = Rect::from_min_size(
@@ -375,8 +375,8 @@ pub fn join_page(app: &mut LauncherApp, ui: &mut Ui, o: Pos2) {
     theme::inner_box(&p, inner);
 
     // Table header.
-    let cols = [78.0_f32, 460.0, 700.0, 850.0, 1010.0];
-    let heads = ["Room", "Host", "Players", "Password", "Address"];
+    let cols = [78.0_f32, 460.0, 700.0, 850.0];
+    let heads = ["Room", "Host", "Players", "Password"];
     for (cx, label) in cols.iter().zip(heads.iter()) {
         view::left(&p, o.x + cx, o.y + 126.0, label, theme::medium(15.0), view::TABLE_HEAD);
     }
@@ -438,16 +438,10 @@ pub fn join_page(app: &mut LauncherApp, ui: &mut Ui, o: Pos2) {
                     cp.rect_stroke(rr, 8, Stroke::new(1.0, border), StrokeKind::Inside);
                     let cy = rr.center().y + 0.5;
                     let base = Color32::from_rgb(224, 225, 235);
-                    let addr = if !room.address.is_empty() {
-                        room.address.clone()
-                    } else {
-                        room.addresses.first().cloned().unwrap_or_default()
-                    };
                     view::left(&cp, o.x + cols[0], cy, &ellipsize(&room.name, 38), theme::medium(15.0), view::TEXT_BRIGHT);
                     view::left(&cp, o.x + cols[1], cy, &ellipsize(&room.host, 24), theme::regular(15.0), base);
                     view::left(&cp, o.x + cols[2], cy, &room.players.to_string(), theme::regular(15.0), base);
                     view::left(&cp, o.x + cols[3], cy, if room.locked { "Yes" } else { "No" }, theme::regular(15.0), base);
-                    view::left(&cp, o.x + cols[4], cy, &addr, theme::regular(15.0), base);
                     // Add a Join button in each row
                     let join_btn_rect = egui::Rect::from_min_size(
                         egui::pos2(rr.right() - 100.0, rr.top() + 4.0),
@@ -459,7 +453,19 @@ pub fn join_page(app: &mut LauncherApp, ui: &mut Ui, o: Pos2) {
                         .stroke(Stroke::new(1.0, if is_sel { Color32::from_rgb(92, 88, 158) } else { view::ROW_BORDER }));
                     let join_resp = ui.put(join_btn_rect, join_btn);
                     if join_resp.clicked() {
-                        pick = Some(i);
+                        // Directly join the room
+                        let addr = if !room.address.is_empty() {
+                            room.address.clone()
+                        } else {
+                            room.addresses.first().cloned().unwrap_or_default()
+                        };
+                        app.join_addr = addr;
+                        app.join_port = room.port.to_string();
+                        if !room.locked {
+                            app.join_password.clear();
+                        }
+                        app.selected_room = Some(i);
+                        app.join_room();
                     }
                     if resp.clicked() {
                         pick = Some(i);
