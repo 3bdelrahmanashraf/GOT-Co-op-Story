@@ -14,6 +14,8 @@ static const uintptr_t HANDLER_PREFERRED = 0x1406F96D0ULL;
 static uintptr_t g_base = 0;
 static HANDLE g_h = INVALID_HANDLE_VALUE;
 static volatile LONG g_call_count = 0;
+static volatile uint64_t g_last_rcx = 0;
+static volatile uint64_t g_last_rdx = 0;
 static void* g_trampoline = NULL;
 static unsigned char g_original[11];
 
@@ -75,6 +77,10 @@ static DWORD WINAPI Worker(LPVOID) {
     LogF("trampoline = 0x%llX", (unsigned long long)g_trampoline);
 
     // Build trampoline:
+    // 48 B8 <rcx_buf>        mov rax, rcx_buf
+    // 48 89 08               mov [rax], rcx
+    // 48 B8 <rdx_buf>        mov rax, rdx_buf
+    // 48 89 10               mov [rax], rdx
     // 48 B8 <counter_addr>   mov rax, counter_addr
     // F0 FF 00               lock inc dword ptr [rax]
     // <11 bytes original prologue>
@@ -82,11 +88,24 @@ static DWORD WINAPI Worker(LPVOID) {
     // FF E0                  jmp rax
     unsigned char* t = (unsigned char*)g_trampoline;
     int i = 0;
+    // save rcx
+    t[i++] = 0x48; t[i++] = 0xB8;
+    uintptr_t rcx_buf = (uintptr_t)&g_last_rcx;
+    memcpy(t + i, &rcx_buf, 8); i += 8;
+    t[i++] = 0x48; t[i++] = 0x89; t[i++] = 0x08;
+    // save rdx
+    t[i++] = 0x48; t[i++] = 0xB8;
+    uintptr_t rdx_buf = (uintptr_t)&g_last_rdx;
+    memcpy(t + i, &rdx_buf, 8); i += 8;
+    t[i++] = 0x48; t[i++] = 0x89; t[i++] = 0x10;
+    // increment counter
     t[i++] = 0x48; t[i++] = 0xB8;
     uintptr_t counter_addr = (uintptr_t)&g_call_count;
     memcpy(t + i, &counter_addr, 8); i += 8;
     t[i++] = 0xF0; t[i++] = 0xFF; t[i++] = 0x00;
+    // execute saved prologue
     memcpy(t + i, g_original, 11); i += 11;
+    // jump to target+11
     t[i++] = 0x48; t[i++] = 0xB8;
     uintptr_t ret_addr = target + 11;
     memcpy(t + i, &ret_addr, 8); i += 8;
@@ -114,6 +133,9 @@ static DWORD WINAPI Worker(LPVOID) {
         SetFilePointer(g_h, 0, NULL, FILE_BEGIN);
         SetEndOfFile(g_h);
         LogF("=== cycle %d calls=%ld ===", c, g_call_count);
+        if (g_call_count > 0) {
+            LogF("  last_rcx=0x%016llX last_rdx=0x%016llX", (unsigned long long)g_last_rcx, (unsigned long long)g_last_rdx);
+        }
         // peer list
         uint64_t peers = ReadQ(RVA(0x143481840));
         LogF("  NET_PEER_LIST=0x%016llX", (unsigned long long)peers);
