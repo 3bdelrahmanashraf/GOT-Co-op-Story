@@ -358,6 +358,17 @@ Remote spawn packet path (already mapped):
 Stage 02 next: hook into the damage-result finalization path and the remote-spawn
 handler to relay entity state over the own LAN TCP/JSON transport (Decision 5).
 
+
+## LOCAL_HERO_POS is a handle, not a pointer (2026-12-28)
+
+The global at 0x141EDC048 holds a small integer (0x123C28 in-world) which is an
+entity handle/ID, not a heap pointer. Its getter (0x14095F3D0) has exactly one
+direct caller (0x140D0B910) which is a fact-evaluation wrapper writing into a
+context slot. Resolving the handle to a transform requires finding the entity
+registry that owns handle 0x123C28; deferred. ROOT_STATE (0x1434D67A0) is a real
+object with child pointers at +0x10/+0x18/+0x20/+0x40 etc. and is the better
+anchor for world/entity state sync until the handle registry is mapped.
+
 ## Next research actions (Stage 00/01 continuation)
 1. [BLOCKED - no Steam files] Confirm Steam/Epic legit launch differences and same exe/version family.
 2. Decode the runtime fact value slots behind the 0x10-spaced heap array; map `LOCAL_HERO_POS` / `CURRENT_WORLD` / `IS_NETWORK_HOST` to readable values.
