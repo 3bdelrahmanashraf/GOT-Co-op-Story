@@ -214,8 +214,7 @@ pub fn host_page(app: &mut LauncherApp, ui: &mut Ui, o: Pos2) {
     );
 
     let roster: Vec<Player> = app.host_roster.clone();
-    let has_guests = roster.iter().any(|pl| !pl.is_host);
-    if !has_guests {
+    if roster.is_empty() {
         // Empty state (no one has joined the room yet).
         icon_at(app, &p, view::r(o, 307.0, 448.0, 74.0, 49.0), "players", view::EMPTY_ICON);
         view::center(&p, o.x + 344.0, o.y + 528.8, "No players yet", theme::medium(16.5), view::EMPTY_TITLE);
