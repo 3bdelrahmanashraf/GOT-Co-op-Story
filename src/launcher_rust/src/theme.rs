@@ -50,12 +50,12 @@ pub const OK: Color32 = Color32::from_rgb(111, 191, 115);
 pub const ERR: Color32 = Color32::from_rgb(224, 108, 117);
 pub const WARN: Color32 = Color32::from_rgb(224, 176, 96);
 
-// ---------- Fonts (Tsushima) ----------
+// ---------- Fonts (ECOSMIC) ----------
 
-pub const F_REGULAR: &str = "Tsushima";
-pub const F_MEDIUM: &str = "Tsushima";
-pub const F_SEMIBOLD: &str = "Tsushima";
-pub const F_BOLD: &str = "Tsushima";
+pub const F_REGULAR: &str = "ECOSMIC";
+pub const F_MEDIUM: &str = "ECOSMIC";
+pub const F_SEMIBOLD: &str = "ECOSMIC";
+pub const F_BOLD: &str = "ECOSMIC";
 
 pub fn install_fonts(ctx: &egui::Context) {
     let mut fonts = FontDefinitions::default();
@@ -65,34 +65,34 @@ pub fn install_fonts(ctx: &egui::Context) {
             Arc::new(FontData::from_owned(bytes.to_vec())),
         );
     };
-    // Single Tsushima font used for every weight.
+    // Single ECOSMIC font used for every weight.
     add(
         &mut fonts,
-        "Tsushima",
-        include_bytes!("../assets/fonts/Tsushima.otf"),
+        "ECOSMIC",
+        include_bytes!("../assets/fonts/ECOSMIC.otf"),
     );
 
-    // All style families point at the same Tsushima font data.
+    // All style families point at the same ECOSMIC font data.
     fonts
         .families
-        .insert(FontFamily::Name(F_REGULAR.into()), vec!["Tsushima".into()]);
+        .insert(FontFamily::Name(F_REGULAR.into()), vec!["ECOSMIC".into()]);
     fonts
         .families
-        .insert(FontFamily::Name(F_MEDIUM.into()), vec!["Tsushima".into()]);
+        .insert(FontFamily::Name(F_MEDIUM.into()), vec!["ECOSMIC".into()]);
     fonts
         .families
-        .insert(FontFamily::Name(F_SEMIBOLD.into()), vec!["Tsushima".into()]);
+        .insert(FontFamily::Name(F_SEMIBOLD.into()), vec!["ECOSMIC".into()]);
     fonts
         .families
-        .insert(FontFamily::Name(F_BOLD.into()), vec!["Tsushima".into()]);
+        .insert(FontFamily::Name(F_BOLD.into()), vec!["ECOSMIC".into()]);
 
-    // Make Tsushima the default proportional face while keeping egui's
+    // Make ECOSMIC the default proportional face while keeping egui's
     // symbol/emoji fallbacks.
     if let Some(fam) = fonts.families.get_mut(&FontFamily::Proportional) {
-        fam.insert(0, "Tsushima".to_owned());
+        fam.insert(0, "ECOSMIC".to_owned());
     }
     if let Some(fam) = fonts.families.get_mut(&FontFamily::Monospace) {
-        fam.insert(0, "Tsushima".to_owned());
+        fam.insert(0, "ECOSMIC".to_owned());
     }
     ctx.set_fonts(fonts);
 }
